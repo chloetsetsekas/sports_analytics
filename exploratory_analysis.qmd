@@ -1,0 +1,411 @@
+---
+title: "ACL Injury Analysis: Exploratory Data Analysis"
+format: html
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(here)
+```
+
+## Annual ACL Injury Counts
+
+The High School RIO Convenience Sample Reports provide reported ACL injury counts for male and female high school athletes from 2008–09 through 2025–26.
+
+```{r}
+#| label: import-data
+
+rio_acl <- read_csv(
+  here("data", "raw", "rio_acl_annual.csv"),
+  show_col_types = FALSE
+)
+
+joseph_rates <- read_csv(
+  here("data", "processed", "joseph_2013_rates.csv"),
+  show_col_types = FALSE
+)
+```
+
+```{r}
+#| label: annual-counts-plot
+
+ggplot(
+  rio_acl,
+  aes(x = year, y = acl_injuries, color = sex, group = sex)
+) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  labs(
+    title = "Reported ACL Injuries by Sex, 2008–2026",
+    subtitle = "High School RIO convenience sample",
+    x = "School Year",
+    y = "Reported ACL Injuries",
+    color = "Sex"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  )
+```
+
+## Cross-Sport ACL Injury Rates
+
+This analysis compares male and female ACL injury rates in soccer and basketball, the two directly comparable sports in the Joseph et al. dataset.
+
+```{r}
+#| label: cross-sport-rates
+
+sport_rates <- joseph_rates |>
+  filter(sport %in% c("Soccer", "Basketball")) |>
+  group_by(sport, sex) |>
+  summarise(
+    acl_injuries = sum(acl_injuries),
+    athlete_exposures = sum(athlete_exposures),
+    .groups = "drop"
+  ) |>
+  mutate(
+    injury_rate = acl_injuries / athlete_exposures * 10000
+  )
+
+ggplot(
+  sport_rates,
+  aes(x = sport, y = injury_rate, fill = sex)
+) +
+  geom_col(position = "dodge") +
+  labs(
+    title = "ACL Injury Rates by Sport and Sex",
+    subtitle = "Joseph et al. (2013)",
+    x = "Sport",
+    y = "ACL Injuries per 10,000 Athlete-Exposures",
+    fill = "Sex"
+  ) +
+  theme_minimal()
+```
+
+
+## ACL Injury Rates Across All Sports
+
+This visualization compares overall ACL injury rates across all nine high school sports included in Joseph et al. (2013).
+
+```{r}
+#| label: all-sports-rates
+
+all_sport_rates <- joseph_rates |>
+  group_by(sport, sex) |>
+  summarise(
+    acl_injuries = sum(acl_injuries),
+    athlete_exposures = sum(athlete_exposures),
+    .groups = "drop"
+  ) |>
+  mutate(
+    injury_rate = acl_injuries / athlete_exposures * 100000,
+    sport_label = case_when(
+      sport == "Baseball" ~ "Boys' Baseball",
+      sport == "Softball" ~ "Girls' Softball",
+      sport == "Football" ~ "Boys' Football",
+      sport == "Wrestling" ~ "Boys' Wrestling",
+      sport == "Volleyball" ~ "Girls' Volleyball",
+      TRUE ~ paste0(
+        if_else(sex == "Male", "Boys' ", "Girls' "),
+        sport
+      )
+    )
+  )
+
+ggplot(
+  all_sport_rates,
+  aes(
+    x = reorder(sport_label, injury_rate),
+    y = injury_rate,
+    fill = sex
+  )
+) +
+  geom_col(width = 0.7) +
+  coord_flip() +
+  labs(
+    title = "ACL Injury Rates Across High School Sports",
+    subtitle = "Joseph et al. (2013), 2007-08 through 2011-12",
+    x = NULL,
+    y = "ACL Injuries per 100,000 Athlete-Exposures",
+    fill = "Sex"
+  ) +
+  theme_minimal()
+```
+
+
+## Competition vs. Practice ACL Injury Rates
+
+This visualization compares ACL injury rates during competitions and practices across the nine high school sports included in Joseph et al. (2013).
+
+```{r}
+#| label: competition-practice-rates
+
+setting_rates <- joseph_rates |>
+  mutate(
+    sport_label = case_when(
+      sport == "Baseball" ~ "Boys' Baseball",
+      sport == "Softball" ~ "Girls' Softball",
+      sport == "Football" ~ "Boys' Football",
+      sport == "Wrestling" ~ "Boys' Wrestling",
+      sport == "Volleyball" ~ "Girls' Volleyball",
+      TRUE ~ paste0(
+        if_else(sex == "Male", "Boys' ", "Girls' "),
+        sport
+      )
+    ),
+    injury_rate = acl_injuries / athlete_exposures * 100000
+  )
+
+ggplot(
+  setting_rates,
+  aes(
+    x = reorder(sport_label, injury_rate, FUN = max),
+    y = injury_rate,
+    fill = setting
+  )
+) +
+  geom_col(position = "dodge", width = 0.7) +
+  coord_flip() +
+  labs(
+    title = "ACL Injury Rates: Competition vs. Practice",
+    subtitle = "Joseph et al. (2013), 2007-08 through 2011-12",
+    x = NULL,
+    y = "ACL Injuries per 100,000 Athlete-Exposures",
+    fill = "Setting"
+  ) +
+  theme_minimal()
+```
+
+
+## Competition vs. Practice by Sex
+
+This visualization examines whether the difference between competition and practice ACL injury rates varies between male and female athletes in soccer and basketball.
+
+```{r}
+#| label: setting-by-sex
+
+setting_sex_rates <- joseph_rates |>
+  filter(sport %in% c("Soccer", "Basketball")) |>
+  mutate(
+    injury_rate = acl_injuries / athlete_exposures * 100000
+  )
+
+ggplot(
+  setting_sex_rates,
+  aes(x = setting, y = injury_rate, fill = sex)
+) +
+  geom_col(position = "dodge", width = 0.7) +
+  facet_wrap(~ sport) +
+  labs(
+    title = "Competition vs. Practice ACL Injury Rates by Sex",
+    subtitle = "Joseph et al. (2013)",
+    x = "Setting",
+    y = "ACL Injuries per 100,000 Athlete-Exposures",
+    fill = "Sex"
+  ) +
+  theme_minimal()
+```
+
+
+## Competition-to-Practice Rate Ratios
+
+```{r}
+#| label: setting-rate-ratios
+
+setting_rr <- joseph_rates |>
+  mutate(
+    injury_rate = acl_injuries / athlete_exposures * 100000
+  ) |>
+  select(sport, sex, setting, injury_rate) |>
+  pivot_wider(
+    names_from = setting,
+    values_from = injury_rate
+  ) |>
+  mutate(
+    rate_ratio = Competition / Practice
+  ) |>
+  arrange(desc(rate_ratio))
+
+setting_rr |>
+  mutate(
+    across(c(Competition, Practice, rate_ratio), ~ round(.x, 2))
+  ) |>
+  print(n = Inf, width = Inf)
+```
+
+
+
+## Exploratory Analysis of ACL Injury Risk Factors
+
+The Sport Injury Public Database (SIPD) contains synthetic athlete records with ACL injury labels and potential risk factors. This analysis explores relationships within the simulated data.
+
+```{r}
+#| label: load-sipd
+
+library(tidyverse)
+library(here)
+
+sipd <- read_csv(
+  here("data", "raw", "Sport_Injury_Public_Database_SIPD.csv"),
+  show_col_types = FALSE
+)
+
+glimpse(sipd)
+```
+
+
+```{r}
+#| label: sipd-acl-summary
+
+sipd |>
+  count(sex, acl_injury_label) |>
+  group_by(sex) |>
+  mutate(
+    percentage = round(100 * n / sum(n), 1)
+  ) |>
+  ungroup()
+```
+
+
+```{r}
+#| label: sipd-risk-factor-summary
+
+sipd |>
+  group_by(acl_injury_label) |>
+  summarise(
+    athletes = n(),
+    avg_age = mean(age_years, na.rm = TRUE),
+    avg_training_hours = mean(weekly_training_hours, na.rm = TRUE),
+    avg_workload_ratio = mean(acute_chronic_workload_ratio, na.rm = TRUE),
+    avg_fatigue = mean(fatigue_score_1_10, na.rm = TRUE),
+    avg_q_angle = mean(q_angle_deg, na.rm = TRUE),
+    avg_fms_score = mean(fms_total_score, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  print(width = Inf)
+
+```
+
+
+## Fatigue and ACL Injury Labels
+
+```{r}
+#| label: sipd-fatigue-plot
+
+sipd |>
+  mutate(
+    acl_status = factor(
+      acl_injury_label,
+      levels = c(0, 1),
+      labels = c("No ACL Injury", "ACL Injury")
+    )
+  ) |>
+  ggplot(aes(x = acl_status, y = fatigue_score_1_10,
+             fill = acl_status)) +
+  geom_boxplot(alpha = 0.7, width = 0.55) +
+  scale_fill_manual(
+    values = c("#88BDBC", "#D98E73")
+  ) +
+  labs(
+    title = "Fatigue Scores by ACL Injury Status",
+    subtitle = "Synthetic SIPD data (n = 1,247)",
+    x = NULL,
+    y = "Fatigue Score (1-10)",
+    caption = "Source: SIPD synthetic dataset; not real-world injury risk estimates."
+  )
+```
+
+```{r}
+#| label: sipd-previous-acl-plot
+
+sipd |>
+  group_by(previous_acl_injury) |>
+  summarise(
+    injury_rate = mean(acl_injury_label) * 100,
+    .groups = "drop"
+  ) |>
+  mutate(
+    previous_acl_injury = factor(
+      previous_acl_injury,
+      levels = c(0, 1),
+      labels = c("No Previous ACL Injury", "Previous ACL Injury")
+    )
+  ) |>
+  ggplot(aes(x = previous_acl_injury, y = injury_rate,
+             fill = previous_acl_injury)) +
+  geom_col(width = 0.6) +
+  geom_text(
+    aes(label = paste0(round(injury_rate, 1), "%")),
+    vjust = -0.5,
+    size = 5
+  ) +
+  scale_fill_manual(values = c("#88BDBC", "#D98E73")) +
+  scale_y_continuous(limits = c(0, 80)) +
+  labs(
+    title = "ACL Injury Labels by Previous Injury History",
+    subtitle = "Synthetic SIPD data (n = 1,247)",
+    x = NULL,
+    y = "Athletes With ACL Injury Label (%)",
+    caption = "Source: SIPD synthetic dataset; not real-world injury rates."
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "none",
+    axis.text.x = element_text(size = 10)
+  )
+```
+
+```{r}
+#| label: sipd-workload-plot
+
+sipd |>
+  mutate(
+    acl_status = factor(
+      acl_injury_label,
+      levels = c(0, 1),
+      labels = c("No ACL Injury", "ACL Injury")
+    )
+  ) |>
+  ggplot(aes(
+    x = acl_status,
+    y = acute_chronic_workload_ratio,
+    fill = acl_status
+  )) +
+  geom_boxplot(alpha = 0.7, width = 0.55) +
+  scale_fill_manual(
+    values = c("#88BDBC", "#D98E73")
+  ) +
+  labs(
+    title = "Training Workload Ratio by ACL Injury Status",
+    subtitle = "Synthetic SIPD data (n = 1,247)",
+    x = NULL,
+    y = "Acute-to-Chronic Workload Ratio",
+    caption = "Source: SIPD synthetic dataset; not real-world injury risk estimates."
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+```{r}
+#| label: sipd-logistic-regression
+
+sipd_model <- glm(
+  acl_injury_label ~ sex + age_years +
+    previous_acl_injury +
+    weekly_training_hours +
+    acute_chronic_workload_ratio +
+    fatigue_score_1_10 +
+    q_angle_deg +
+    fms_total_score,
+  data = sipd,
+  family = binomial
+)
+
+summary(sipd_model)
+```

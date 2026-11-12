@@ -1,0 +1,193 @@
+
+---
+title: "ACL Injury Analysis: Data Feasibility"
+format: html
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(here)
+```
+
+## Research Objective
+
+Evaluate whether publicly available High School RIO annual reports provide sufficient data to calculate sex-specific ACL injury rates from 2008-09 through 2025-26.
+
+## Available ACL Injury Counts
+
+```{r}
+#| label: import-rio-data
+
+rio_acl <- read_csv(
+  here("data", "raw", "rio_acl_annual.csv"),
+  show_col_types = FALSE
+)
+
+rio_acl |>
+  select(year, sex, acl_injuries) |>
+  pivot_wider(
+    names_from = sex,
+    values_from = acl_injuries
+  ) |>
+  print(n = Inf)
+```
+
+## Athlete-Exposure Availability
+
+Table 2.1 of the High School RIO Convenience Sample Reports provides athlete-exposures by sport and setting.
+
+Before calculating annual ACL injury rates, we must verify that:
+
+- Exposure totals cover the same sports as the ACL injury counts.
+- Sex-specific denominators can be calculated consistently.
+- Changes in the sports included and reporting methods are documented.
+- Missing or unclassified sex information is handled appropriately.
+
+## Feasibility Assessment
+
+The reports provide ACL injury counts by sex and sport-specific athlete-exposure totals. Annual sex-specific injury rates may therefore be feasible, subject to validation of numerator-denominator compatibility.
+
+Changes in participating schools, sports coverage, and reporting practices may affect comparisons across years.
+
+
+## Sport Coverage and Sex Classification
+
+```{r}
+#| label: examine-sports
+rio_exposures <- read_csv(
+  here::here("data", "raw", "rio_exposures_annual.csv"),
+  show_col_types = FALSE
+)
+
+
+rio_exposures |>
+  distinct(sport) |>
+  arrange(sport) |>
+  print(n = Inf)
+```
+
+
+## Annual Overall Exposure Totals
+
+```{r}
+#| label: annual-overall-exposures
+
+rio_exposures |>
+  filter(
+    str_to_lower(sport) == "overall",
+    str_to_lower(setting) == "total"
+  ) |>
+  select(year, athlete_exposures) |>
+  arrange(year) |>
+  print(n = Inf)
+```
+
+
+## Annual Athlete-Exposures by Sex
+
+```{r}
+#| label: annual-sex-exposures
+
+rio_sex_exposures <- rio_exposures |>
+  mutate(
+    sport_clean = str_to_title(str_to_lower(sport)),
+    sex = case_when(
+      str_starts(sport_clean, "Boys'") ~ "Male",
+      str_starts(sport_clean, "Girls'") ~ "Female",
+      TRUE ~ NA_character_
+    )
+  ) |>
+  filter(
+    setting == "Total",
+    !is.na(sex)
+  ) |>
+  group_by(year, sex) |>
+  summarise(
+    athlete_exposures = sum(athlete_exposures, na.rm = TRUE),
+    sports_reported = n(),
+    .groups = "drop"
+  )
+
+rio_sex_exposures |>
+  pivot_wider(
+    names_from = sex,
+    values_from = athlete_exposures
+  ) |>
+  arrange(year) |>
+  print(n = Inf)
+
+
+rio_overall_exposures <- rio_exposures |>
+  filter(
+    sport == "Overall",
+    setting == "Total"
+  ) |>
+  select(year, overall_exposures = athlete_exposures)
+
+rio_coverage <- rio_sex_exposures |>
+  group_by(year) |>
+  summarise(
+    classified_exposures = sum(athlete_exposures),
+    .groups = "drop"
+  ) |>
+  left_join(rio_overall_exposures, by = "year") |>
+  mutate(
+    unclassified_exposures = overall_exposures - classified_exposures,
+    coverage_pct = 100 * classified_exposures / overall_exposures
+  )
+
+rio_coverage |>
+  arrange(year) |>
+  print(n = Inf)
+
+```
+
+```{r}
+
+cheer_exposures <- rio_exposures |>
+  filter(
+    str_to_lower(sport) == "cheerleading",
+    setting == "Total"
+  ) |>
+  select(
+    year,
+    cheerleading_exposures = athlete_exposures
+  )
+
+coverage_check <- rio_coverage |>
+  left_join(cheer_exposures, by = "year") |>
+  mutate(
+    cheerleading_exposures = replace_na(
+      cheerleading_exposures, 0
+    ),
+    remaining_difference =
+      unclassified_exposures - cheerleading_exposures
+  )
+
+coverage_check |>
+  select(
+    year,
+    unclassified_exposures,
+    cheerleading_exposures,
+    remaining_difference
+  ) |>
+  print(n = Inf, width = Inf)
+
+
+rio_sex_exposures |>
+  count(year, sex) |>
+  complete(
+    year = unique(rio_acl$year),
+    sex = c("Male", "Female"),
+    fill = list(n = 0)
+  ) |>
+  filter(n == 0) |>
+  print(n = Inf)
+
+```

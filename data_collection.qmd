@@ -1,0 +1,137 @@
+---
+title: "ACL Injury Analysis: Data Collection"
+author: "Chloe Tsetsekas"
+format: html
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+
+library(tidyverse)
+library(here)
+library(janitor)
+```
+
+## Data Collection
+
+This document will organize the ACL injury datasets used in the project.
+
+```{r}
+#| label: check-project
+
+getwd()
+list.dirs(recursive = FALSE)
+```
+
+## Data Sources
+
+The primary sources for this project include:
+
+- Joseph et al. (2013): ACL injury counts and athlete-exposures by sport and competition setting.
+- Beynnon et al. (2014): First-time noncontact ACL injuries by sex, sport, and competition level.
+- High School RIO annual reports: Reported ACL injury counts by sex across academic years.
+
+## Data Import
+
+Data will be imported and cleaned in the following sections.
+
+```{r}
+#| label: import-joseph-data
+
+joseph_acl <- read_csv(
+  here("data", "raw", "joseph_2013_acl.csv")
+)
+
+glimpse(joseph_acl)
+```
+
+
+## ACL Injury Rates
+
+ACL injury rates are calculated per 10,000 athlete-exposures.
+
+```{r}
+#| label: calculate-injury-rates
+
+joseph_rates <- joseph_acl |>
+  mutate(
+    injury_rate = (acl_injuries / athlete_exposures) * 10000
+  )
+
+joseph_rates |>
+  select(sport, sex, setting, acl_injuries, athlete_exposures, injury_rate) |>
+  print(n = Inf)
+```
+
+
+## Save Processed Data
+
+```{r}
+#| label: save-processed-data
+
+write_csv(
+  joseph_rates,
+  here("data", "processed", "joseph_2013_rates.csv")
+)
+```
+
+```{r}
+#load annual reports data
+rio_acl <- read_csv(
+  here("data", "raw", "rio_acl_annual.csv")
+)
+
+rio_checks <- read_csv(
+  here("data", "raw", "rio_acl_source_checks.csv")
+)
+
+glimpse(rio_acl)
+glimpse(rio_checks)
+
+```
+
+
+## High School RIO Data Validation
+
+```{r}
+#| label: validate-rio-data
+
+# Check missing values
+colSums(is.na(rio_acl))
+
+# Check duplicate year-sex combinations
+rio_acl |>
+  count(year, sex) |>
+  filter(n > 1)
+
+# Check source count discrepancies
+rio_checks |>
+  filter(overall_minus_sex_sum != 0) |>
+  select(year, male_acl, female_acl,
+         reported_overall_acl, overall_minus_sex_sum)
+```
+
+## Annual Athlete-Exposure Data
+
+```{r}
+rio_exposures <- read_csv(
+  here("data", "raw", "rio_exposures_annual.csv"),
+  show_col_types = FALSE
+)
+
+rio_exposure_checks <- read_csv(
+  here("data", "processed", "rio_exposure_checks.csv"),
+  show_col_types = FALSE
+)
+
+glimpse(rio_exposures)
+
+rio_exposure_checks |>
+  count(status)
+
+rio_exposure_checks |>
+  filter(status != "PASS")
+```

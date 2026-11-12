@@ -1,0 +1,383 @@
+year,sport,status,total_exposures,summed_setting_exposures,total_all_injuries,summed_setting_all_injuries,settings
+2008-09,Boys' Ice Hockey,PASS,64877,64877,145,145,Competition;Practice
+2008-09,Boys' Lacrosse,PASS,111792,111792,246,246,Competition;Practice
+2008-09,Boys' Swimming,PASS,117422,117422,23,23,Competition;Practice
+2008-09,Boys' Track,PASS,280291,280291,255,255,Competition;Practice
+2008-09,Boys' baseball,PASS,240590,240590,197,197,Competition;Practice
+2008-09,Boys' basketball,PASS,313656,313656,459,459,Competition;Practice
+2008-09,Boys' football,PASS,766995,766995,2796,2796,Competition;Practice
+2008-09,Boys' soccer,PASS,288955,288955,474,474,Competition;Practice
+2008-09,Boys' wrestling,PASS,247553,247553,544,544,Competition;Practice
+2008-09,Girls' Field Hockey,PASS,106453,106453,193,193,Competition;Practice
+2008-09,Girls' Gymnastics,PASS,19959,19959,43,43,Competition;Practice
+2008-09,Girls' Lacrosse,PASS,86205,86205,148,148,Competition;Practice
+2008-09,Girls' Swimming,PASS,130099,130099,44,44,Competition;Practice
+2008-09,Girls' Track,PASS,224499,224499,237,237,Competition;Practice
+2008-09,Girls' basketball,PASS,256603,256603,420,420,Competition;Practice
+2008-09,Girls' soccer,PASS,246111,246111,555,555,Competition;Practice
+2008-09,Girls' softball,PASS,185559,185559,227,227,Competition;Practice
+2008-09,Girls' volleyball,PASS,240858,240858,243,243,Competition;Practice
+2008-09,Overall,PASS,3928477,3928477,7249,7249,Competition;Practice
+2009-10,Boys' Ice Hockey,PASS,82398,82398,211,211,Competition;Practice
+2009-10,Boys' Lacrosse,PASS,120178,120178,298,298,Competition;Practice
+2009-10,Boys' Swimming,PASS,82269,82269,29,29,Competition;Practice
+2009-10,Boys' Track,PASS,260811,260811,223,223,Competition;Practice
+2009-10,Boys' baseball,PASS,238676,238676,223,223,Competition;Practice
+2009-10,Boys' basketball,PASS,301946,301946,464,464,Competition;Practice
+2009-10,Boys' football,PASS,648845,648845,2607,2607,Competition;Practice
+2009-10,Boys' soccer,PASS,260693,260693,466,466,Competition;Practice
+2009-10,Boys' volleyball,PASS,15593,15593,14,14,Competition;Practice
+2009-10,Boys' wrestling,PASS,250631,250631,572,572,Competition;Practice
+2009-10,Cheerleading,PASS,200247,200247,133,133,Competition;Practice;Performance
+2009-10,Girls' Field Hockey,PASS,120712,120712,217,217,Competition;Practice
+2009-10,Girls' Gymnastics,PASS,24354,24354,58,58,Competition;Practice
+2009-10,Girls' Lacrosse,PASS,83991,83991,136,136,Competition;Practice
+2009-10,Girls' Swimming,PASS,103053,103053,38,38,Competition;Practice
+2009-10,Girls' Track,PASS,214146,214146,254,254,Competition;Practice
+2009-10,Girls' basketball,PASS,247606,247606,385,385,Competition;Practice
+2009-10,Girls' soccer,PASS,227269,227269,479,479,Competition;Practice
+2009-10,Girls' softball,PASS,178106,178106,204,204,Competition;Practice
+2009-10,Girls' volleyball,PASS,244367,244367,247,247,Competition;Practice
+2009-10,Overall,PASS,3905891,3905891,7258,7258,Competition;Practice;Performance
+2010-11,Boys' Ice Hockey,PASS,73699,73699,163,163,Competition;Practice
+2010-11,Boys' Lacrosse,PASS,108001,108001,205,205,Competition;Practice
+2010-11,Boys' Swimming,PASS,75979,75979,14,14,Competition;Practice
+2010-11,Boys' Track,PASS,237419,237419,135,135,Competition;Practice
+2010-11,Boys' baseball,PASS,228648,228648,189,189,Competition;Practice
+2010-11,Boys' basketball,PASS,322972,322972,443,443,Competition;Practice
+2010-11,Boys' football,PASS,649696,649696,2346,2346,Competition;Practice
+2010-11,Boys' soccer,PASS,281155,281155,469,469,Competition;Practice
+2010-11,Boys' volleyball,PASS,19775,19775,16,16,Competition;Practice
+2010-11,Boys' wrestling,PASS,226432,226432,493,493,Competition;Practice
+2010-11,Cheerleading,PASS,167349,167349,98,98,Competition;Practice;Performance
+2010-11,Girls' Field Hockey,PASS,92528,92528,164,164,Competition;Practice
+2010-11,Girls' Gymnastics,PASS,17180,17180,26,26,Competition;Practice
+2010-11,Girls' Lacrosse,PASS,74545,74545,104,104,Competition;Practice
+2010-11,Girls' Swimming,PASS,81334,81334,22,22,Competition;Practice
+2010-11,Girls' Track,PASS,183147,183147,164,164,Competition;Practice
+2010-11,Girls' basketball,PASS,251244,251244,454,454,Competition;Practice
+2010-11,Girls' soccer,PASS,221339,221339,466,466,Competition;Practice
+2010-11,Girls' softball,PASS,172340,172340,167,167,Competition;Practice
+2010-11,Girls' volleyball,PASS,225305,225305,209,209,Competition;Practice
+2010-11,Overall,PASS,3710087,3710087,6347,6347,Competition;Practice;Performance
+2011-12,Boys' Ice Hockey,PASS,32991,32991,67,67,Competition;Practice
+2011-12,Boys' Lacrosse,PASS,76925,76925,178,178,Competition;Practice
+2011-12,Boys' Swimming,PASS,63883,63883,12,12,Competition;Practice
+2011-12,Boys' Track,PASS,221672,221672,165,165,Competition;Practice
+2011-12,Boys' baseball,PASS,210329,210329,182,182,Competition;Practice
+2011-12,Boys' basketball,PASS,298304,298304,410,410,Competition;Practice
+2011-12,Boys' football,PASS,648392,648392,2372,2372,Competition;Practice
+2011-12,Boys' soccer,PASS,237983,237983,408,408,Competition;Practice
+2011-12,Boys' volleyball,PASS,20840,20840,11,11,Competition;Practice
+2011-12,Boys' wrestling,PASS,214710,214710,475,475,Competition;Practice
+2011-12,Cheerleading,PASS,172994,172994,98,98,Competition;Practice;Performance
+2011-12,Girls' Field Hockey,PASS,75740,75740,134,134,Competition;Practice
+2011-12,Girls' Gymnastics,PASS,19246,19246,21,21,Competition;Practice
+2011-12,Girls' Lacrosse,PASS,55175,55175,68,68,Competition;Practice
+2011-12,Girls' Swimming,PASS,73788,73788,28,28,Competition;Practice
+2011-12,Girls' Track,PASS,193123,193123,179,179,Competition;Practice
+2011-12,Girls' basketball,PASS,237140,237140,423,423,Competition;Practice
+2011-12,Girls' soccer,PASS,195223,195223,481,481,Competition;Practice
+2011-12,Girls' softball,PASS,153672,153672,239,239,Competition;Practice
+2011-12,Girls' volleyball,PASS,244409,244409,262,262,Competition;Practice
+2011-12,Overall,PASS,3446539,3446539,6213,6213,Competition;Practice;Performance
+2012-13,Boys' Cross Country,PASS,129244,129244,84,84,Competition;Practice
+2012-13,Boys' Ice Hockey,PASS,57852,57852,117,117,Competition;Practice
+2012-13,Boys' Lacrosse,PASS,112372,112372,209,209,Competition;Practice
+2012-13,Boys' Swimming,PASS,105362,105362,12,12,Competition;Practice
+2012-13,Boys' Track,PASS,287667,287667,157,157,Competition;Practice
+2012-13,Boys' baseball,PASS,288730,288730,246,246,Competition;Practice
+2012-13,Boys' basketball,PASS,376827,376827,568,568,Competition;Practice
+2012-13,Boys' football,PASS,814862,814862,3144,3144,Competition;Practice
+2012-13,Boys' soccer,PASS,291519,291519,416,416,Competition;Practice
+2012-13,Boys' wrestling,PASS,272077,272077,574,574,Competition;Practice
+2012-13,Cheerleading,PASS,262581,262581,192,192,Competition;Practice;Performance
+2012-13,Girls' Cross Country,PASS,113000,113000,124,124,Competition;Practice
+2012-13,Girls' Field Hockey,PASS,83070,83070,123,123,Competition;Practice
+2012-13,Girls' Lacrosse,PASS,82424,82424,102,102,Competition;Practice
+2012-13,Girls' Swimming,PASS,114803,114803,30,30,Competition;Practice
+2012-13,Girls' Track,PASS,236271,236271,203,203,Competition;Practice
+2012-13,Girls' basketball,PASS,298208,298208,581,581,Competition;Practice
+2012-13,Girls' soccer,PASS,238852,238852,556,556,Competition;Practice
+2012-13,Girls' softball,PASS,205072,205072,240,240,Competition;Practice
+2012-13,Girls' volleyball,PASS,279165,279165,284,284,Competition;Practice
+2012-13,Overall,PASS,4649958,4649958,7962,7962,Competition;Practice;Performance
+2013-14,Boys' Cross Country,PASS,154015,154015,111,111,Competition;Practice
+2013-14,Boys' Ice Hockey,PASS,45180,45180,99,99,Competition;Practice
+2013-14,Boys' Lacrosse,PASS,133692,133692,224,224,Competition;Practice
+2013-14,Boys' Swimming,PASS,97228,97228,22,22,Competition;Practice
+2013-14,Boys' Track,PASS,337996,337996,210,210,Competition;Practice
+2013-14,Boys' baseball,PASS,305925,305925,323,323,Competition;Practice
+2013-14,Boys' basketball,PASS,393596,393596,588,588,Competition;Practice
+2013-14,Boys' football,PASS,894576,894576,3497,3497,Competition;Practice
+2013-14,Boys' soccer,PASS,329962,329962,505,505,Competition;Practice
+2013-14,Boys' wrestling,PASS,258247,258247,569,569,Competition;Practice
+2013-14,Cheerleading,PASS,306318,306318,222,222,Competition;Practice;Performance
+2013-14,Girls' Cross Country,PASS,137420,137420,104,104,Competition;Practice
+2013-14,Girls' Field Hockey,PASS,91048,91048,124,124,Competition;Practice
+2013-14,Girls' Lacrosse,PASS,99347,99347,110,110,Competition;Practice
+2013-14,Girls' Swimming,PASS,122557,122557,34,34,Competition;Practice
+2013-14,Girls' Track,PASS,285266,285266,242,242,Competition;Practice
+2013-14,Girls' basketball,PASS,313837,313837,594,594,Competition;Practice
+2013-14,Girls' soccer,PASS,293400,293400,760,760,Competition;Practice
+2013-14,Girls' softball,PASS,228469,228469,263,263,Competition;Practice
+2013-14,Girls' volleyball,PASS,318227,318227,370,370,Competition;Practice
+2013-14,Overall,PASS,5146306,5146306,8971,8971,Competition;Practice;Performance
+2014-15,Boys' Cross Country,PASS,148784,148784,87,87,Competition;Practice
+2014-15,Boys' Ice Hockey,PASS,52034,52034,87,87,Competition;Practice
+2014-15,Boys' Lacrosse,PASS,137016,137016,250,250,Competition;Practice
+2014-15,Boys' Swimming,PASS,103249,103249,19,19,Competition;Practice
+2014-15,Boys' Tennis,PASS,58997,58997,12,12,Competition;Practice
+2014-15,Boys' Track,PASS,290886,290886,196,196,Competition;Practice
+2014-15,Boys' baseball,PASS,286729,286729,304,304,Competition;Practice
+2014-15,Boys' basketball,PASS,412372,412372,551,551,Competition;Practice
+2014-15,Boys' football,PASS,919659,919659,3620,3620,Competition;Practice
+2014-15,Boys' soccer,PASS,330072,330072,575,575,Competition;Practice
+2014-15,Boys' wrestling,PASS,264299,264299,590,590,Competition;Practice
+2014-15,Cheerleading,PASS,297160,297160,223,223,Competition;Practice;Performance
+2014-15,Girls' Cross Country,PASS,131033,131033,127,127,Competition;Practice
+2014-15,Girls' Field Hockey,PASS,82933,82933,162,162,Competition;Practice
+2014-15,Girls' Lacrosse,PASS,101508,101508,176,176,Competition;Practice
+2014-15,Girls' Swimming,PASS,115160,115160,28,28,Competition;Practice
+2014-15,Girls' Tennis,PASS,67366,67366,27,27,Competition;Practice
+2014-15,Girls' Track,PASS,243824,243824,219,219,Competition;Practice
+2014-15,Girls' basketball,PASS,312827,312827,576,576,Competition;Practice
+2014-15,Girls' soccer,PASS,308502,308502,832,832,Competition;Practice
+2014-15,Girls' softball,PASS,208904,208904,240,240,Competition;Practice
+2014-15,Girls' volleyball,PASS,292543,292543,372,372,Competition;Practice
+2014-15,Overall,PASS,5165857,5165857,9273,9273,Competition;Practice;Performance
+2015-16,Boys' Cross Country,PASS,139338,139338,86,86,Competition;Practice
+2015-16,Boys' Ice Hockey,PASS,58247,58247,111,111,Competition;Practice
+2015-16,Boys' Lacrosse,PASS,133189,133189,249,249,Competition;Practice
+2015-16,Boys' Swimming,PASS,89992,89992,17,17,Competition;Practice
+2015-16,Boys' Tennis,PASS,57629,57629,12,12,Competition;Practice
+2015-16,Boys' Track,PASS,282910,282910,198,198,Competition;Practice
+2015-16,Boys' baseball,PASS,258797,258797,221,221,Competition;Practice
+2015-16,Boys' basketball,PASS,342002,342002,546,546,Competition;Practice
+2015-16,Boys' football,PASS,829506,829506,3428,3428,Competition;Practice
+2015-16,Boys' soccer,PASS,273811,273811,539,539,Competition;Practice
+2015-16,Boys' wrestling,PASS,241675,241675,589,589,Competition;Practice
+2015-16,Cheerleading,PASS,282530,282530,193,193,Competition;Practice;Performance
+2015-16,Girls' Cross Country,PASS,120413,120413,138,138,Competition;Practice
+2015-16,Girls' Field Hockey,PASS,70542,70542,102,102,Competition;Practice
+2015-16,Girls' Lacrosse,PASS,99988,99988,174,174,Competition;Practice
+2015-16,Girls' Swimming,PASS,97636,97636,21,21,Competition;Practice
+2015-16,Girls' Tennis,PASS,63427,63427,35,35,Competition;Practice
+2015-16,Girls' Track,PASS,234060,234060,215,215,Competition;Practice
+2015-16,Girls' basketball,PASS,254742,254742,563,563,Competition;Practice
+2015-16,Girls' soccer,PASS,242727,242727,637,637,Competition;Practice
+2015-16,Girls' softball,PASS,195189,195189,251,251,Competition;Practice
+2015-16,Girls' volleyball,PASS,246420,246420,288,288,Competition;Practice
+2015-16,Overall,PASS,4614770,4614770,8613,8613,Competition;Practice;Performance
+2016-17,Boys' Cross Country,PASS,126659,126659,85,85,Competition;Practice
+2016-17,Boys' Ice Hockey,EXPOSURE_MISMATCH,45425,29315,80,11,Practice
+2016-17,Boys' Lacrosse,PASS,111700,111700,248,248,Competition;Practice
+2016-17,Boys' Swimming,PASS,95651,95651,20,20,Competition;Practice
+2016-17,Boys' Tennis,EXPOSURE_MISMATCH,59489,59498,22,22,Competition;Practice
+2016-17,Boys' Track,PASS,258222,258222,176,176,Competition;Practice
+2016-17,Boys' baseball,PASS,221948,221948,198,198,Competition;Practice
+2016-17,Boys' basketball,PASS,292675,292675,430,430,Competition;Practice
+2016-17,Boys' football,INJURY_MISMATCH,676339,676339,2588,2626,Competition;Practice
+2016-17,Boys' soccer,PASS,246595,246595,432,432,Competition;Practice
+2016-17,Boys' wrestling,PASS,200994,200994,425,425,Competition;Practice
+2016-17,Cheerleading,PASS,230207,230207,191,191,Competition;Practice;Performance
+2016-17,Girls' Cross Country,PASS,109061,109061,111,111,Competition;Practice
+2016-17,Girls' Field Hockey,PASS,56112,56112,96,96,Competition;Practice
+2016-17,Girls' Lacrosse,PASS,85970,85970,132,132,Competition;Practice
+2016-17,Girls' Swimming,PASS,104467,104467,29,29,Competition;Practice
+2016-17,Girls' Tennis,PASS,60618,60618,20,20,Competition;Practice
+2016-17,Girls' Track,PASS,216213,216213,220,220,Competition;Practice
+2016-17,Girls' basketball,PASS,212426,212426,394,394,Competition;Practice
+2016-17,Girls' soccer,PASS,199915,199915,502,502,Competition;Practice
+2016-17,Girls' softball,PASS,168496,168496,207,207,Competition;Practice
+2016-17,Girls' volleyball,PASS,227698,227698,240,240,Competition;Practice
+2016-17,Overall,PASS,4006889,4006889,6846,6846,Competition;Practice;Performance
+2017-18,Boys' Cross Country,PASS,145521,145521,92,92,Competition;Practice
+2017-18,Boys' Ice Hockey,PASS,69737,69737,116,116,Competition;Practice
+2017-18,Boys' Lacrosse,PASS,140768,140768,317,317,Competition;Practice
+2017-18,Boys' Swimming,PASS,98660,98660,17,17,Competition;Practice
+2017-18,Boys' Tennis,PASS,65703,65703,23,23,Competition;Practice
+2017-18,Boys' Track,PASS,277419,277419,283,283,Competition;Practice
+2017-18,Boys' baseball,PASS,239316,239316,263,263,Competition;Practice
+2017-18,Boys' basketball,PASS,329310,329310,584,584,Competition;Practice
+2017-18,Boys' football,PASS,703327,703327,3066,3066,Competition;Practice
+2017-18,Boys' soccer,PASS,300226,300226,589,589,Competition;Practice
+2017-18,Boys' wrestling,PASS,203464,203464,590,590,Competition;Practice
+2017-18,Cheerleading,PASS,233657,233657,189,189,Competition;Practice;Performance
+2017-18,Girls' Cross Country,PASS,114111,114111,98,98,Competition;Practice
+2017-18,Girls' Field Hockey,PASS,70954,70954,124,124,Competition;Practice
+2017-18,Girls' Lacrosse,PASS,108606,108606,146,146,Competition;Practice
+2017-18,Girls' Swimming,PASS,107033,107033,40,40,Competition;Practice
+2017-18,Girls' Tennis,PASS,73042,73042,26,26,Competition;Practice
+2017-18,Girls' Track,PASS,239186,239186,245,245,Competition;Practice
+2017-18,Girls' basketball,PASS,238934,238934,529,529,Competition;Practice
+2017-18,Girls' soccer,PASS,243188,243188,664,664,Competition;Practice
+2017-18,Girls' softball,PASS,180462,180462,268,268,Competition;Practice
+2017-18,Girls' volleyball,PASS,260198,260198,413,413,Competition;Practice
+2017-18,Overall,PASS,4442822,4442822,8682,8682,Competition;Practice;Performance
+2018-19,Boys' Cross Country,PASS,126692,126692,101,101,Competition;Practice
+2018-19,Boys' Ice Hockey,PASS,52032,52032,126,126,Competition;Practice
+2018-19,Boys' Lacrosse,PASS,132645,132645,275,275,Competition;Practice
+2018-19,Boys' Swimming,PASS,85434,85434,14,14,Competition;Practice
+2018-19,Boys' Track,PASS,260689,260689,164,164,Competition;Practice
+2018-19,Boys' baseball,PASS,241993,241993,244,244,Competition;Practice
+2018-19,Boys' basketball,PASS,312149,312149,567,567,Competition;Practice
+2018-19,Boys' football,PASS,621653,621653,2328,2328,Competition;Practice
+2018-19,Boys' soccer,PASS,278500,278500,519,519,Competition;Practice
+2018-19,Boys' wrestling,PASS,213076,213076,528,528,Competition;Practice
+2018-19,Cheerleading,PASS,178077,178077,119,119,Competition;Practice;Performance
+2018-19,Girls' Cross Country,PASS,106069,106069,114,114,Competition;Practice
+2018-19,Girls' Field Hockey,PASS,71442,71442,120,120,Competition;Practice
+2018-19,Girls' Lacrosse,PASS,105532,105532,177,177,Competition;Practice
+2018-19,Girls' Swimming,PASS,106201,106201,28,28,Competition;Practice
+2018-19,Girls' Track,PASS,220562,220562,230,230,Competition;Practice
+2018-19,Girls' basketball,PASS,230514,230514,442,442,Competition;Practice
+2018-19,Girls' soccer,PASS,235653,235653,591,591,Competition;Practice
+2018-19,Girls' softball,PASS,172851,172851,243,243,Competition;Practice
+2018-19,Girls' volleyball,PASS,252227,252227,323,323,Competition;Practice
+2018-19,Overall,PASS,4003991,4003991,7253,7253,Competition;Practice;Performance
+2019-20,Boys' Baseball,PASS,48808,48808,48,48,Competition;Practice
+2019-20,Boys' Basketball,PASS,276048,276048,439,439,Competition;Practice
+2019-20,Boys' Cross Country,PASS,100016,100016,74,74,Competition;Practice
+2019-20,Boys' Football,PASS,489178,489178,1900,1900,Competition;Practice
+2019-20,Boys' Ice Hockey,PASS,45400,45400,72,72,Competition;Practice
+2019-20,Boys' Lacrosse,PASS,25021,25021,65,65,Competition;Practice
+2019-20,Boys' Soccer,PASS,212594,212594,413,413,Competition;Practice
+2019-20,Boys' Swimming,PASS,57767,57767,10,10,Competition;Practice
+2019-20,Boys' Track,PASS,48464,48464,42,42,Competition;Practice
+2019-20,Boys' Wrestling,PASS,185060,185060,499,499,Competition;Practice
+2019-20,Cheerleading,PASS,136105,136105,97,97,Competition;Performance;Practice
+2019-20,Girls' Basketball,PASS,191628,191628,397,397,Competition;Practice
+2019-20,Girls' Cross Country,PASS,80595,80595,67,67,Competition;Practice
+2019-20,Girls' Field Hockey,PASS,65285,65285,96,96,Competition;Practice
+2019-20,Girls' Lacrosse,PASS,18984,18984,33,33,Competition;Practice
+2019-20,Girls' Soccer,PASS,159527,159527,395,395,Competition;Practice
+2019-20,Girls' Softball,PASS,37699,37699,39,39,Competition;Practice
+2019-20,Girls' Swimming,PASS,68455,68455,32,32,Competition;Practice
+2019-20,Girls' Track,PASS,43302,43302,47,47,Competition;Practice
+2019-20,Girls' Volleyball,PASS,207280,207280,300,300,Competition;Practice
+2019-20,Overall,PASS,2497216,2497216,5065,5065,Competition;Performance;Practice
+2020-21,Boys' Baseball,PASS,146095,146095,148,148,Competition;Practice
+2020-21,Boys' Basketball,PASS,132270,132270,244,244,Competition;Practice
+2020-21,Boys' Cross Country,PASS,45702,45702,37,37,Competition;Practice
+2020-21,Boys' Football,PASS,271128,271128,910,910,Competition;Practice
+2020-21,Boys' Ice Hockey,PASS,16709,16709,31,31,Competition;Practice
+2020-21,Boys' Lacrosse,PASS,61496,61496,132,132,Competition;Practice
+2020-21,Boys' Soccer,PASS,126201,126201,225,225,Competition;Practice
+2020-21,Boys' Swimming,PASS,22429,22429,3,3,Competition;Practice
+2020-21,Boys' Track,PASS,90585,90585,86,86,Competition;Practice
+2020-21,Boys' Wrestling,PASS,71675,71675,136,136,Competition;Practice
+2020-21,Cheerleading,PASS,55340,55340,42,42,Competition;Performance;Practice
+2020-21,Girls' Basketball,PASS,92963,92963,175,175,Competition;Practice
+2020-21,Girls' Cross Country,PASS,38421,38421,34,34,Competition;Practice
+2020-21,Girls' Field Hockey,PASS,35012,35012,48,48,Competition;Practice
+2020-21,Girls' Lacrosse,PASS,49925,49925,75,75,Competition;Practice
+2020-21,Girls' Soccer,PASS,111733,111733,228,228,Competition;Practice
+2020-21,Girls' Softball,PASS,88368,88368,121,121,Competition;Practice
+2020-21,Girls' Swimming,PASS,31484,31484,6,6,Competition;Practice
+2020-21,Girls' Track,PASS,76256,76256,86,86,Competition;Practice
+2020-21,Girls' Volleyball,PASS,112236,112236,109,109,Competition;Practice
+2020-21,Overall,PASS,1676028,1676028,2876,2876,Competition;Performance;Practice
+2021-22,Boys' Baseball,PASS,182274,182274,167,167,Competition;Practice
+2021-22,Boys' Basketball,PASS,225675,225675,385,385,Competition;Practice
+2021-22,Boys' Cross Country,PASS,58356,58356,42,42,Competition;Practice
+2021-22,Boys' Football,PASS,375772,375772,1483,1483,Competition;Practice
+2021-22,Boys' Ice Hockey,PASS,28159,28159,44,44,Competition;Practice
+2021-22,Boys' Lacrosse,PASS,75973,75973,158,158,Competition;Practice
+2021-22,Boys' Soccer,PASS,169291,169291,293,293,Competition;Practice
+2021-22,Boys' Swimming and Diving,PASS,46973,46973,15,15,Competition;Practice
+2021-22,Boys' Track and Field,PASS,159758,159758,121,121,Competition;Practice
+2021-22,Boys' Wrestling,PASS,142954,142954,412,412,Competition;Practice
+2021-22,Cheerleading,PASS,106454,106454,103,103,Competition;Performance;Practice
+2021-22,Girls' Basketball,PASS,159013,159013,373,373,Competition;Practice
+2021-22,Girls' Cross Country,PASS,44079,44079,41,41,Competition;Practice
+2021-22,Girls' Field Hockey,PASS,47349,47349,99,99,Competition;Practice
+2021-22,Girls' Lacrosse,PASS,57360,57360,114,114,Competition;Practice
+2021-22,Girls' Soccer,PASS,138979,138979,319,319,Competition;Practice
+2021-22,Girls' Softball,PASS,118019,118019,178,178,Competition;Practice
+2021-22,Girls' Swimming and Diving,PASS,52676,52676,21,21,Competition;Practice
+2021-22,Girls' Track and Field,PASS,126586,126586,146,146,Competition;Practice
+2021-22,Girls' Volleyball,PASS,145427,145427,188,188,Competition;Practice
+2021-22,Overall,PASS,2461127,2461127,4702,4702,Competition;Performance;Practice
+2022-23,Boys' Baseball,PASS,195822,195822,253,253,Competition;Practice
+2022-23,Boys' Basketball,PASS,253860,253860,486,486,Competition;Practice
+2022-23,Boys' Cross Country,PASS,55896,55896,40,40,Competition;Practice
+2022-23,Boys' Football,PASS,500212,500212,1913,1913,Competition;Practice
+2022-23,Boys' Ice Hockey,PASS,33595,33595,46,46,Competition;Practice
+2022-23,Boys' Lacrosse,PASS,76720,76720,186,186,Competition;Practice
+2022-23,Boys' Soccer,PASS,197689,197689,368,368,Competition;Practice
+2022-23,Boys' Swimming and Diving,PASS,35460,35460,7,7,Competition;Practice
+2022-23,Boys' Track and Field,PASS,155981,155981,181,181,Competition;Practice
+2022-23,Boys' Wrestling,PASS,176175,176175,550,550,Competition;Practice
+2022-23,Cheerleading,PASS,98601,98601,77,77,Competition;Performance;Practice
+2022-23,Girls' Basketball,PASS,167730,167730,382,382,Competition;Practice
+2022-23,Girls' Cross Country,PASS,41712,41712,36,36,Competition;Practice
+2022-23,Girls' Field Hockey,PASS,42595,42595,78,78,Competition;Practice
+2022-23,Girls' Lacrosse,PASS,49492,49492,110,110,Competition;Practice
+2022-23,Girls' Soccer,PASS,153043,153043,375,375,Competition;Practice
+2022-23,Girls' Softball,PASS,128017,128017,195,195,Competition;Practice
+2022-23,Girls' Swimming and Diving,PASS,36434,36434,3,3,Competition;Practice
+2022-23,Girls' Track and Field,PASS,107657,107657,110,110,Competition;Practice
+2022-23,Girls' Volleyball,PASS,174811,174811,238,238,Competition;Practice
+2022-23,Overall,PASS,2681502,2681502,5634,5634,Competition;Performance;Practice
+2023-24,Boys' Baseball,PASS,186636,186636,205,205,Competition;Practice
+2023-24,Boys' Basketball,PASS,232407,232407,405,405,Competition;Practice
+2023-24,Boys' Cross Country,PASS,61725,61725,55,55,Competition;Practice
+2023-24,Boys' Football,PASS,475526,475526,1728,1728,Competition;Practice
+2023-24,Boys' Ice Hockey,PASS,33584,33584,47,47,Competition;Practice
+2023-24,Boys' Lacrosse,PASS,74751,74751,157,157,Competition;Practice
+2023-24,Boys' Soccer,PASS,219722,219722,419,419,Competition;Practice
+2023-24,Boys' Swimming and Diving,PASS,37768,37768,5,5,Competition;Practice
+2023-24,Boys' Track and Field,PASS,135368,135368,176,176,Competition;Practice
+2023-24,Boys' Wrestling,PASS,191630,191630,483,483,Competition;Practice
+2023-24,Cheerleading,PASS,82478,82478,87,87,Competition;Performance;Practice
+2023-24,Girls' Basketball,PASS,147895,147895,351,351,Competition;Practice
+2023-24,Girls' Cross Country,PASS,48836,48836,75,75,Competition;Practice
+2023-24,Girls' Field Hockey,PASS,51909,51909,93,93,Competition;Practice
+2023-24,Girls' Lacrosse,PASS,55401,55401,93,93,Competition;Practice
+2023-24,Girls' Soccer,PASS,179428,179428,480,480,Competition;Practice
+2023-24,Girls' Softball,PASS,119881,119881,169,169,Competition;Practice
+2023-24,Girls' Swimming and Diving,PASS,36179,36179,11,11,Competition;Practice
+2023-24,Girls' Track and Field,PASS,118513,118513,151,151,Competition;Practice
+2023-24,Girls' Volleyball,PASS,174590,174590,208,208,Competition;Practice
+2023-24,Overall,PASS,2664227,2664227,5398,5398,Competition;Performance;Practice
+2024-25,Boys' Baseball,PASS,185065,185065,206,206,Competition;Practice
+2024-25,Boys' Basketball,PASS,238927,238927,416,416,Competition;Practice
+2024-25,Boys' Cross Country,PASS,53701,53701,60,60,Competition;Practice
+2024-25,Boys' Football,PASS,441662,441662,1789,1789,Competition;Practice
+2024-25,Boys' Ice Hockey,PASS,36210,36210,51,51,Competition;Practice
+2024-25,Boys' Lacrosse,PASS,87482,87482,220,220,Competition;Practice
+2024-25,Boys' Soccer,PASS,218731,218731,427,427,Competition;Practice
+2024-25,Boys' Track and Field,PASS,128148,128148,124,124,Competition;Practice
+2024-25,Boys' Wrestling,PASS,183990,183990,530,530,Competition;Practice
+2024-25,Cheerleading,PASS,82827,82827,89,89,Competition;Performance;Practice
+2024-25,Girls' Basketball,PASS,154423,154423,317,317,Competition;Practice
+2024-25,Girls' Cross Country,PASS,46567,46567,49,49,Competition;Practice
+2024-25,Girls' Field Hockey,PASS,45792,45792,86,86,Competition;Practice
+2024-25,Girls' Lacrosse,PASS,65425,65425,123,123,Competition;Practice
+2024-25,Girls' Soccer,PASS,168509,168509,489,489,Competition;Practice
+2024-25,Girls' Softball,PASS,115592,115592,154,154,Competition;Practice
+2024-25,Girls' Track and Field,PASS,111916,111916,100,100,Competition;Practice
+2024-25,Girls' Volleyball,PASS,174374,174374,244,244,Competition;Practice
+2024-25,Girls' Wrestling,PASS,35275,35275,118,118,Competition;Practice
+2024-25,Overall,PASS,2574616,2574616,5592,5592,Competition;Performance;Practice
+2025-26,Boys' Baseball,PASS,161383,161383,171,171,Competition;Practice
+2025-26,Boys' Basketball,PASS,212479,212479,376,376,Competition;Practice
+2025-26,Boys' Cross Country,PASS,34147,34147,25,25,Competition;Practice
+2025-26,Boys' Football,PASS,382639,382639,1383,1383,Competition;Practice
+2025-26,Boys' Ice Hockey,PASS,33803,33803,50,50,Competition;Practice
+2025-26,Boys' Lacrosse,PASS,78937,78937,213,213,Competition;Practice
+2025-26,Boys' Soccer,PASS,193906,193906,380,380,Competition;Practice
+2025-26,Boys' Track and Field,PASS,88553,88553,111,111,Competition;Practice
+2025-26,Boys' Wrestling,PASS,157822,157822,368,368,Competition;Practice
+2025-26,Cheerleading,PASS,75319,75319,69,69,Competition;Performance;Practice
+2025-26,Girls' Basketball,PASS,134536,134536,248,248,Competition;Practice
+2025-26,Girls' Cross Country,PASS,31841,31841,22,22,Competition;Practice
+2025-26,Girls' Field Hockey,PASS,47993,47993,95,95,Competition;Practice
+2025-26,Girls' Lacrosse,PASS,62804,62804,121,121,Competition;Practice
+2025-26,Girls' Soccer,PASS,154382,154382,338,338,Competition;Practice
+2025-26,Girls' Softball,PASS,104539,104539,130,130,Competition;Practice
+2025-26,Girls' Track and Field,PASS,72601,72601,81,81,Competition;Practice
+2025-26,Girls' Volleyball,PASS,155102,155102,203,203,Competition;Practice
+2025-26,Girls' Wrestling,PASS,36983,36983,126,126,Competition;Practice
+2025-26,Overall,PASS,2219769,2219769,4510,4510,Competition;Performance;Practice

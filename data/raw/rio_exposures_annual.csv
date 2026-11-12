@@ -1,0 +1,1180 @@
+year,sport,setting,all_injuries,athlete_exposures,reported_rate_per_1000,source_table,sample_type,source_report
+2008-09,Overall,Total,7249,3928477,1.85,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Overall,Competition,3753,1012087,3.71,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Overall,Practice,3496,2916390,1.2,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' football,Total,2796,766995,3.65,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' football,Competition,1490,132122,11.28,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' football,Practice,1306,634873,2.06,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' soccer,Total,474,288955,1.64,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' soccer,Competition,309,87337,3.54,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' soccer,Practice,165,201618,0.82,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' soccer,Total,555,246111,2.26,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' soccer,Competition,353,74312,4.75,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' soccer,Practice,202,171799,1.18,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' volleyball,Total,243,240858,1.01,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' volleyball,Competition,88,81617,1.08,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' volleyball,Practice,155,159241,0.97,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' basketball,Total,459,313656,1.46,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' basketball,Competition,229,92788,2.47,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' basketball,Practice,230,220868,1.04,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' basketball,Total,420,256603,1.64,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' basketball,Competition,259,76915,3.37,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' basketball,Practice,161,179688,0.9,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' wrestling,Total,544,247553,2.2,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' wrestling,Competition,210,64616,3.25,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' wrestling,Practice,334,182937,1.83,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' baseball,Total,197,240590,0.82,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' baseball,Competition,111,83730,1.33,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' baseball,Practice,86,156860,0.55,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' softball,Total,227,185559,1.22,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' softball,Competition,121,63684,1.9,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' softball,Practice,106,121875,0.87,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' Field Hockey,Total,193,106453,1.81,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' Field Hockey,Competition,91,32739,2.78,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' Field Hockey,Practice,102,73714,1.38,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' Gymnastics,Total,43,19959,2.15,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' Gymnastics,Competition,14,4043,3.46,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' Gymnastics,Practice,29,15916,1.82,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' Ice Hockey,Total,145,64877,2.23,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' Ice Hockey,Competition,123,20237,6.08,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' Ice Hockey,Practice,22,44640,0.49,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' Lacrosse,Total,246,111792,2.2,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' Lacrosse,Competition,146,33755,4.33,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' Lacrosse,Practice,100,78037,1.28,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' Lacrosse,Total,148,86205,1.72,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' Lacrosse,Competition,70,26187,2.67,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' Lacrosse,Practice,78,60018,1.3,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' Swimming,Total,23,117422,0.2,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' Swimming,Competition,3,21920,0.14,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' Swimming,Practice,20,95502,0.21,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' Swimming,Total,44,130099,0.34,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' Swimming,Competition,8,24789,0.32,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' Swimming,Practice,36,105310,0.34,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' Track,Total,255,280291,0.91,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' Track,Competition,76,50514,1.5,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Boys' Track,Practice,179,229777,0.78,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' Track,Total,237,224499,1.06,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' Track,Competition,52,40782,1.28,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2008-09,Girls' Track,Practice,185,183717,1.01,Table 2.1,Convenience,2008-09-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Overall,Total,7258,3905891,1.86,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Overall,Competition,3653,998567,3.66,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Overall,Practice,3583,2868613,1.25,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Overall,Performance,22,38711,0.57,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' football,Total,2607,648845,4.02,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' football,Competition,1365,107323,12.72,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' football,Practice,1242,541522,2.29,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' soccer,Total,466,260693,1.79,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' soccer,Competition,284,79235,3.58,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' soccer,Practice,182,181458,1.0,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' soccer,Total,479,227269,2.11,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' soccer,Competition,317,70827,4.48,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' soccer,Practice,162,156442,1.04,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' volleyball,Total,14,15593,0.9,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' volleyball,Competition,7,5255,1.33,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' volleyball,Practice,7,10338,0.68,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' volleyball,Total,247,244367,1.01,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' volleyball,Competition,82,81237,1.01,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' volleyball,Practice,165,163130,1.01,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' basketball,Total,464,301946,1.54,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' basketball,Competition,251,89153,2.82,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' basketball,Practice,213,212793,1.0,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' basketball,Total,385,247606,1.55,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' basketball,Competition,200,76740,2.61,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' basketball,Practice,185,170866,1.08,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' wrestling,Total,572,250631,2.28,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' wrestling,Competition,230,67587,3.4,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' wrestling,Practice,342,183044,1.87,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' baseball,Total,223,238676,0.93,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' baseball,Competition,126,83503,1.51,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' baseball,Practice,97,155173,0.63,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' softball,Total,204,178106,1.15,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' softball,Competition,101,60131,1.68,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' softball,Practice,103,117975,0.87,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' Field Hockey,Total,217,120712,1.8,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' Field Hockey,Competition,102,37691,2.71,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' Field Hockey,Practice,115,83021,1.39,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' Gymnastics,Total,58,24354,2.38,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' Gymnastics,Competition,17,4388,3.87,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' Gymnastics,Practice,41,19966,2.05,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' Ice Hockey,Total,211,82398,2.56,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' Ice Hockey,Competition,151,27181,5.56,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' Ice Hockey,Practice,60,55217,1.09,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' Lacrosse,Total,298,120178,2.48,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' Lacrosse,Competition,187,38235,4.89,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' Lacrosse,Practice,111,81943,1.35,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' Lacrosse,Total,136,83991,1.62,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' Lacrosse,Competition,76,26144,2.91,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' Lacrosse,Practice,60,57847,1.04,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' Swimming,Total,29,82269,0.35,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' Swimming,Competition,3,15636,0.19,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' Swimming,Practice,26,66633,0.39,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' Swimming,Total,38,103053,0.37,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' Swimming,Competition,4,20775,0.19,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' Swimming,Practice,34,82278,0.41,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' Track,Total,223,260811,0.86,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' Track,Competition,81,49536,1.64,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Boys' Track,Practice,142,211275,0.67,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' Track,Total,254,214146,1.19,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' Track,Competition,58,41578,1.39,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Girls' Track,Practice,196,172568,1.14,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Cheerleading,Total,133,200247,0.66,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Cheerleading,Competition,11,16412,0.67,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Cheerleading,Practice,100,145124,0.69,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2009-10,Cheerleading,Performance,22,38711,0.57,Table 2.1,Convenience,2009-10-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Overall,Total,6347,3710087,1.71,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Overall,Competition,3444,945400,3.64,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Overall,Practice,2892,2735000,1.06,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Overall,Performance,11,29687,0.37,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' football,Total,2346,649696,3.61,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' football,Competition,1317,107752,12.22,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' football,Practice,1029,541944,1.9,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' soccer,Total,469,281155,1.67,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' soccer,Competition,292,82927,3.52,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' soccer,Practice,177,198228,0.89,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' soccer,Total,466,221339,2.11,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' soccer,Competition,314,69337,4.53,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' soccer,Practice,152,152002,1.0,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' volleyball,Total,16,19775,0.81,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' volleyball,Competition,3,6620,0.45,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' volleyball,Practice,13,13155,0.99,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' volleyball,Total,209,225305,0.93,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' volleyball,Competition,90,77348,1.16,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' volleyball,Practice,119,147957,0.8,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' basketball,Total,443,322972,1.37,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' basketball,Competition,228,97788,2.33,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' basketball,Practice,215,225184,0.95,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' basketball,Total,454,251244,1.81,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' basketball,Competition,277,77174,3.59,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' basketball,Practice,177,174070,1.02,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' wrestling,Total,493,226432,2.18,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' wrestling,Competition,213,56509,3.77,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' wrestling,Practice,280,169923,1.65,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' baseball,Total,189,228648,0.83,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' baseball,Competition,111,77267,1.44,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' baseball,Practice,78,151381,0.52,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' softball,Total,167,172340,0.97,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' softball,Competition,86,56738,1.52,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' softball,Practice,81,115602,0.7,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' Field Hockey,Total,164,92528,1.77,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' Field Hockey,Competition,87,30000,2.9,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' Field Hockey,Practice,77,62528,1.23,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' Gymnastics,Total,26,17180,1.51,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' Gymnastics,Competition,8,3317,2.41,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' Gymnastics,Practice,18,13863,1.3,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' Ice Hockey,Total,163,73699,2.21,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' Ice Hockey,Competition,134,23794,5.63,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' Ice Hockey,Practice,29,49905,0.58,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' Lacrosse,Total,205,108001,1.9,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' Lacrosse,Competition,124,32344,3.83,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' Lacrosse,Practice,81,75657,1.07,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' Lacrosse,Total,104,74545,1.4,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' Lacrosse,Competition,50,22727,2.2,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' Lacrosse,Practice,54,51818,1.04,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' Swimming,Total,14,75979,0.18,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' Swimming,Competition,1,15269,0.07,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' Swimming,Practice,13,60710,0.21,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' Swimming,Total,22,81334,0.27,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' Swimming,Competition,6,15864,0.38,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' Swimming,Practice,16,65470,0.24,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' Track,Total,135,237419,0.57,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' Track,Competition,49,45036,1.09,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Boys' Track,Practice,86,192383,0.45,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' Track,Total,164,183147,0.9,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' Track,Competition,47,34723,1.35,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Girls' Track,Practice,117,148424,0.79,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Cheerleading,Total,98,167349,0.59,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Cheerleading,Competition,7,12866,0.54,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Cheerleading,Practice,80,124796,0.64,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2010-11,Cheerleading,Performance,11,29687,0.37,Table 2.1,Convenience,2010-11-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Overall,Total,6213,3446539,1.8,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Overall,Competition,3157,866206,3.64,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Overall,Practice,3041,2547542,1.19,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Overall,Performance,15,32791,0.46,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' football,Total,2372,648392,3.66,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' football,Competition,1240,104795,11.83,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' football,Practice,1132,543597,2.08,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' soccer,Total,408,237983,1.71,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' soccer,Competition,255,69427,3.67,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' soccer,Practice,153,168556,0.91,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' soccer,Total,481,195223,2.46,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' soccer,Competition,316,57920,5.46,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' soccer,Practice,165,137303,1.2,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' volleyball,Total,11,20840,0.53,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' volleyball,Competition,8,7470,1.07,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' volleyball,Practice,3,13370,0.22,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' volleyball,Total,262,244409,1.07,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' volleyball,Competition,112,81701,1.37,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' volleyball,Practice,150,162708,0.92,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' basketball,Total,410,298304,1.37,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' basketball,Competition,225,87673,2.57,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' basketball,Practice,185,210631,0.88,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' basketball,Total,423,237140,1.78,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' basketball,Competition,245,69877,3.51,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' basketball,Practice,178,167263,1.06,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' wrestling,Total,475,214710,2.21,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' wrestling,Competition,189,56794,3.33,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' wrestling,Practice,286,157916,1.81,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' baseball,Total,182,210329,0.87,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' baseball,Competition,95,75256,1.26,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' baseball,Practice,87,135073,0.64,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' softball,Total,239,153672,1.56,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' softball,Competition,123,53533,2.3,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' softball,Practice,116,100139,1.16,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' Field Hockey,Total,134,75740,1.77,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' Field Hockey,Competition,58,23169,2.5,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' Field Hockey,Practice,76,52571,1.45,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' Gymnastics,Total,21,19246,1.09,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' Gymnastics,Competition,6,3278,1.83,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' Gymnastics,Practice,15,15968,0.94,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' Ice Hockey,Total,67,32991,2.03,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' Ice Hockey,Competition,48,11474,4.18,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' Ice Hockey,Practice,19,21517,0.88,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' Lacrosse,Total,178,76925,2.31,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' Lacrosse,Competition,105,24276,4.33,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' Lacrosse,Practice,73,52649,1.39,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' Lacrosse,Total,68,55175,1.23,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' Lacrosse,Competition,27,17453,1.55,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' Lacrosse,Practice,41,37722,1.09,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' Swimming,Total,12,63883,0.17,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' Swimming,Competition,1,12231,0.08,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' Swimming,Practice,11,51652,0.21,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' Swimming,Total,28,73788,0.38,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' Swimming,Competition,2,13841,0.14,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' Swimming,Practice,26,59947,0.43,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' Track,Total,165,221672,0.74,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' Track,Competition,52,44889,1.16,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Boys' Track,Practice,113,176783,0.64,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' Track,Total,179,193123,0.93,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' Track,Competition,42,39193,1.07,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Girls' Track,Practice,137,153930,0.89,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Cheerleading,Total,98,172994,0.57,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Cheerleading,Competition,8,11956,0.67,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Cheerleading,Practice,75,128247,0.58,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2011-12,Cheerleading,Performance,15,32791,0.46,Table 2.1,Convenience,2011-12-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Overall,Total,7962,4649958,1.71,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Overall,Competition,4121,1149996,3.58,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Overall,Practice,3818,3448934,1.11,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Overall,Performance,23,51028,0.45,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' football,Total,3144,814862,3.86,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' football,Competition,1679,138335,12.14,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' football,Practice,1465,676527,2.17,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' soccer,Total,416,291519,1.43,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' soccer,Competition,270,87862,3.07,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' soccer,Practice,146,203657,0.72,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' soccer,Total,556,238852,2.33,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' soccer,Competition,412,72161,5.71,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' soccer,Practice,144,166691,0.86,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' volleyball,Total,284,279165,1.02,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' volleyball,Competition,111,94448,1.18,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' volleyball,Practice,173,184717,0.94,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' basketball,Total,568,376827,1.51,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' basketball,Competition,300,114787,2.61,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' basketball,Practice,268,262040,1.02,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' basketball,Total,581,298208,1.95,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' basketball,Competition,326,94049,3.47,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' basketball,Practice,255,204159,1.25,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' wrestling,Total,574,272077,2.11,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' wrestling,Competition,231,72909,3.17,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' wrestling,Practice,343,199168,1.72,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' baseball,Total,246,288730,0.85,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' baseball,Competition,131,99222,1.32,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' baseball,Practice,115,189508,0.61,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' softball,Total,240,205072,1.17,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' softball,Competition,131,70041,1.87,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' softball,Practice,109,135031,0.81,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' Field Hockey,Total,123,83070,1.48,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' Field Hockey,Competition,58,27324,2.12,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' Field Hockey,Practice,65,55746,1.17,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' Ice Hockey,Total,117,57852,2.02,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' Ice Hockey,Competition,98,19039,5.15,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' Ice Hockey,Practice,19,38813,0.49,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' Lacrosse,Total,209,112372,1.86,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' Lacrosse,Competition,132,35268,3.74,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' Lacrosse,Practice,77,77104,1.0,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' Lacrosse,Total,102,82424,1.24,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' Lacrosse,Competition,65,26995,2.41,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' Lacrosse,Practice,37,55429,0.67,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' Swimming,Total,12,105362,0.11,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' Swimming,Competition,1,18773,0.05,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' Swimming,Practice,11,86589,0.13,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' Swimming,Total,30,114803,0.26,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' Swimming,Competition,10,21033,0.48,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' Swimming,Practice,20,93770,0.21,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' Track,Total,157,287667,0.55,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' Track,Competition,60,55368,1.08,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' Track,Practice,97,232299,0.42,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' Track,Total,203,236271,0.86,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' Track,Competition,48,44163,1.09,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' Track,Practice,155,192108,0.81,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' Cross Country,Total,84,129244,0.65,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' Cross Country,Competition,17,21845,0.78,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Boys' Cross Country,Practice,67,107399,0.62,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' Cross Country,Total,124,113000,1.1,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' Cross Country,Competition,22,19519,1.13,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Girls' Cross Country,Practice,102,93481,1.09,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Cheerleading,Total,192,262581,0.73,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Cheerleading,Competition,19,16855,1.13,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Cheerleading,Practice,150,194698,0.77,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2012-13,Cheerleading,Performance,23,51028,0.45,Table 2.1,Convenience,2012-13-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Overall,Total,8971,5146306,1.74,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Overall,Competition,4486,1267234,3.54,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Overall,Practice,4463,3819337,1.17,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Overall,Performance,22,59735,0.37,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' football,Total,3497,894576,3.91,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' football,Competition,1774,160877,11.03,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' football,Practice,1723,733699,2.35,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' soccer,Total,505,329962,1.53,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' soccer,Competition,322,99900,3.22,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' soccer,Practice,183,230062,0.8,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' soccer,Total,760,293400,2.59,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' soccer,Competition,515,89748,5.74,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' soccer,Practice,245,203652,1.2,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' volleyball,Total,370,318227,1.16,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' volleyball,Competition,154,105337,1.46,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' volleyball,Practice,216,212890,1.01,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' basketball,Total,588,393596,1.49,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' basketball,Competition,297,121907,2.44,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' basketball,Practice,291,271689,1.07,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' basketball,Total,594,313837,1.89,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' basketball,Competition,361,98110,3.68,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' basketball,Practice,233,215727,1.08,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' wrestling,Total,569,258247,2.2,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' wrestling,Competition,247,66284,3.73,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' wrestling,Practice,322,191963,1.68,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' baseball,Total,323,305925,1.06,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' baseball,Competition,178,106274,1.67,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' baseball,Practice,145,199651,0.73,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' softball,Total,263,228469,1.15,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' softball,Competition,111,77196,1.44,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' softball,Practice,152,151273,1.0,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' Field Hockey,Total,124,91048,1.36,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' Field Hockey,Competition,61,29115,2.1,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' Field Hockey,Practice,63,61933,1.02,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' Ice Hockey,Total,99,45180,2.19,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' Ice Hockey,Competition,85,16039,5.3,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' Ice Hockey,Practice,14,29141,0.48,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' Lacrosse,Total,224,133692,1.68,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' Lacrosse,Competition,145,39696,3.65,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' Lacrosse,Practice,79,93996,0.84,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' Lacrosse,Total,110,99347,1.11,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' Lacrosse,Competition,53,30286,1.75,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' Lacrosse,Practice,57,69061,0.83,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' Swimming,Total,22,97228,0.23,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' Swimming,Competition,3,17314,0.17,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' Swimming,Practice,19,79914,0.24,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' Swimming,Total,34,122557,0.28,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' Swimming,Competition,6,21648,0.28,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' Swimming,Practice,28,100909,0.28,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' Track,Total,210,337996,0.62,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' Track,Competition,75,65338,1.15,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' Track,Practice,135,272658,0.5,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' Track,Total,242,285266,0.85,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' Track,Competition,49,53852,0.91,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' Track,Practice,193,231414,0.83,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Cheerleading,Total,222,306318,0.72,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Cheerleading,Competition,15,18206,0.82,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Cheerleading,Practice,185,228377,0.81,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Cheerleading,Performance,22,59735,0.37,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' Cross Country,Total,111,154015,0.72,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' Cross Country,Competition,24,27011,0.89,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Boys' Cross Country,Practice,87,127004,0.69,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' Cross Country,Total,104,137420,0.76,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' Cross Country,Competition,11,23096,0.48,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2013-14,Girls' Cross Country,Practice,93,114324,0.81,Table 2.1,Convenience,2013-14-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Overall,Total,9273,5165857,1.8,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Overall,Competition,4891,1285926,3.8,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Overall,Practice,4353,3822140,1.14,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Overall,Performance,29,57791,0.5,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' football,Total,3620,919659,3.94,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' football,Competition,1957,157332,12.44,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' football,Practice,1663,762327,2.18,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' soccer,Total,575,330072,1.74,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' soccer,Competition,376,101172,3.72,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' soccer,Practice,199,228900,0.87,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' soccer,Total,832,308502,2.7,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' soccer,Competition,582,98288,5.92,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' soccer,Practice,250,210214,1.19,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' volleyball,Total,372,292543,1.27,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' volleyball,Competition,164,97074,1.69,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' volleyball,Practice,208,195469,1.06,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' basketball,Total,551,412372,1.34,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' basketball,Competition,297,128053,2.32,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' basketball,Practice,254,284319,0.89,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' basketball,Total,576,312827,1.84,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' basketball,Competition,347,97541,3.56,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' basketball,Practice,229,215286,1.06,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' wrestling,Total,590,264299,2.23,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' wrestling,Competition,244,62792,3.89,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' wrestling,Practice,346,201507,1.72,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' baseball,Total,304,286729,1.06,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' baseball,Competition,188,101791,1.85,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' baseball,Practice,116,184938,0.63,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' softball,Total,240,208904,1.15,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' softball,Competition,134,73033,1.83,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' softball,Practice,106,135871,0.78,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' Field Hockey,Total,162,82933,1.95,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' Field Hockey,Competition,78,26609,2.93,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' Field Hockey,Practice,84,56324,1.49,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' Ice Hockey,Total,87,52034,1.67,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' Ice Hockey,Competition,69,18269,3.78,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' Ice Hockey,Practice,18,33765,0.53,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' Lacrosse,Total,250,137016,1.82,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' Lacrosse,Competition,157,42448,3.7,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' Lacrosse,Practice,93,94568,0.98,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' Lacrosse,Total,176,101508,1.73,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' Lacrosse,Competition,85,31344,2.71,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' Lacrosse,Practice,91,70164,1.3,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' Swimming,Total,19,103249,0.18,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' Swimming,Competition,2,18801,0.11,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' Swimming,Practice,17,84448,0.2,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' Swimming,Total,28,115160,0.24,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' Swimming,Competition,6,19880,0.3,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' Swimming,Practice,22,95280,0.23,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' Track,Total,196,290886,0.67,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' Track,Competition,69,59974,1.15,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' Track,Practice,127,230912,0.55,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' Track,Total,219,243824,0.9,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' Track,Competition,60,49621,1.21,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' Track,Practice,159,194203,0.82,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Cheerleading,Total,223,297160,0.75,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Cheerleading,Competition,16,18064,0.89,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Cheerleading,Practice,178,221305,0.8,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Cheerleading,Performance,29,57791,0.5,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' Cross Country,Total,87,148784,0.58,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' Cross Country,Competition,14,24000,0.58,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' Cross Country,Practice,73,124784,0.59,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' Cross Country,Total,127,131033,0.97,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' Cross Country,Competition,26,21276,1.22,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' Cross Country,Practice,101,109757,0.92,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' Tennis,Total,12,58997,0.2,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' Tennis,Competition,8,18774,0.43,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Boys' Tennis,Practice,4,40223,0.1,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' Tennis,Total,27,67366,0.4,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' Tennis,Competition,12,19790,0.61,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2014-15,Girls' Tennis,Practice,15,47576,0.32,Table 2.1,Convenience,2014-15-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Overall,Total,8613,4614770,1.87,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Overall,Competition,4642,1126046,4.12,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Overall,Practice,3950,3433387,1.15,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Overall,Performance,21,55337,0.38,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' football,Total,3428,829506,4.13,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' football,Competition,1945,147552,13.18,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' football,Practice,1483,681954,2.17,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' soccer,Total,539,273811,1.97,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' soccer,Competition,344,84941,4.05,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' soccer,Practice,195,188870,1.03,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' soccer,Total,637,242727,2.62,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' soccer,Competition,448,74109,6.05,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' soccer,Practice,189,168618,1.12,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' volleyball,Total,288,246420,1.17,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' volleyball,Competition,120,80581,1.49,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' volleyball,Practice,168,165839,1.01,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' basketball,Total,546,342002,1.6,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' basketball,Competition,296,103451,2.86,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' basketball,Practice,250,238551,1.05,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' basketball,Total,563,254742,2.21,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' basketball,Competition,335,78024,4.29,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' basketball,Practice,228,176718,1.29,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' wrestling,Total,589,241675,2.44,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' wrestling,Competition,243,60417,4.02,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' wrestling,Practice,346,181258,1.91,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' baseball,Total,221,258797,0.85,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' baseball,Competition,131,90299,1.45,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' baseball,Practice,90,168498,0.53,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' softball,Total,251,195189,1.29,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' softball,Competition,150,68230,2.2,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' softball,Practice,101,126959,0.8,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' Field Hockey,Total,102,70542,1.45,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' Field Hockey,Competition,48,21748,2.21,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' Field Hockey,Practice,54,48794,1.11,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' Ice Hockey,Total,111,58247,1.91,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' Ice Hockey,Competition,99,21849,4.53,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' Ice Hockey,Practice,12,36398,0.33,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' Lacrosse,Total,249,133189,1.87,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' Lacrosse,Competition,167,39277,4.25,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' Lacrosse,Practice,82,93912,0.87,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' Lacrosse,Total,174,99988,1.74,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' Lacrosse,Competition,100,30749,3.25,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' Lacrosse,Practice,74,69239,1.07,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' Swimming,Total,17,89992,0.19,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' Swimming,Competition,3,15561,0.19,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' Swimming,Practice,14,74431,0.19,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' Swimming,Total,21,97636,0.22,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' Swimming,Competition,4,18131,0.22,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' Swimming,Practice,17,79505,0.21,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' Track,Total,198,282910,0.7,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' Track,Competition,72,53030,1.36,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' Track,Practice,126,229880,0.55,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' Track,Total,215,234060,0.92,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' Track,Competition,54,43963,1.23,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' Track,Practice,161,190097,0.85,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Cheerleading,Total,193,282530,0.68,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Cheerleading,Competition,16,14895,1.07,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Cheerleading,Practice,156,212298,0.73,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Cheerleading,Performance,21,55337,0.38,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' Cross Country,Total,86,139338,0.62,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' Cross Country,Competition,16,22798,0.7,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' Cross Country,Practice,70,116540,0.6,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' Cross Country,Total,138,120413,1.15,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' Cross Country,Competition,31,19792,1.57,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' Cross Country,Practice,107,100621,1.06,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' Tennis,Total,12,57629,0.21,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' Tennis,Competition,8,17313,0.46,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Boys' Tennis,Practice,4,40316,0.1,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' Tennis,Total,35,63427,0.55,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' Tennis,Competition,12,19336,0.62,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2015-16,Girls' Tennis,Practice,23,44091,0.52,Table 2.1,Convenience,2015-16-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Overall,Total,6846,4006889,1.71,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Overall,Competition,3669,974333,3.77,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Overall,Practice,3151,2989138,1.05,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Overall,Performance,26,43418,0.6,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' football,Total,2588,676339,3.83,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' football,Competition,1479,113877,12.99,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' football,Practice,1147,562462,2.04,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' soccer,Total,432,246595,1.75,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' soccer,Competition,289,75751,3.82,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' soccer,Practice,143,170844,0.84,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' soccer,Total,502,199915,2.51,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' soccer,Competition,384,61967,6.2,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' soccer,Practice,118,137948,0.86,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' volleyball,Total,240,227698,1.05,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' volleyball,Competition,122,74068,1.65,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' volleyball,Practice,118,153630,0.77,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' basketball,Total,430,292675,1.47,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' basketball,Competition,226,89868,2.51,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' basketball,Practice,204,202807,1.01,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' basketball,Total,394,212426,1.85,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' basketball,Competition,248,67368,3.68,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' basketball,Practice,146,145058,1.01,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' wrestling,Total,425,200994,2.11,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' wrestling,Competition,195,49986,3.9,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' wrestling,Practice,230,151008,1.52,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' baseball,Total,198,221948,0.89,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' baseball,Competition,121,78353,1.54,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' baseball,Practice,77,143595,0.54,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' softball,Total,207,168496,1.23,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' softball,Competition,95,58686,1.62,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' softball,Practice,112,109810,1.02,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' Field Hockey,Total,96,56112,1.71,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' Field Hockey,Competition,50,17797,2.81,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' Field Hockey,Practice,46,38315,1.2,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' Ice Hockey,Total,80,45425,1.76,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' Ice Hockey,Practice,11,29315,0.38,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' Lacrosse,Total,248,111700,2.22,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' Lacrosse,Competition,143,32656,4.38,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' Lacrosse,Practice,105,79044,1.33,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' Lacrosse,Total,132,85970,1.54,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' Lacrosse,Competition,82,26482,3.1,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' Lacrosse,Practice,50,59488,0.84,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' Swimming,Total,20,95651,0.21,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' Swimming,Competition,5,18811,0.27,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' Swimming,Practice,15,76840,0.2,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' Swimming,Total,29,104467,0.28,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' Swimming,Competition,4,21286,0.19,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' Swimming,Practice,25,83181,0.3,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' Track,Total,176,258222,0.68,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' Track,Competition,57,46523,1.23,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' Track,Practice,119,211699,0.56,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' Track,Total,220,216213,1.02,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' Track,Competition,52,39966,1.3,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' Track,Practice,168,176247,0.95,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Cheerleading,Total,191,230207,0.83,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Cheerleading,Competition,17,9651,1.76,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Cheerleading,Practice,148,177138,0.84,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Cheerleading,Performance,26,43418,0.6,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' Cross Country,Total,85,126659,0.67,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' Cross Country,Competition,16,20793,0.77,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' Cross Country,Practice,69,105866,0.65,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' Cross Country,Total,111,109061,1.02,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' Cross Country,Competition,23,18240,1.26,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' Cross Country,Practice,88,90821,0.97,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' Tennis,Total,22,59489,0.37,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' Tennis,Competition,10,17813,0.56,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Boys' Tennis,Practice,12,41685,0.29,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' Tennis,Total,20,60618,0.33,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' Tennis,Competition,5,18281,0.27,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2016-17,Girls' Tennis,Practice,15,42337,0.35,Table 2.1,Convenience,2016-17-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Overall,Total,8682,4442822,1.95,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Overall,Competition,4576,1102670,4.15,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Overall,Practice,4075,3297599,1.24,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Overall,Performance,31,42553,0.73,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' football,Total,3066,703327,4.36,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' football,Competition,1806,124146,14.55,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' football,Practice,1260,579181,2.18,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' soccer,Total,589,300226,1.96,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' soccer,Competition,370,89004,4.16,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' soccer,Practice,219,211222,1.04,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' soccer,Total,664,243188,2.73,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' soccer,Competition,413,72197,5.72,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' soccer,Practice,251,170991,1.47,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' volleyball,Total,413,260198,1.59,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' volleyball,Competition,181,88284,2.05,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' volleyball,Practice,232,171914,1.35,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' basketball,Total,584,329310,1.77,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' basketball,Competition,312,101184,3.08,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' basketball,Practice,272,228126,1.19,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' basketball,Total,529,238934,2.21,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' basketball,Competition,308,75434,4.08,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' basketball,Practice,221,163500,1.35,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' wrestling,Total,590,203464,2.9,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' wrestling,Competition,260,54973,4.73,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' wrestling,Practice,330,148491,2.22,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' baseball,Total,263,239316,1.1,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' baseball,Competition,129,84480,1.53,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' baseball,Practice,134,154836,0.87,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' softball,Total,268,180462,1.49,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' softball,Competition,131,61577,2.13,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' softball,Practice,137,118885,1.15,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' Field Hockey,Total,124,70954,1.75,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' Field Hockey,Competition,62,23054,2.69,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' Field Hockey,Practice,62,47900,1.29,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' Ice Hockey,Total,116,69737,1.66,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' Ice Hockey,Competition,106,23587,4.49,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' Ice Hockey,Practice,10,46150,0.22,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' Lacrosse,Total,317,140768,2.25,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' Lacrosse,Competition,191,42219,4.52,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' Lacrosse,Practice,126,98549,1.28,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' Lacrosse,Total,146,108606,1.34,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' Lacrosse,Competition,90,32965,2.73,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' Lacrosse,Practice,56,75641,0.74,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' Swimming,Total,17,98660,0.17,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' Swimming,Competition,2,17542,0.11,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' Swimming,Practice,15,81118,0.18,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' Swimming,Total,40,107033,0.37,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' Swimming,Competition,4,20293,0.2,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' Swimming,Practice,36,86740,0.42,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' Track,Total,283,277419,1.02,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' Track,Competition,85,49091,1.73,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' Track,Practice,198,228328,0.87,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' Track,Total,245,239186,1.02,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' Track,Competition,55,43806,1.26,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' Track,Practice,190,195380,0.97,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Cheerleading,Total,189,233657,0.81,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Cheerleading,Competition,13,14108,0.92,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Cheerleading,Practice,145,176996,0.82,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Cheerleading,Performance,31,42553,0.73,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' Cross Country,Total,92,145521,0.63,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' Cross Country,Competition,17,24424,0.7,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' Cross Country,Practice,75,121097,0.62,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' Cross Country,Total,98,114111,0.86,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' Cross Country,Competition,18,18596,0.97,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' Cross Country,Practice,80,95515,0.84,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' Tennis,Total,23,65703,0.35,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' Tennis,Competition,8,20060,0.4,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Boys' Tennis,Practice,15,45643,0.33,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' Tennis,Total,26,73042,0.36,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' Tennis,Competition,15,21646,0.69,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2017-18,Girls' Tennis,Practice,11,51396,0.21,Table 2.1,Convenience,2017-18-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Overall,Total,7253,4003991,1.81,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Overall,Competition,3904,1002942,3.89,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Overall,Practice,3331,2962253,1.12,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Overall,Performance,18,38796,0.46,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' football,Total,2328,621653,3.74,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' football,Competition,1360,111867,12.16,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' football,Practice,968,509786,1.9,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' soccer,Total,519,278500,1.86,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' soccer,Competition,335,85490,3.92,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' soccer,Practice,184,193010,0.95,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' soccer,Total,591,235653,2.51,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' soccer,Competition,400,73106,5.47,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' soccer,Practice,191,162547,1.18,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' volleyball,Total,323,252227,1.28,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' volleyball,Competition,127,84717,1.5,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' volleyball,Practice,196,167510,1.17,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' basketball,Total,567,312149,1.82,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' basketball,Competition,316,93688,3.37,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' basketball,Practice,251,218461,1.15,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' basketball,Total,442,230514,1.92,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' basketball,Competition,255,69942,3.65,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' basketball,Practice,187,160572,1.16,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' wrestling,Total,528,213076,2.48,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' wrestling,Competition,239,55326,4.32,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' wrestling,Practice,289,157750,1.83,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' baseball,Total,244,241993,1.01,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' baseball,Competition,140,86762,1.61,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' baseball,Practice,104,155231,0.67,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' softball,Total,243,172851,1.41,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' softball,Competition,140,62593,2.24,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' softball,Practice,103,110258,0.93,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' Field Hockey,Total,120,71442,1.68,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' Field Hockey,Competition,61,23496,2.6,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' Field Hockey,Practice,59,47946,1.23,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' Ice Hockey,Total,126,52032,2.42,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' Ice Hockey,Competition,105,17745,5.92,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' Ice Hockey,Practice,21,34287,0.61,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' Lacrosse,Total,275,132645,2.07,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' Lacrosse,Competition,167,38333,4.36,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' Lacrosse,Practice,108,94312,1.15,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' Lacrosse,Total,177,105532,1.68,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' Lacrosse,Competition,101,32319,3.13,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' Lacrosse,Practice,76,73213,1.04,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' Swimming,Total,14,85434,0.16,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' Swimming,Competition,4,15444,0.26,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' Swimming,Practice,10,69990,0.14,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' Swimming,Total,28,106201,0.26,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' Swimming,Competition,2,20500,0.1,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' Swimming,Practice,26,85701,0.3,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' Track,Total,164,260689,0.63,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' Track,Competition,53,46570,1.14,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' Track,Practice,111,214119,0.52,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' Track,Total,230,220562,1.04,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' Track,Competition,57,39358,1.45,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' Track,Practice,173,181204,0.95,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Cheerleading,Total,119,178077,0.67,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Cheerleading,Competition,4,8689,0.46,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Cheerleading,Practice,97,130592,0.74,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Cheerleading,Performance,18,38796,0.46,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' Cross Country,Total,101,126692,0.8,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' Cross Country,Competition,19,20394,0.93,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Boys' Cross Country,Practice,82,106298,0.77,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' Cross Country,Total,114,106069,1.07,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' Cross Country,Competition,19,16603,1.14,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2018-19,Girls' Cross Country,Practice,95,89466,1.06,Table 2.1,Convenience,2018-19-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Overall,Total,5065,2497216,2.03,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Overall,Competition,2797,587652,4.76,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Overall,Performance,11,31828,0.35,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Overall,Practice,2257,1877736,1.2,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Football,Total,1900,489178,3.88,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Football,Competition,1201,91413,13.14,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Football,Practice,699,397765,1.76,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Soccer,Total,413,212594,1.94,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Soccer,Competition,274,65636,4.17,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Soccer,Practice,139,146958,0.95,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Soccer,Total,395,159527,2.48,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Soccer,Competition,266,47157,5.64,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Soccer,Practice,129,112370,1.15,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Volleyball,Total,300,207280,1.45,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Volleyball,Competition,143,70748,2.02,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Volleyball,Practice,157,136532,1.15,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Basketball,Total,439,276048,1.59,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Basketball,Competition,238,83449,2.85,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Basketball,Practice,201,192599,1.04,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Basketball,Total,397,191628,2.07,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Basketball,Competition,245,59060,4.15,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Basketball,Practice,152,132568,1.15,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Wrestling,Total,499,185060,2.7,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Wrestling,Competition,225,47063,4.78,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Wrestling,Practice,274,137997,1.99,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Baseball,Total,48,48808,0.98,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Baseball,Competition,9,6957,1.29,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Baseball,Practice,39,41851,0.93,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Softball,Total,39,37699,1.03,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Softball,Competition,12,7629,1.57,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Softball,Practice,27,30070,0.9,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Field Hockey,Total,96,65285,1.47,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Field Hockey,Competition,54,22482,2.4,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Field Hockey,Practice,42,42803,0.98,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Ice Hockey,Total,72,45400,1.59,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Ice Hockey,Competition,59,16043,3.68,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Ice Hockey,Practice,13,29357,0.44,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Lacrosse,Total,65,25021,2.6,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Lacrosse,Competition,16,2859,5.6,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Lacrosse,Practice,49,22162,2.21,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Lacrosse,Total,33,18984,1.74,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Lacrosse,Competition,6,2022,2.97,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Lacrosse,Practice,27,16962,1.59,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Swimming,Total,10,57767,0.17,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Swimming,Competition,5,10366,0.48,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Swimming,Practice,5,47401,0.11,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Swimming,Total,32,68455,0.47,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Swimming,Competition,3,12005,0.25,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Swimming,Practice,29,56450,0.51,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Track,Total,42,48464,0.87,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Track,Competition,4,3574,1.12,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Track,Practice,38,44890,0.85,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Track,Total,47,43302,1.09,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Track,Competition,5,3629,1.38,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Track,Practice,42,39673,1.06,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Cross Country,Total,74,100016,0.74,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Cross Country,Competition,14,16374,0.86,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Boys' Cross Country,Practice,60,83642,0.72,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Cross Country,Total,67,80595,0.83,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Cross Country,Competition,12,13062,0.92,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Girls' Cross Country,Practice,55,67533,0.81,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Cheerleading,Total,97,136105,0.71,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Cheerleading,Competition,6,6124,0.98,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Cheerleading,Performance,11,31828,0.35,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2019-20,Cheerleading,Practice,80,98153,0.82,Table 2.1,Convenience,2019-20-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Overall,Total,2876,1676028,1.72,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Overall,Competition,1404,401458,3.5,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Overall,Performance,11,10968,1.0,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Overall,Practice,1461,1263602,1.16,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Football,Total,910,271128,3.36,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Football,Competition,486,40398,12.03,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Football,Practice,424,230730,1.84,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Soccer,Total,225,126201,1.78,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Soccer,Competition,113,33991,3.32,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Soccer,Practice,112,92210,1.21,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Soccer,Total,228,111733,2.04,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Soccer,Competition,136,30885,4.4,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Soccer,Practice,92,80848,1.14,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Volleyball,Total,109,112236,0.97,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Volleyball,Competition,45,33772,1.33,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Volleyball,Practice,64,78464,0.82,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Basketball,Total,244,132270,1.84,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Basketball,Competition,112,37302,3.0,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Basketball,Practice,132,94968,1.39,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Basketball,Total,175,92963,1.88,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Basketball,Competition,85,25921,3.28,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Basketball,Practice,90,67042,1.34,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Wrestling,Total,136,71675,1.9,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Wrestling,Competition,43,15936,2.7,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Wrestling,Practice,93,55739,1.67,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Baseball,Total,148,146095,1.01,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Baseball,Competition,76,53290,1.43,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Baseball,Practice,72,92805,0.78,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Softball,Total,121,88368,1.37,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Softball,Competition,60,31209,1.92,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Softball,Practice,61,57159,1.07,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Field Hockey,Total,48,35012,1.37,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Field Hockey,Competition,28,10205,2.74,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Field Hockey,Practice,20,24807,0.81,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Ice Hockey,Total,31,16709,1.86,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Ice Hockey,Competition,26,5112,5.09,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Ice Hockey,Practice,5,11597,0.43,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Lacrosse,Total,132,61496,2.15,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Lacrosse,Competition,79,16551,4.77,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Lacrosse,Practice,53,44945,1.18,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Lacrosse,Total,75,49925,1.5,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Lacrosse,Competition,44,14552,3.02,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Lacrosse,Practice,31,35373,0.88,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Swimming,Total,3,22429,0.13,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Swimming,Competition,1,3874,0.26,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Swimming,Practice,2,18555,0.11,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Swimming,Total,6,31484,0.19,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Swimming,Competition,0,5787,,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Swimming,Practice,6,25697,0.23,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Track,Total,86,90585,0.95,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Track,Competition,26,16061,1.62,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Track,Practice,60,74524,0.81,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Track,Total,86,76256,1.13,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Track,Competition,28,13460,2.08,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Track,Practice,58,62796,0.92,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Cross Country,Total,37,45702,0.81,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Cross Country,Competition,7,6484,1.08,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Boys' Cross Country,Practice,30,39218,0.76,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Cross Country,Total,34,38421,0.88,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Cross Country,Competition,6,5069,1.18,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Girls' Cross Country,Practice,28,33352,0.84,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Cheerleading,Total,42,55340,0.76,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Cheerleading,Competition,3,1599,1.88,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Cheerleading,Performance,11,10968,1.0,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2020-21,Cheerleading,Practice,28,42773,0.65,Table 2.1,Convenience,2020-21-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Overall,Total,4702,2461127,1.91,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Overall,Competition,2455,632304,3.88,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Overall,Performance,16,22480,0.71,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Overall,Practice,2231,1806343,1.24,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Football,Total,1483,375772,3.95,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Football,Competition,874,67752,12.9,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Football,Practice,609,308020,1.98,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Soccer,Total,293,169291,1.73,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Soccer,Competition,188,50698,3.71,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Soccer,Practice,105,118593,0.89,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Soccer,Total,319,138979,2.3,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Soccer,Competition,219,43543,5.03,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Soccer,Practice,100,95436,1.05,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Volleyball,Total,188,145427,1.29,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Volleyball,Competition,83,50143,1.66,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Volleyball,Practice,105,95284,1.1,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Basketball,Total,385,225675,1.71,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Basketball,Competition,205,70049,2.93,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Basketball,Practice,180,155626,1.16,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Basketball,Total,373,159013,2.35,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Basketball,Competition,191,49586,3.85,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Basketball,Practice,182,109427,1.66,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Wrestling,Total,412,142954,2.88,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Wrestling,Competition,190,35910,5.29,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Wrestling,Practice,222,107044,2.07,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Baseball,Total,167,182274,0.92,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Baseball,Competition,90,67087,1.34,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Baseball,Practice,77,115187,0.67,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Softball,Total,178,118019,1.51,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Softball,Competition,82,41782,1.96,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Softball,Practice,96,76237,1.26,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Field Hockey,Total,99,47349,2.09,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Field Hockey,Competition,50,15632,3.2,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Field Hockey,Practice,49,31717,1.54,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Ice Hockey,Total,44,28159,1.56,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Ice Hockey,Competition,39,9631,4.05,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Ice Hockey,Practice,5,18528,0.27,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Lacrosse,Total,158,75973,2.08,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Lacrosse,Competition,83,23199,3.58,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Lacrosse,Practice,75,52774,1.42,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Lacrosse,Total,114,57360,1.99,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Lacrosse,Competition,55,17820,3.09,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Lacrosse,Practice,59,39540,1.49,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Swimming and Diving,Total,15,46973,0.32,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Swimming and Diving,Competition,6,9058,0.66,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Swimming and Diving,Practice,9,37915,0.24,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Swimming and Diving,Total,21,52676,0.4,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Swimming and Diving,Competition,3,10280,0.29,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Swimming and Diving,Practice,18,42396,0.42,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Track and Field,Total,121,159758,0.76,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Track and Field,Competition,43,28565,1.51,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Track and Field,Practice,78,131193,0.59,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Track and Field,Total,146,126586,1.15,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Track and Field,Competition,38,23406,1.62,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Track and Field,Practice,108,103180,1.05,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Cross Country,Total,42,58356,0.72,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Cross Country,Competition,6,8462,0.71,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Boys' Cross Country,Practice,36,49894,0.72,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Cross Country,Total,41,44079,0.93,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Cross Country,Competition,5,6346,0.79,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Girls' Cross Country,Practice,36,37733,0.95,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Cheerleading,Total,103,106454,0.97,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Cheerleading,Competition,5,3355,1.49,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Cheerleading,Performance,16,22480,0.71,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2021-22,Cheerleading,Practice,82,80619,1.02,Table 2.1,Convenience,2021-22-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Overall,Total,5634,2681502,2.1,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Overall,Competition,3063,683582,4.48,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Overall,Performance,15,21143,0.71,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Overall,Practice,2556,1976777,1.29,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Football,Total,1913,500212,3.82,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Football,Competition,1122,86388,12.99,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Football,Practice,791,413824,1.91,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Soccer,Total,368,197689,1.86,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Soccer,Competition,240,61306,3.91,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Soccer,Practice,128,136383,0.94,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Soccer,Total,375,153043,2.45,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Soccer,Competition,261,46728,5.59,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Soccer,Practice,114,106315,1.07,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Volleyball,Total,238,174811,1.36,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Volleyball,Competition,108,60842,1.78,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Volleyball,Practice,130,113969,1.14,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Basketball,Total,486,253860,1.91,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Basketball,Competition,252,73878,3.41,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Basketball,Practice,234,179982,1.3,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Basketball,Total,382,167730,2.28,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Basketball,Competition,245,49890,4.91,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Basketball,Practice,137,117840,1.16,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Wrestling,Total,550,176175,3.12,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Wrestling,Competition,231,44343,5.21,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Wrestling,Practice,319,131832,2.42,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Baseball,Total,253,195822,1.29,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Baseball,Competition,132,67837,1.95,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Baseball,Practice,121,127985,0.95,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Softball,Total,195,128017,1.52,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Softball,Competition,97,44185,2.2,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Softball,Practice,98,83832,1.17,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Field Hockey,Total,78,42595,1.83,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Field Hockey,Competition,42,14420,2.91,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Field Hockey,Practice,36,28175,1.28,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Ice Hockey,Total,46,33595,1.37,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Ice Hockey,Competition,42,11662,3.6,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Ice Hockey,Practice,4,21933,0.18,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Lacrosse,Total,186,76720,2.42,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Lacrosse,Competition,114,23053,4.95,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Lacrosse,Practice,72,53667,1.34,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Lacrosse,Total,110,49492,2.22,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Lacrosse,Competition,65,15133,4.3,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Lacrosse,Practice,45,34359,1.31,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Swimming and Diving,Total,7,35460,0.2,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Swimming and Diving,Competition,0,6341,0.0,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Swimming and Diving,Practice,7,29119,0.24,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Swimming and Diving,Total,3,36434,0.08,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Swimming and Diving,Competition,2,6573,0.3,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Swimming and Diving,Practice,1,29861,0.03,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Track and Field,Total,181,155981,1.16,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Track and Field,Competition,68,28887,2.35,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Track and Field,Practice,113,127094,0.89,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Track and Field,Total,110,107657,1.02,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Track and Field,Competition,23,20075,1.15,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Track and Field,Practice,87,87582,0.99,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Cross Country,Total,40,55896,0.72,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Cross Country,Competition,6,9871,0.61,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Boys' Cross Country,Practice,34,46025,0.74,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Cross Country,Total,36,41712,0.86,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Cross Country,Competition,5,7195,0.69,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Girls' Cross Country,Practice,31,34517,0.9,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Cheerleading,Total,77,98601,0.78,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Cheerleading,Competition,8,4975,1.61,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Cheerleading,Performance,15,21143,0.71,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2022-23,Cheerleading,Practice,54,72483,0.75,Table 2.1,Convenience,2022-23-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Overall,Total,5398,2664227,2.03,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Overall,Competition,2935,688035,4.27,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Overall,Performance,11,20440,0.54,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Overall,Practice,2452,1955752,1.25,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Football,Total,1728,475526,3.63,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Football,Competition,1016,82584,12.3,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Football,Practice,712,392942,1.81,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Soccer,Total,419,219722,1.91,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Soccer,Competition,255,66996,3.81,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Soccer,Practice,164,152726,1.07,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Soccer,Total,480,179428,2.68,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Soccer,Competition,312,55419,5.63,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Soccer,Practice,168,124009,1.35,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Volleyball,Total,208,174590,1.19,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Volleyball,Competition,77,63339,1.22,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Volleyball,Practice,131,111251,1.18,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Basketball,Total,405,232407,1.74,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Basketball,Competition,206,71711,2.87,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Basketball,Practice,199,160696,1.24,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Basketball,Total,351,147895,2.37,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Basketball,Competition,239,46422,5.15,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Basketball,Practice,112,101473,1.1,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Wrestling,Total,483,191630,2.52,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Wrestling,Competition,205,49520,4.14,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Wrestling,Practice,278,142110,1.96,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Baseball,Total,205,186636,1.1,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Baseball,Competition,120,65188,1.84,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Baseball,Practice,85,121448,0.7,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Softball,Total,169,119881,1.41,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Softball,Competition,95,41605,2.28,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Softball,Practice,74,78276,0.95,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Field Hockey,Total,93,51909,1.79,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Field Hockey,Competition,51,17621,2.89,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Field Hockey,Practice,42,34288,1.22,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Ice Hockey,Total,47,33584,1.4,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Ice Hockey,Competition,41,11680,3.51,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Ice Hockey,Practice,6,21904,0.27,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Lacrosse,Total,157,74751,2.1,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Lacrosse,Competition,110,20997,5.24,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Lacrosse,Practice,47,53754,0.87,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Lacrosse,Total,93,55401,1.68,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Lacrosse,Competition,48,16032,2.99,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Lacrosse,Practice,45,39369,1.14,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Swimming and Diving,Total,5,37768,0.13,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Swimming and Diving,Competition,3,7328,0.41,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Swimming and Diving,Practice,2,30440,0.07,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Swimming and Diving,Total,11,36179,0.3,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Swimming and Diving,Competition,3,6857,0.44,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Swimming and Diving,Practice,8,29322,0.27,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Track and Field,Total,176,135368,1.3,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Track and Field,Competition,80,23542,3.4,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Track and Field,Practice,96,111826,0.86,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Track and Field,Total,151,118513,1.27,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Track and Field,Competition,38,20261,1.88,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Track and Field,Practice,113,98252,1.15,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Cross Country,Total,55,61725,0.89,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Cross Country,Competition,12,9190,1.31,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Boys' Cross Country,Practice,43,52535,0.82,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Cross Country,Total,75,48836,1.54,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Cross Country,Competition,16,7365,2.17,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Girls' Cross Country,Practice,59,41471,1.42,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Cheerleading,Total,87,82478,1.05,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Cheerleading,Competition,8,4378,1.83,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Cheerleading,Performance,11,20440,0.54,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2023-24,Cheerleading,Practice,68,57660,1.18,Table 2.1,Convenience,2023-24-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Overall,Total,5592,2574616,2.17,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Overall,Competition,3081,692361,4.45,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Overall,Performance,18,18082,1.0,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Overall,Practice,2493,1864173,1.34,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Football,Total,1789,441662,4.05,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Football,Competition,1092,78612,13.89,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Football,Practice,697,363050,1.92,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Soccer,Total,427,218731,1.95,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Soccer,Competition,283,70437,4.02,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Soccer,Practice,144,148294,0.97,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Soccer,Total,489,168509,2.9,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Soccer,Competition,343,53311,6.43,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Soccer,Practice,146,115198,1.27,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Volleyball,Total,244,174374,1.4,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Volleyball,Competition,122,62571,1.95,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Volleyball,Practice,122,111803,1.09,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Basketball,Total,416,238927,1.74,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Basketball,Competition,198,74638,2.65,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Basketball,Practice,218,164289,1.33,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Basketball,Total,317,154423,2.05,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Basketball,Competition,202,49591,4.07,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Basketball,Practice,115,104832,1.1,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Wrestling,Total,530,183990,2.88,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Wrestling,Competition,236,47341,4.99,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Wrestling,Practice,294,136649,2.15,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Wrestling,Total,118,35275,3.35,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Wrestling,Competition,51,7435,6.86,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Wrestling,Practice,67,27840,2.41,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Baseball,Total,206,185065,1.11,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Baseball,Competition,118,69493,1.7,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Baseball,Practice,88,115572,0.76,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Softball,Total,154,115592,1.33,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Softball,Competition,80,40812,1.96,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Softball,Practice,74,74780,0.99,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Field Hockey,Total,86,45792,1.88,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Field Hockey,Competition,51,15708,3.25,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Field Hockey,Practice,35,30084,1.16,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Ice Hockey,Total,51,36210,1.41,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Ice Hockey,Competition,46,12408,3.71,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Ice Hockey,Practice,5,23802,0.21,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Lacrosse,Total,220,87482,2.51,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Lacrosse,Competition,113,26055,4.34,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Lacrosse,Practice,107,61427,1.74,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Lacrosse,Total,123,65425,1.88,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Lacrosse,Competition,60,20902,2.87,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Lacrosse,Practice,63,44523,1.41,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Track and Field,Total,124,128148,0.97,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Track and Field,Competition,37,23024,1.61,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Track and Field,Practice,87,105124,0.83,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Track and Field,Total,100,111916,0.89,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Track and Field,Competition,26,20451,1.27,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Track and Field,Practice,74,91465,0.81,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Cross Country,Total,60,53701,1.12,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Cross Country,Competition,10,8173,1.22,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Boys' Cross Country,Practice,50,45528,1.1,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Cross Country,Total,49,46567,1.05,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Cross Country,Competition,8,6999,1.14,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Girls' Cross Country,Practice,41,39568,1.04,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Cheerleading,Total,89,82827,1.07,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Cheerleading,Competition,5,4400,1.14,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Cheerleading,Performance,18,18082,1.0,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2024-25,Cheerleading,Practice,66,60345,1.09,Table 2.1,Convenience,2024-25-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Overall,Total,4510,2219769,2.03,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Overall,Competition,2543,587347,4.33,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Overall,Performance,6,16619,0.36,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Overall,Practice,1961,1615803,1.21,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Football,Total,1383,382639,3.61,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Football,Competition,856,66270,12.92,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Football,Practice,527,316369,1.67,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Soccer,Total,380,193906,1.96,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Soccer,Competition,263,58170,4.52,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Soccer,Practice,117,135736,0.86,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Soccer,Total,338,154382,2.19,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Soccer,Competition,244,48813,5.0,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Soccer,Practice,94,105569,0.89,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Volleyball,Total,203,155102,1.31,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Volleyball,Competition,87,53629,1.62,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Volleyball,Practice,116,101473,1.14,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Basketball,Total,376,212479,1.77,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Basketball,Competition,194,64882,2.99,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Basketball,Practice,182,147597,1.23,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Basketball,Total,248,134536,1.84,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Basketball,Competition,141,42437,3.32,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Basketball,Practice,107,92099,1.16,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Wrestling,Total,368,157822,2.33,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Wrestling,Competition,169,38647,4.37,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Wrestling,Practice,199,119175,1.67,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Wrestling,Total,126,36983,3.41,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Wrestling,Competition,62,8444,7.34,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Wrestling,Practice,64,28539,2.24,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Baseball,Total,171,161383,1.06,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Baseball,Competition,113,57322,1.97,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Baseball,Practice,58,104061,0.56,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Softball,Total,130,104539,1.24,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Softball,Competition,68,37373,1.82,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Softball,Practice,62,67166,0.92,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Field Hockey,Total,95,47993,1.98,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Field Hockey,Competition,53,15520,3.41,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Field Hockey,Practice,42,32473,1.29,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Ice Hockey,Total,50,33803,1.48,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Ice Hockey,Competition,41,10970,3.74,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Ice Hockey,Practice,9,22833,0.39,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Lacrosse,Total,213,78937,2.7,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Lacrosse,Competition,126,23002,5.48,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Lacrosse,Practice,87,55935,1.56,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Lacrosse,Total,121,62804,1.93,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Lacrosse,Competition,56,18974,2.95,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Lacrosse,Practice,65,43830,1.48,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Track and Field,Total,111,88553,1.25,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Track and Field,Competition,40,15256,2.62,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Track and Field,Practice,71,73297,0.97,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Track and Field,Total,81,72601,1.12,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Track and Field,Competition,15,13795,1.09,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Track and Field,Practice,66,58806,1.12,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Cross Country,Total,25,34147,0.73,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Cross Country,Competition,3,5352,0.56,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Boys' Cross Country,Practice,22,28795,0.76,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Cross Country,Total,22,31841,0.69,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Cross Country,Competition,9,4714,1.91,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Girls' Cross Country,Practice,13,27127,0.48,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Cheerleading,Total,69,75319,0.92,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Cheerleading,Competition,3,3777,0.79,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Cheerleading,Performance,6,16619,0.36,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
+2025-26,Cheerleading,Practice,60,54923,1.09,Table 2.1,Convenience,2025-26-High-School-RIO-CONVENIENCE-Summary-Report.pdf
