@@ -1,0 +1,2560 @@
+---
+title: "Gender Disparities in ACL Injuries Across Sports"
+subtitle: "Final Visualizations"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    theme: cosmo
+    code-fold: true
+    fig-align: center
+execute:
+  echo: false
+  warning: false
+  message: false
+fig-width: 8
+fig-height: 5
+fig-dpi: 300
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+# Load packages
+library(tidyverse)
+library(here)
+library(broom)
+library(scales)
+library(patchwork)
+library(ggrepel)
+
+# Load and apply custom theme
+source(here("theme.R"))
+
+theme_set(theme_acl())
+
+# Create folder for exported visualizations
+dir.create(
+  here("figures"),
+  showWarnings = FALSE,
+  recursive = TRUE
+)
+
+# Function to save finalized visualizations
+save_figure <- function(plot, filename, width = 8, height = 5) {
+  ggsave(
+    filename = here("figures", paste0(filename, ".png")),
+    plot = plot,
+    width = width,
+    height = height,
+    units = "in",
+    dpi = 300,
+    bg = "white"
+  )
+}
+```
+
+```{r}
+#| label: load-data
+#| include: false
+
+# Joseph et al. (2013) ACL injury data
+joseph <- read_csv(
+  here("data", "raw", "joseph_2013_acl.csv")
+)
+
+# High School RIO annual ACL injury counts
+rio_acl <- read_csv(
+  here("data", "raw", "rio_acl_annual.csv")
+)
+
+# High School RIO annual athlete exposures
+rio_exposures <- read_csv(
+  here("data", "raw", "rio_exposures_annual.csv")
+)
+
+# Synthetic athlete injury and risk factor data
+sipd <- read_csv(
+  here("data", "raw", "Sport_Injury_Public_Database_SIPD.csv")
+)
+```
+
+# Research Question 1: Gender Disparities Across Sports
+
+## Female-to-Male ACL Injury Rate Ratios
+```{r}
+#| label: viz-1-sex-rate-ratios
+#| fig-width: 8
+#| fig-height: 4
+#| fig-alt: "Forest plot showing standardized female-to-male ACL injury rate ratios of 4.53 for basketball and 2.52 for soccer. Both 95% confidence intervals are above one."
+
+# Calculate setting-specific injury rates
+exposure_distribution <- joseph |>
+  filter(sport %in% c("Basketball", "Soccer")) |>
+  group_by(sport, sex, setting) |>
+  summarise(
+    acl_injuries = sum(acl_injuries),
+    athlete_exposures = sum(athlete_exposures),
+    .groups = "drop"
+  ) |>
+  mutate(
+    injury_rate = 100000 * acl_injuries / athlete_exposures
+  )
+
+# Calculate common exposure weights within each sport
+standard_weights <- exposure_distribution |>
+  group_by(sport, setting) |>
+  summarise(
+    pooled_exposures = sum(athlete_exposures),
+    .groups = "drop"
+  ) |>
+  group_by(sport) |>
+  mutate(
+    standard_weight = pooled_exposures / sum(pooled_exposures)
+  ) |>
+  ungroup()
+
+# Calculate standardized injury rates and variances
+standardized_rates <- exposure_distribution |>
+  left_join(
+    standard_weights,
+    by = c("sport", "setting")
+  ) |>
+  group_by(sport, sex) |>
+  summarise(
+    crude_rate = 100000 * sum(acl_injuries) /
+      sum(athlete_exposures),
+
+    standardized_rate = sum(
+      standard_weight * injury_rate
+    ),
+
+    standardized_variance = 100000^2 * sum(
+      standard_weight^2 * acl_injuries /
+        athlete_exposures^2
+    ),
+
+    .groups = "drop"
+  )
+
+# Calculate standardized rate ratios and confidence intervals
+standardized_comparison <- standardized_rates |>
+  pivot_wider(
+    names_from = sex,
+    values_from = c(
+      crude_rate,
+      standardized_rate,
+      standardized_variance
+    )
+  ) |>
+  mutate(
+    crude_rr = crude_rate_Female / crude_rate_Male,
+
+    standardized_rr = standardized_rate_Female /
+      standardized_rate_Male,
+
+    se_log_rr = sqrt(
+      standardized_variance_Female /
+        standardized_rate_Female^2 +
+      standardized_variance_Male /
+        standardized_rate_Male^2
+    ),
+
+    ci_lower = exp(
+      log(standardized_rr) - qnorm(0.975) * se_log_rr
+    ),
+
+    ci_upper = exp(
+      log(standardized_rr) + qnorm(0.975) * se_log_rr
+    )
+  )
+
+# Create forest plot
+viz_1 <- standardized_comparison |>
+  mutate(
+    sport = fct_reorder(sport, standardized_rr)
+  ) |>
+  ggplot(
+    aes(x = standardized_rr, y = sport)
+  ) +
+
+  # Reference line for equal injury rates
+  geom_vline(
+    xintercept = 1,
+    linetype = "dashed",
+    color = acl_colors["Secondary"],
+    linewidth = 0.7
+  ) +
+
+  # Reference line label
+  annotate(
+    "text",
+    x = 1,
+    y = 2.4,
+    label = "Equal rates",
+    color = "#667085",
+    size = 3,
+    vjust = 0
+  ) +
+
+  # Confidence intervals
+  geom_errorbar(
+    aes(xmin = ci_lower, xmax = ci_upper),
+    orientation = "y",
+    width = 0.12,
+    linewidth = 1,
+    color = acl_colors["Female"]
+  ) +
+
+  # Rate ratio estimates
+  geom_point(
+    size = 4,
+    color = acl_colors["Female"]
+  ) +
+
+  # Direct labels
+  geom_text(
+    aes(label = sprintf("%.2f\u00d7", standardized_rr)),
+    nudge_y = 0.20,
+    size = 3.8,
+    fontface = "bold",
+    color = acl_colors["Female"]
+  ) +
+
+  # Axis scales
+  scale_x_continuous(
+    breaks = 1:8,
+    limits = c(0.5, 8),
+    expand = expansion(mult = c(0, 0.02))
+  ) +
+
+  scale_y_discrete(
+    expand = expansion(add = c(0.6, 0.8))
+  ) +
+
+  # Titles and labels
+  labs(
+    title = "Female ACL injury rates are higher in both sports",
+    subtitle = paste(
+      "After adjusting for competition and practice",
+      "exposure proportions"
+    ),
+    x = "Female-to-male injury rate ratio",
+    y = NULL,
+    caption = paste0(
+      "Horizontal lines represent 95% confidence intervals.",
+      "\nSource: Joseph et al. (2013), High School RIO, ",
+      "2007-08 to 2011-12."
+    )
+  ) +
+
+  # Apply custom theme
+  theme_acl() +
+
+  theme(
+    panel.grid.major.x = element_line(
+      color = "#E4E7EC",
+      linewidth = 0.4
+    ),
+    panel.grid.major.y = element_blank(),
+    axis.text.y = element_text(
+      size = 12,
+      face = "bold"
+    )
+  )
+
+# Display visualization
+viz_1
+```
+
+## Standardized ACL Injury Rates
+```{r}
+#| label: viz-2-standardized-injury-rates
+#| fig-width: 8
+#| fig-height: 5
+#| fig-alt: "Grouped bar chart comparing standardized ACL injury rates by sex in basketball and soccer. Female athletes have higher injury rates in both sports, with female soccer players having the highest estimated rate at 12.15 injuries per 100,000 athlete exposures."
+
+# Calculate confidence intervals for standardized rates
+viz_2_data <- standardized_rates |>
+  mutate(
+    se_rate = sqrt(standardized_variance),
+
+    ci_lower = pmax(
+      0,
+      standardized_rate - qnorm(0.975) * se_rate
+    ),
+
+    ci_upper = standardized_rate +
+      qnorm(0.975) * se_rate,
+
+    sex = factor(sex, levels = c("Female", "Male")),
+
+    sport = factor(
+      sport,
+      levels = c("Basketball", "Soccer")
+    )
+  )
+
+# Consistent positioning for bars and labels
+dodge <- position_dodge(width = 0.8)
+
+# Create grouped bar chart
+viz_2 <- ggplot(
+  viz_2_data,
+  aes(
+    x = sport,
+    y = standardized_rate,
+    fill = sex
+  )
+) +
+
+  # Injury rate bars
+  geom_col(
+    position = dodge,
+    width = 0.65
+  ) +
+
+  # Confidence intervals
+  geom_errorbar(
+    aes(
+      ymin = ci_lower,
+      ymax = ci_upper
+    ),
+    position = dodge,
+    width = 0.15,
+    linewidth = 0.7,
+    color = acl_colors["Overall"]
+  ) +
+
+  # Direct rate labels
+  geom_text(
+    aes(
+      y = ci_upper,
+      label = sprintf("%.2f", standardized_rate),
+      color = sex,
+      group = sex
+    ),
+    position = dodge,
+    vjust = -0.7,
+    size = 3.8,
+    fontface = "bold",
+    show.legend = FALSE
+  ) +
+
+  # Apply accessible color palette
+  scale_fill_acl() +
+  scale_color_acl() +
+
+  # Axis formatting
+  scale_y_continuous(
+    breaks = seq(0, 20, by = 4),
+    expand = expansion(mult = c(0, 0.15))
+  ) +
+
+  # Titles and labels
+  labs(
+    title = "Female soccer players have the highest estimated rate",
+    subtitle = "Standardized ACL injuries per 100,000 athlete exposures",
+    x = NULL,
+    y = NULL,
+    caption = paste0(
+      "Rates adjusted for competition and practice exposure proportions.",
+      "\nError bars represent approximate 95% confidence intervals.",
+      "\nSource: Joseph et al. (2013), High School RIO, ",
+      "2007-08 to 2011-12."
+    )
+  ) +
+
+  # Apply custom theme
+  theme_acl() +
+
+  theme(
+    axis.text.x = element_text(
+      size = 12,
+      face = "bold"
+    ),
+    legend.position = "bottom"
+  )
+
+# Display visualization
+viz_2
+```
+
+## Absolute vs. Relative Injury Disparities
+```{r}
+#| label: viz-3-absolute-relative-disparities
+#| fig-width: 10
+#| fig-height: 4.5
+#| fig-alt: "Two side-by-side forest plots comparing relative and absolute ACL injury disparities. Basketball has a larger rate ratio than soccer, at 4.53 compared to 2.52, but their absolute rate differences are similar, at 8.00 and 7.32 additional injuries per 100,000 athlete exposures."
+
+# Calculate absolute rate differences and confidence intervals
+absolute_disparities <- standardized_comparison |>
+  mutate(
+    standardized_rd = standardized_rate_Female -
+      standardized_rate_Male,
+
+    se_rd = sqrt(
+      standardized_variance_Female +
+      standardized_variance_Male
+    ),
+
+    rd_ci_lower = standardized_rd -
+      qnorm(0.975) * se_rd,
+
+    rd_ci_upper = standardized_rd +
+      qnorm(0.975) * se_rd,
+
+    sport = factor(
+      sport,
+      levels = c("Soccer", "Basketball")
+    )
+  )
+
+# Shared formatting for both panels
+comparison_theme <- theme_acl() +
+  theme(
+    plot.title = element_text(
+      size = 13,
+      face = "bold"
+    ),
+    panel.grid.major.x = element_line(
+      color = "#E4E7EC",
+      linewidth = 0.4
+    ),
+    panel.grid.major.y = element_blank(),
+    axis.text.y = element_text(
+      size = 11,
+      face = "bold"
+    ),
+    plot.margin = margin(10, 15, 10, 10)
+  )
+
+# Panel A: Relative disparity
+viz_3_relative <- ggplot(
+  absolute_disparities,
+  aes(x = standardized_rr, y = sport)
+) +
+
+  geom_vline(
+    xintercept = 1,
+    linetype = "dashed",
+    color = acl_colors["Secondary"],
+    linewidth = 0.7
+  ) +
+
+  geom_errorbar(
+    aes(xmin = ci_lower, xmax = ci_upper),
+    orientation = "y",
+    width = 0.12,
+    linewidth = 1,
+    color = acl_colors["Female"]
+  ) +
+
+  geom_point(
+    size = 3.8,
+    color = acl_colors["Female"]
+  ) +
+
+  geom_text(
+    aes(label = sprintf("%.2f\u00d7", standardized_rr)),
+    nudge_y = 0.20,
+    size = 3.8,
+    fontface = "bold",
+    color = acl_colors["Female"]
+  ) +
+
+  scale_x_continuous(
+    breaks = seq(0, 8, by = 2),
+    limits = c(0, 8),
+    expand = expansion(mult = c(0.02, 0.02))
+  ) +
+
+  scale_y_discrete(
+    expand = expansion(add = 0.6)
+  ) +
+
+  labs(
+    title = "Relative disparity",
+    x = "Female-to-male rate ratio",
+    y = NULL
+  ) +
+
+  comparison_theme
+
+# Panel B: Absolute disparity
+viz_3_absolute <- ggplot(
+  absolute_disparities,
+  aes(x = standardized_rd, y = sport)
+) +
+
+  geom_vline(
+    xintercept = 0,
+    linetype = "dashed",
+    color = acl_colors["Secondary"],
+    linewidth = 0.7
+  ) +
+
+  geom_errorbar(
+    aes(
+      xmin = rd_ci_lower,
+      xmax = rd_ci_upper
+    ),
+    orientation = "y",
+    width = 0.12,
+    linewidth = 1,
+    color = acl_colors["Female"]
+  ) +
+
+  geom_point(
+    size = 3.8,
+    color = acl_colors["Female"]
+  ) +
+
+  geom_text(
+    aes(label = sprintf("%.2f", standardized_rd)),
+    nudge_y = 0.20,
+    size = 3.8,
+    fontface = "bold",
+    color = acl_colors["Female"]
+  ) +
+
+  scale_x_continuous(
+    breaks = seq(0, 12, by = 3),
+    limits = c(0, 12),
+    expand = expansion(mult = c(0.02, 0.02))
+  ) +
+
+  scale_y_discrete(
+    expand = expansion(add = 0.6)
+  ) +
+
+  labs(
+    title = "Absolute disparity",
+    x = "Additional injuries per 100,000 athlete exposures",
+    y = NULL
+  ) +
+
+  comparison_theme +
+
+  theme(
+    axis.text.y = element_blank()
+  )
+
+# Combine both panels
+viz_3 <- (
+  viz_3_relative | viz_3_absolute
+) +
+
+  plot_layout(
+    widths = c(1, 1.15)
+  ) +
+
+  plot_annotation(
+    title = "Different rate ratios, similar absolute disparities",
+
+    subtitle = paste(
+      "Comparing gender disparities after adjusting for",
+      "competition and practice exposures"
+    ),
+
+    caption = paste0(
+      "Horizontal lines represent approximate 95% confidence intervals.",
+      "\nDashed lines indicate no gender disparity.",
+      "\nSource: Joseph et al. (2013), High School RIO, ",
+      "2007-08 to 2011-12."
+    ),
+
+    theme = theme_acl()
+  )
+
+# Display visualization
+viz_3
+```
+
+# Research Question 2: Competition vs. Practice
+
+## ACL Injury Rates by Sport and Exposure Setting
+```{r}
+#| label: viz-4-injury-rates-by-setting
+#| fig-width: 9
+#| fig-height: 6.5
+#| fig-alt: "Connected dot plot comparing competition and practice ACL injury rates across nine sport-sex groups. Competition injury rates are higher in every group. Male football players have the highest competition injury rate, followed by female soccer and female basketball players."
+
+# Calculate injury rates across all sports and settings
+viz_4_data <- joseph |>
+  group_by(sport, sex, setting) |>
+  summarise(
+    acl_injuries = sum(acl_injuries),
+    athlete_exposures = sum(athlete_exposures),
+    .groups = "drop"
+  ) |>
+  mutate(
+    injury_rate = 100000 * acl_injuries /
+      athlete_exposures,
+
+    sport_sex = paste0(
+      sport,
+      " (",
+      if_else(sex == "Female", "F", "M"),
+      ")"
+    )
+  ) |>
+  select(
+    sport_sex,
+    setting,
+    injury_rate
+  ) |>
+  pivot_wider(
+    names_from = setting,
+    values_from = injury_rate
+  ) |>
+  mutate(
+    sport_sex = fct_reorder(
+      sport_sex,
+      Competition
+    )
+  )
+
+# Convert to long format for plotting points
+viz_4_long <- viz_4_data |>
+  pivot_longer(
+    cols = c(Competition, Practice),
+    names_to = "setting",
+    values_to = "injury_rate"
+  ) |>
+  mutate(
+    setting = factor(
+      setting,
+      levels = c("Competition", "Practice")
+    )
+  )
+
+# Create connected dot plot
+viz_4 <- ggplot() +
+
+  # Connect practice and competition rates
+  geom_segment(
+    data = viz_4_data,
+    aes(
+      x = Practice,
+      xend = Competition,
+      y = sport_sex,
+      yend = sport_sex
+    ),
+    color = acl_colors["Secondary"],
+    linewidth = 1
+  ) +
+
+  # Setting-specific injury rates
+  geom_point(
+    data = viz_4_long,
+    aes(
+      x = injury_rate,
+      y = sport_sex,
+      color = setting,
+      shape = setting
+    ),
+    size = 3.8
+  ) +
+
+  # Label competition rates
+  geom_text(
+    data = viz_4_long |>
+      filter(setting == "Competition"),
+    aes(
+      x = injury_rate,
+      y = sport_sex,
+      label = sprintf("%.1f", injury_rate)
+    ),
+    nudge_x = 0.9,
+    hjust = 0,
+    size = 3.4,
+    fontface = "bold",
+    color = acl_colors["Overall"]
+  ) +
+
+  # Accessible color and shape scales
+  scale_color_acl(
+    categories = c("Competition", "Practice")
+  ) +
+
+  scale_shape_manual(
+    values = c(
+      "Competition" = 16,
+      "Practice" = 18
+    )
+  ) +
+
+  # Axis formatting
+  scale_x_continuous(
+    breaks = seq(0, 50, by = 10),
+    limits = c(0, 53),
+    expand = expansion(mult = c(0.02, 0.02))
+  ) +
+
+  scale_y_discrete(
+    expand = expansion(add = 0.6)
+  ) +
+
+  # Titles and labels
+  labs(
+    title = "ACL injury rates are higher during competition",
+    subtitle = "ACL injuries per 100,000 athlete exposures",
+    x = NULL,
+    y = NULL,
+    color = NULL,
+    shape = NULL,
+    caption = paste0(
+      "Groups are ordered by competition injury rate.",
+      "\nF = Female; M = Male.",
+      "\nSource: Joseph et al. (2013), High School RIO, ",
+      "2007-08 to 2011-12."
+    )
+  ) +
+
+  # Apply custom theme
+  theme_acl() +
+
+  theme(
+    panel.grid.major.x = element_line(
+      color = "#E4E7EC",
+      linewidth = 0.4
+    ),
+    panel.grid.major.y = element_blank(),
+    axis.text.y = element_text(
+      size = 11,
+      face = "bold"
+    ),
+    legend.position = "bottom"
+  )
+
+# Display visualization
+viz_4
+```
+
+## Competition-to-Practice Injury Rate Ratios
+```{r}
+#| label: viz-5-competition-practice-rate-ratios
+#| fig-width: 9
+#| fig-height: 7.5
+#| fig-alt: "Forest plot comparing competition-to-practice ACL injury rate ratios across nine sport-sex groups. Female soccer players have the highest estimated rate ratio, followed by male football players. Horizontal lines represent 95% confidence intervals."
+
+# Calculate competition-to-practice rate ratios
+viz_5_data <- joseph |>
+  group_by(sport, sex, setting) |>
+  summarise(
+    acl_injuries = sum(acl_injuries),
+    athlete_exposures = sum(athlete_exposures),
+    .groups = "drop"
+  ) |>
+  pivot_wider(
+    names_from = setting,
+    values_from = c(
+      acl_injuries,
+      athlete_exposures
+    )
+  ) |>
+  mutate(
+    competition_rate = 100000 *
+      acl_injuries_Competition /
+      athlete_exposures_Competition,
+
+    practice_rate = 100000 *
+      acl_injuries_Practice /
+      athlete_exposures_Practice,
+
+    rate_ratio = competition_rate / practice_rate,
+
+    se_log_rr = sqrt(
+      1 / acl_injuries_Competition +
+      1 / acl_injuries_Practice
+    ),
+
+    ci_lower = exp(
+      log(rate_ratio) - qnorm(0.975) * se_log_rr
+    ),
+
+    ci_upper = exp(
+      log(rate_ratio) + qnorm(0.975) * se_log_rr
+    ),
+
+    sport_sex = paste0(
+      sport,
+      " (",
+      if_else(sex == "Female", "F", "M"),
+      ")"
+    ),
+
+    sport_sex = fct_reorder(
+      sport_sex,
+      rate_ratio
+    ),
+
+    sex = factor(
+      sex,
+      levels = c("Female", "Male")
+    )
+  )
+
+# Create forest plot
+viz_5 <- ggplot(
+  viz_5_data,
+  aes(
+    x = rate_ratio,
+    y = sport_sex,
+    color = sex
+  )
+) +
+
+  # Reference line for equal injury rates
+  geom_vline(
+    xintercept = 1,
+    linetype = "dashed",
+    color = acl_colors["Secondary"],
+    linewidth = 0.7
+  ) +
+
+  # Confidence intervals
+  geom_errorbar(
+    aes(
+      xmin = ci_lower,
+      xmax = ci_upper
+    ),
+    orientation = "y",
+    width = 0.15,
+    linewidth = 0.9
+  ) +
+
+  # Rate ratio estimates
+  geom_point(
+    aes(shape = sex),
+    size = 3.8
+  ) +
+
+  # Direct labels
+  geom_text(
+    aes(
+      label = sprintf("%.2f\u00d7", rate_ratio)
+    ),
+    nudge_y = 0.35,
+    size = 3.4,
+    fontface = "bold",
+    show.legend = FALSE
+  ) +
+
+  # Accessible color and shape scales
+  scale_color_acl() +
+  scale_shape_acl() +
+
+  # Axis formatting
+  scale_x_log10(
+    breaks = c(0.25, 0.5, 1, 2, 5, 10, 20, 50, 100),
+    labels = scales::label_number(),
+    expand = expansion(mult = c(0.05, 0.08))
+  ) +
+
+  scale_y_discrete(
+    expand = expansion(add = 0.7)
+  ) +
+
+  # Titles and labels
+  labs(
+    title = "Female soccer has the largest relative increase during competition",
+    subtitle = paste(
+      "Comparing ACL injury rates during",
+      "competition and practice"
+    ),
+    x = "Competition-to-practice injury rate ratio (log scale)",
+    y = NULL,
+    color = NULL,
+    shape = NULL,
+    caption = paste0(
+      "Horizontal lines represent approximate 95% confidence intervals.",
+      "\nDashed line indicates equal competition and practice injury rates.",
+      "\nF = Female; M = Male.",
+      "\nSource: Joseph et al. (2013), High School RIO, ",
+      "2007-08 to 2011-12."
+    )
+  ) +
+
+  # Apply custom theme
+  theme_acl() +
+
+  theme(
+    panel.grid.major.x = element_line(
+      color = "#E4E7EC",
+      linewidth = 0.4
+    ),
+    panel.grid.major.y = element_blank(),
+    axis.text.y = element_text(
+      size = 11,
+      face = "bold"
+    ),
+    legend.position = "bottom"
+  )
+
+# Display visualization
+viz_5
+```
+
+# Research Question 3: Historical Trends
+
+## Annual ACL Injury Rates
+```{r}
+#| label: viz-6-annual-injury-rates
+#| fig-width: 10
+#| fig-height: 5
+#| fig-alt: "Line chart showing annual reported ACL injury rates from 2008-09 to 2025-26. Rates generally fluctuate around five injuries per 100,000 athlete exposures before 2019-20 and are generally higher afterward, peaking at 7.22 in 2020-21."
+
+# Calculate annual ACL injury counts
+rio_annual_acl <- rio_acl |>
+  group_by(year) |>
+  summarise(
+    total_acl_injuries = sum(acl_injuries),
+    male_acl_injuries = sum(
+      acl_injuries[sex == "Male"]
+    ),
+    female_acl_injuries = sum(
+      acl_injuries[sex == "Female"]
+    ),
+    .groups = "drop"
+  )
+
+# Calculate annual athlete exposures
+rio_annual_exposures <- rio_exposures |>
+  filter(
+    str_to_lower(str_trim(setting)) == "total",
+    !str_detect(
+      str_to_lower(str_trim(sport)),
+      "^all sports$|^overall$|^total$"
+    )
+  ) |>
+  group_by(year) |>
+  summarise(
+    total_exposures = sum(athlete_exposures),
+    .groups = "drop"
+  )
+
+# Combine annual injury and exposure data
+rio_model_data <- rio_annual_acl |>
+  left_join(
+    rio_annual_exposures,
+    by = "year"
+  ) |>
+  arrange(year) |>
+  mutate(
+    acl_rate_per_100k = 100000 *
+      total_acl_injuries / total_exposures,
+
+    year_start = as.integer(substr(year, 1, 4)),
+
+    year_index = year_start - min(year_start)
+  )
+
+# Verify that the reconstructed data match our earlier analysis
+stopifnot(
+  nrow(rio_model_data) == 18,
+  all(is.finite(rio_model_data$acl_rate_per_100k)),
+  all(rio_model_data$total_exposures > 0),
+  near(
+    rio_model_data$total_exposures[
+      rio_model_data$year == "2008-09"
+    ],
+    3928477
+  ),
+  near(
+    rio_model_data$total_exposures[
+      rio_model_data$year == "2009-10"
+    ],
+    3905891
+  )
+)
+
+# Identify the season with the highest injury rate
+peak_year <- rio_model_data |>
+  slice_max(
+    acl_rate_per_100k,
+    n = 1,
+    with_ties = FALSE
+  )
+
+# Create annual injury rate line chart
+viz_6 <- ggplot(
+  rio_model_data,
+  aes(
+    x = year_start,
+    y = acl_rate_per_100k
+  )
+) +
+
+  # Highlight seasons beginning in 2019-20
+  annotate(
+    "rect",
+    xmin = 2019,
+    xmax = Inf,
+    ymin = -Inf,
+    ymax = Inf,
+    fill = acl_colors["Secondary"],
+    alpha = 0.12
+  ) +
+
+  # Reference line for identified shift
+  geom_vline(
+    xintercept = 2019,
+    linetype = "dashed",
+    color = acl_colors["Secondary"],
+    linewidth = 0.7
+  ) +
+
+  # Annual injury rates
+  geom_line(
+    color = acl_colors["Overall"],
+    linewidth = 1
+  ) +
+
+  geom_point(
+    color = acl_colors["Overall"],
+    size = 2.8
+  ) +
+
+  # Highlight the highest annual injury rate
+  geom_point(
+    data = peak_year,
+    color = acl_colors["Overall"],
+    size = 4
+  ) +
+
+  geom_text(
+    data = peak_year,
+    aes(
+      label = sprintf("%.2f", acl_rate_per_100k)
+    ),
+    nudge_y = 0.35,
+    size = 3.8,
+    fontface = "bold",
+    color = acl_colors["Overall"]
+  ) +
+
+  # Label the highlighted period
+  annotate(
+    "text",
+    x = 2022,
+    y = 8.2,
+    label = "2019-20 onward",
+    size = 3.5,
+    fontface = "bold",
+    color = acl_colors["Overall"]
+  ) +
+
+  # Axis formatting
+  scale_x_continuous(
+    breaks = c(seq(2008, 2025, by = 4), 2025),
+    labels = function(x) {
+      paste0(
+        x,
+        "-",
+        sprintf("%02d", (x + 1) %% 100)
+      )
+    },
+    expand = expansion(add = 0.5)
+  ) +
+
+  scale_y_continuous(
+    breaks = seq(0, 8, by = 2),
+    limits = c(0, 8.7),
+    expand = expansion(mult = c(0, 0))
+  ) +
+
+  # Titles and labels
+  labs(
+    title = "Reported ACL injury rates are generally higher since 2019-20",
+    subtitle = "Annual ACL injuries per 100,000 high school athlete exposures",
+    x = NULL,
+    y = NULL,
+    caption = paste0(
+      "Shaded region indicates the 2019-20 season onward.",
+      "\nChanges in sport coverage and reporting may affect comparisons over time.",
+      "\nSource: High School RIO Convenience Sample Annual Reports, ",
+      "2008-09 to 2025-26."
+    )
+  ) +
+
+  # Apply custom theme
+  theme_acl()
+
+# Display visualization
+viz_6
+```
+
+## Changes in ACL Injury Rates Beginning in 2019–20
+```{r}
+#| label: viz-7-level-shift
+#| fig-width: 10
+#| fig-height: 6.5
+#| fig-alt: "Line chart showing observed annual ACL injury rates and fitted quasi-Poisson regression estimates. The model estimates an approximately 30 percent upward level shift beginning in 2019-20, with shaded 95 percent confidence intervals around the fitted rates."
+
+# Prepare data for the level-shift model
+rio_level_data <- rio_model_data |>
+  mutate(
+    pandemic_period = as.integer(year_index >= 11),
+    period = if_else(
+      pandemic_period == 1,
+      "2019-20 onward",
+      "Before 2019-20"
+    )
+  )
+
+# Fit quasi-Poisson level-shift model
+rio_level_model <- glm(
+  total_acl_injuries ~ year_index + pandemic_period +
+    offset(log(total_exposures)),
+  family = quasipoisson,
+  data = rio_level_data
+)
+
+# Generate predictions on the log scale
+level_predictions <- predict(
+  rio_level_model,
+  newdata = rio_level_data,
+  type = "link",
+  se.fit = TRUE
+)
+
+# Critical value accounting for estimated dispersion
+critical_value <- qt(
+  0.975,
+  df = df.residual(rio_level_model)
+)
+
+# Convert predicted counts to rates per 100,000 exposures
+viz_7_data <- rio_level_data |>
+  mutate(
+    fitted_rate = 100000 *
+      exp(level_predictions$fit) / total_exposures,
+
+    ci_lower = 100000 *
+      exp(
+        level_predictions$fit -
+          critical_value * level_predictions$se.fit
+      ) / total_exposures,
+
+    ci_upper = 100000 *
+      exp(
+        level_predictions$fit +
+          critical_value * level_predictions$se.fit
+      ) / total_exposures
+  )
+
+# Extract estimated level shift
+level_shift_results <- broom::tidy(
+  rio_level_model,
+  conf.int = TRUE,
+  exponentiate = TRUE
+) |>
+  filter(term == "pandemic_period")
+
+# Create annotation from model results
+shift_label <- sprintf(
+  "+%.1f%% estimated level shift\np = %.4f",
+  100 * (level_shift_results$estimate - 1),
+  level_shift_results$p.value
+)
+
+# Create visualization
+viz_7 <- ggplot(
+  viz_7_data,
+  aes(x = year_start)
+) +
+
+  # Confidence bands around fitted rates
+  geom_ribbon(
+    aes(
+      ymin = ci_lower,
+      ymax = ci_upper,
+      group = period
+    ),
+    fill = acl_colors["Secondary"],
+    alpha = 0.25
+  ) +
+
+  # Reference line for the identified shift
+  geom_vline(
+    xintercept = 2019,
+    linetype = "dashed",
+    color = acl_colors["Secondary"],
+    linewidth = 0.7
+  ) +
+
+  # Observed annual injury rates
+  geom_line(
+    aes(
+      y = acl_rate_per_100k,
+      linetype = "Observed rates"
+    ),
+    color = acl_colors["Secondary"],
+    linewidth = 0.8
+  ) +
+
+  geom_point(
+    aes(y = acl_rate_per_100k),
+    color = "#757575",
+    size = 2.8
+  ) +
+
+  # Fitted rates, separated at the breakpoint
+  geom_line(
+    aes(
+      y = fitted_rate,
+      group = period,
+      linetype = "Fitted rates"
+    ),
+    color = "#757575",
+    linewidth = 1.3
+  ) +
+
+  # Estimated level-shift annotation
+  annotate(
+    "text",
+    x = 2022,
+    y = 8.1,
+    label = shift_label,
+    size = 3.8,
+    fontface = "bold",
+    lineheight = 1.1,
+    color = acl_colors["Overall"]
+  ) +
+
+  # Distinguish observed and fitted lines
+  scale_linetype_manual(
+    values = c(
+      "Observed rates" = "dotted",
+      "Fitted rates" = "solid"
+    ),
+    breaks = c("Observed rates", "Fitted rates")
+  ) +
+
+  # Axis formatting
+  scale_x_continuous(
+    breaks = c(2008, 2012, 2016, 2020, 2024, 2028),
+    labels = function(x) {
+      paste0(
+        x,
+        "-",
+        sprintf("%02d", (x + 1) %% 100)
+      )
+    },
+    expand = expansion(add = 0.5)
+  ) +
+
+  scale_y_continuous(
+    breaks = seq(0, 8, by = 2),
+    expand = expansion(mult = c(0, 0.08))
+  ) +
+
+  expand_limits(y = 0) +
+
+  # Titles and labels
+  labs(
+    title = "Reported ACL injury rates shifted upward in 2019-20",
+    subtitle = paste0(
+      "Quasi-Poisson regression | ",
+      "ACL injuries per 100,000 athlete exposures"
+    ),
+    x = NULL,
+    y = NULL,
+    linetype = NULL,
+    caption = paste0(
+      "Shaded bands represent pointwise 95% confidence intervals for fitted rates.",
+      "\nThe breakpoint was identified through exploratory analysis.",
+      "\nThe estimated shift does not establish a causal effect of the pandemic.",
+      "\nSource: High School RIO Convenience Sample Annual Reports, ",
+      "2008-09 to 2025-26."
+    )
+  ) +
+
+  # Apply custom theme
+  theme_acl() +
+
+  theme(
+    legend.position = "bottom"
+  )
+
+# Display visualization
+viz_7
+```
+
+## Female Share of Reported ACL Injuries
+```{r}
+#| label: viz-8-female-injury-share
+#| fig-width: 10
+#| fig-height: 6.5
+#| fig-alt: "Line chart showing the female share of reported ACL injuries from 2008-09 to 2025-26. Annual percentages fluctuate between approximately 35 and 46 percent. A nearly flat fitted quasi-binomial regression line indicates no statistically significant linear trend."
+
+# Calculate annual female share of reported ACL injuries
+rio_sex_proportions <- rio_annual_acl |>
+  arrange(year) |>
+  mutate(
+    female_proportion = female_acl_injuries /
+      (female_acl_injuries + male_acl_injuries),
+
+    year_start = as.integer(substr(year, 1, 4)),
+
+    year_index = year_start - min(year_start)
+  )
+
+# Fit quasi-binomial regression model
+rio_sex_trend_model <- glm(
+  cbind(
+    female_acl_injuries,
+    male_acl_injuries
+  ) ~ year_index,
+  family = quasibinomial(link = "logit"),
+  data = rio_sex_proportions
+)
+
+# Generate predictions on the logit scale
+sex_trend_predictions <- predict(
+  rio_sex_trend_model,
+  newdata = rio_sex_proportions,
+  type = "link",
+  se.fit = TRUE
+)
+
+# Critical value for confidence intervals
+critical_value <- qt(
+  0.975,
+  df = df.residual(rio_sex_trend_model)
+)
+
+# Convert predictions to proportions
+viz_8_data <- rio_sex_proportions |>
+  mutate(
+    fitted_proportion = plogis(
+      sex_trend_predictions$fit
+    ),
+
+    ci_lower = plogis(
+      sex_trend_predictions$fit -
+        critical_value * sex_trend_predictions$se.fit
+    ),
+
+    ci_upper = plogis(
+      sex_trend_predictions$fit +
+        critical_value * sex_trend_predictions$se.fit
+    )
+  )
+
+# Extract regression results
+sex_trend_results <- broom::tidy(
+  rio_sex_trend_model,
+  conf.int = TRUE,
+  exponentiate = TRUE
+) |>
+  filter(term == "year_index")
+
+# Create annotation
+trend_label <- sprintf(
+  "No significant linear trend\np = %.3f",
+  sex_trend_results$p.value
+)
+
+# Create visualization
+viz_8 <- ggplot(
+  viz_8_data,
+  aes(x = year_start)
+) +
+
+  # Confidence band around fitted proportions
+  geom_ribbon(
+    aes(
+      ymin = ci_lower,
+      ymax = ci_upper
+    ),
+    fill = acl_colors["Female"],
+    alpha = 0.15
+  ) +
+
+  # Observed annual proportions
+  geom_line(
+    aes(
+      y = female_proportion,
+      linetype = "Observed share"
+    ),
+    color = "#757575",
+    linewidth = 0.8
+  ) +
+
+  geom_point(
+    aes(y = female_proportion),
+    color = "#757575",
+    size = 2.8
+  ) +
+
+  # Fitted quasi-binomial regression line
+  geom_line(
+    aes(
+      y = fitted_proportion,
+      linetype = "Fitted share"
+    ),
+    color = acl_colors["Female"],
+    linewidth = 1.3
+  ) +
+
+  # Statistical annotation
+  annotate(
+    "text",
+    x = 2016.5,
+    y = 0.25,
+    label = trend_label,
+    size = 3.8,
+    fontface = "bold",
+    lineheight = 1.1,
+    color = acl_colors["Female"]
+  ) +
+
+  # Distinguish observed and fitted lines
+  scale_linetype_manual(
+    values = c(
+      "Observed share" = "dotted",
+      "Fitted share" = "solid"
+    ),
+    breaks = c(
+      "Observed share",
+      "Fitted share"
+    )
+  ) +
+
+  # Axis formatting
+  scale_x_continuous(
+    breaks = c(
+      2008, 2012, 2016,
+      2019, 2022, 2025
+    ),
+    labels = function(x) {
+      paste0(
+        x,
+        "-",
+        sprintf("%02d", (x + 1) %% 100)
+      )
+    },
+    expand = expansion(add = 0.5)
+  ) +
+
+  scale_y_continuous(
+    breaks = seq(0, 0.5, by = 0.1),
+    labels = scales::label_percent(accuracy = 1),
+    expand = expansion(mult = c(0, 0.08))
+  ) +
+
+  expand_limits(y = c(0, 0.5)) +
+
+  # Titles and labels
+  labs(
+    title = "No clear trend in the female share of reported ACL injuries",
+    subtitle = paste0(
+      "Quasi-binomial regression of annual injury proportions"
+    ),
+    x = NULL,
+    y = NULL,
+    linetype = NULL,
+    caption = paste0(
+      "Shaded band represents pointwise 95% confidence intervals for fitted proportions.",
+      "\nPercentages are based on reported injuries with a recorded sex, not athlete exposures.",
+      "\nChanges in sport coverage and reporting may affect comparisons over time.",
+      "\nSource: High School RIO Convenience Sample Annual Reports, ",
+      "2008-09 to 2025-26."
+    )
+  ) +
+
+  # Apply custom theme
+  theme_acl() +
+
+  theme(
+    legend.position = "bottom"
+  )
+
+# Display visualization
+viz_8
+```
+
+# Research Question 4: ACL Injury Risk Factors
+
+*The following visualizations use synthetic athlete data.
+Results cannot be generalized to real-world athletes.*
+
+## Adjusted Odds Ratios for ACL Injury Risk Factors
+```{r}
+#| label: viz-9-adjusted-odds-ratios
+#| fig-width: 10
+#| fig-height: 7
+#| fig-alt: "Forest plot of adjusted odds ratios from logistic regression using synthetic athlete data. Previous injury history, fatigue, workload ratio, Q-angle, age, and weekly training hours are associated with higher injury odds. Functional movement scores are associated with lower odds. Sex is not statistically significant."
+
+# Prepare synthetic athlete data
+sipd <- sipd |>
+  mutate(
+    sex = factor(
+      sex,
+      levels = c("Female", "Male")
+    ),
+    previous_injury_history = factor(
+      previous_injury_history,
+      levels = c(0, 1)
+    )
+  )
+
+# Recreate baseline logistic regression model
+model_linear_risk <- glm(
+  acl_injury_label ~
+    age_years +
+    sex +
+    weekly_training_hours +
+    acute_chronic_workload_ratio +
+    previous_injury_history +
+    q_angle_deg +
+    fms_total_score +
+    fatigue_score_1_10,
+  family = binomial(link = "logit"),
+  data = sipd
+)
+
+# Extract and format adjusted odds ratios
+viz_9_data <- broom::tidy(
+  model_linear_risk,
+  conf.int = TRUE
+) |>
+  filter(term != "(Intercept)") |>
+  mutate(
+    # Express ACWR per 0.1-unit increase
+    unit_multiplier = if_else(
+      term == "acute_chronic_workload_ratio",
+      0.1,
+      1
+    ),
+
+    odds_ratio = exp(
+      estimate * unit_multiplier
+    ),
+
+    ci_lower = exp(
+      conf.low * unit_multiplier
+    ),
+
+    ci_upper = exp(
+      conf.high * unit_multiplier
+    ),
+
+    # Create readable predictor labels
+    predictor = dplyr::recode(
+      term,
+      "age_years" = "Age (+1 year)",
+      "sexMale" = "Male vs. female",
+      "weekly_training_hours" = "Weekly training (+1 hour)",
+      "acute_chronic_workload_ratio" = "ACWR (+0.1)",
+      "previous_injury_history1" = "Previous injury history",
+      "q_angle_deg" = "Q-angle (+1 degree)",
+      "fms_total_score" = "FMS score (+1 point)",
+      "fatigue_score_1_10" = "Fatigue (+1 point)"
+    ),
+
+    # Classify associations
+    association = case_when(
+      ci_lower > 1 ~ "Higher odds",
+      ci_upper < 1 ~ "Lower odds",
+      TRUE ~ "Not significant"
+    ),
+
+    association = factor(
+      association,
+      levels = c(
+        "Higher odds",
+        "Lower odds",
+        "Not significant"
+      )
+    ),
+
+    predictor = fct_reorder(
+      predictor,
+      odds_ratio
+    )
+  )
+
+# Color-blind-friendly association palette
+association_colors <- c(
+  "Higher odds" = "#A64D79",
+  "Lower odds" = "#007D5A",
+  "Not significant" = "#757575"
+)
+
+# Create forest plot
+viz_9 <- ggplot(
+  viz_9_data,
+  aes(
+    x = odds_ratio,
+    y = predictor,
+    color = association
+  )
+) +
+
+  # Reference line for no association
+  geom_vline(
+    xintercept = 1,
+    linetype = "dashed",
+    color = acl_colors["Secondary"],
+    linewidth = 0.7
+  ) +
+
+  # Confidence intervals
+  geom_errorbar(
+    aes(
+      xmin = ci_lower,
+      xmax = ci_upper
+    ),
+    orientation = "y",
+    width = 0.15,
+    linewidth = 0.9
+  ) +
+
+  # Adjusted odds ratio estimates
+  geom_point(
+    aes(shape = association),
+    size = 3.8
+  ) +
+
+  # Direct labels
+  geom_text(
+    aes(
+      label = sprintf("%.2f", odds_ratio)
+    ),
+    nudge_y = 0.30,
+    size = 3.5,
+    fontface = "bold",
+    show.legend = FALSE
+  ) +
+
+  # Accessible colors and shapes
+  scale_color_manual(
+    values = association_colors
+  ) +
+
+  scale_shape_manual(
+    values = c(
+      "Higher odds" = 16,
+      "Lower odds" = 18,
+      "Not significant" = 15
+    )
+  ) +
+
+  # Axis formatting
+  scale_x_log10(
+    breaks = c(0.5, 1, 2, 4, 8, 10),
+    labels = scales::label_number(),
+    expand = expansion(mult = c(0.08, 0.12))
+  ) +
+
+  scale_y_discrete(
+    expand = expansion(add = 0.7)
+  ) +
+
+  # Titles and labels
+  labs(
+    title = "Previous injury and fatigue predict higher injury offs in synthetic data",
+    subtitle = "Adjusted odds ratios from logistic regression using synthetic athlete data",
+    x = "Adjusted odds ratio (log scale)",
+    y = NULL,
+    color = NULL,
+    shape = NULL,
+    caption = paste0(
+      "Horizontal lines represent 95% confidence intervals.",
+      "\nEach estimate adjusts for all other predictors in the model.",
+      "\nACWR = acute-to-chronic workload ratio; FMS = Functional Movement Screen.",
+      "\nSource: Synthetic Sport Injury Public Database (SIPD).",
+      "\nResults cannot be generalized to real-world athletes."
+    )
+  ) +
+
+  # Apply custom theme
+  theme_acl() +
+
+  theme(
+    plot.title = element_text(
+      size = 16
+    ),
+    panel.grid.major.x = element_line(
+      color = "#E4E7EC",
+      linewidth = 0.4
+    ),
+    panel.grid.major.y = element_blank(),
+    axis.text.y = element_text(
+      size = 11,
+      face = "bold"
+    ),
+    legend.position = "bottom"
+  )
+
+# Display visualization
+viz_9
+```
+
+## Predictive Model Performance
+```{r}
+#| label: viz-10-predictive-model-performance
+#| fig-width: 11
+#| fig-height: 5.5
+#| fig-alt: "Three panels comparing logistic regression and random forest using AUC, Brier score, and log loss. Logistic regression achieves better performance across all three metrics in stratified 10-fold cross-validation using synthetic athlete data."
+
+library(ranger)
+
+# Set seed for reproducibility
+set.seed(123)
+
+# Reuse baseline logistic regression formula
+risk_formula <- formula(model_linear_risk)
+
+# Create stratified cross-validation folds
+sipd_cv <- sipd |>
+  mutate(cv_id = row_number()) |>
+  group_by(acl_injury_label) |>
+  mutate(
+    fold = sample(
+      rep(1:10, length.out = n())
+    )
+  ) |>
+  ungroup()
+
+# Generate out-of-fold predictions for both models
+paired_cv_predictions <- map_dfr(
+  1:10,
+  function(k) {
+
+    # Split training and testing data
+    train_data <- sipd_cv |>
+      filter(fold != k)
+
+    test_data <- sipd_cv |>
+      filter(fold == k)
+
+    # Fit logistic regression
+    logistic_model <- glm(
+      risk_formula,
+      family = binomial(link = "logit"),
+      data = train_data
+    )
+
+    # Fit random forest
+    rf_model <- ranger(
+      formula = risk_formula,
+      data = train_data |>
+        mutate(
+          acl_injury_label = factor(
+            acl_injury_label,
+            levels = c(0, 1)
+          )
+        ),
+      probability = TRUE,
+      num.trees = 500,
+      seed = 123 + k
+    )
+
+    # Store paired out-of-fold predictions
+    tibble(
+      cv_id = test_data$cv_id,
+      fold = k,
+      acl_injury_label = test_data$acl_injury_label,
+
+      logistic_probability = predict(
+        logistic_model,
+        newdata = test_data,
+        type = "response"
+      ),
+
+      rf_probability = predict(
+        rf_model,
+        data = test_data
+      )$predictions[, "1"]
+    )
+  }
+)
+
+# Verify that each athlete has one prediction per model
+stopifnot(
+  nrow(paired_cv_predictions) == nrow(sipd),
+  n_distinct(paired_cv_predictions$cv_id) == nrow(sipd),
+  all(is.finite(
+    paired_cv_predictions$logistic_probability
+  )),
+  all(is.finite(
+    paired_cv_predictions$rf_probability
+  ))
+)
+
+# Function to calculate AUC
+calculate_auc <- function(actual, predicted) {
+
+  n_positive <- sum(actual == 1)
+  n_negative <- sum(actual == 0)
+
+  prediction_ranks <- rank(
+    predicted,
+    ties.method = "average"
+  )
+
+  (
+    sum(prediction_ranks[actual == 1]) -
+      n_positive * (n_positive + 1) / 2
+  ) / (n_positive * n_negative)
+}
+
+# Function to calculate model performance
+evaluate_model <- function(actual, predicted) {
+
+  # Prevent log(0) in log loss calculation
+  clipped <- pmin(
+    pmax(predicted, 1e-15),
+    1 - 1e-15
+  )
+
+  tibble(
+    AUC = calculate_auc(actual, predicted),
+
+    `Brier score` = mean(
+      (actual - predicted)^2
+    ),
+
+    `Log loss` = -mean(
+      actual * log(clipped) +
+        (1 - actual) * log(1 - clipped)
+    )
+  )
+}
+
+# Calculate performance metrics
+model_comparison <- bind_rows(
+
+  evaluate_model(
+    paired_cv_predictions$acl_injury_label,
+    paired_cv_predictions$logistic_probability
+  ) |>
+    mutate(model = "Logistic regression"),
+
+  evaluate_model(
+    paired_cv_predictions$acl_injury_label,
+    paired_cv_predictions$rf_probability
+  ) |>
+    mutate(model = "Random forest")
+)
+
+# Prepare data for visualization
+viz_10_data <- model_comparison |>
+  pivot_longer(
+    cols = c(AUC, `Brier score`, `Log loss`),
+    names_to = "metric",
+    values_to = "value"
+  ) |>
+  mutate(
+    model = factor(
+      model,
+      levels = c(
+        "Random forest",
+        "Logistic regression"
+      )
+    ),
+
+    metric = factor(
+      metric,
+      levels = c(
+        "AUC",
+        "Brier score",
+        "Log loss"
+      )
+    )
+  )
+
+# Model-specific color palette
+model_colors <- c(
+  "Logistic regression" = "#007D5A",
+  "Random forest" = "#999999"
+)
+
+# Function to create individual performance panels
+create_metric_plot <- function(
+    metric_name,
+    direction,
+    axis_max,
+    axis_breaks,
+    digits = 3) {
+
+  plot_data <- viz_10_data |>
+    filter(metric == metric_name)
+
+  ggplot(
+    plot_data,
+    aes(
+      x = value,
+      y = model,
+      fill = model
+    )
+  ) +
+
+    geom_col(
+      width = 0.55,
+      show.legend = FALSE
+    ) +
+
+    geom_text(
+      aes(
+        label = sprintf(
+          paste0("%.", digits, "f"),
+          value
+        )
+      ),
+      hjust = -0.2,
+      size = 3.6,
+      fontface = "bold",
+      color = acl_colors["Overall"]
+    ) +
+
+    scale_fill_manual(
+      values = model_colors
+    ) +
+
+    scale_x_continuous(
+      breaks = axis_breaks,
+      limits = c(0, axis_max),
+      expand = expansion(mult = c(0, 0.02))
+    ) +
+
+    scale_y_discrete(
+      expand = expansion(add = 0.6)
+    ) +
+
+    labs(
+      title = metric_name,
+      subtitle = direction,
+      x = NULL,
+      y = NULL
+    ) +
+
+    theme_acl() +
+
+    theme(
+      plot.title = element_text(
+        size = 14,
+        face = "bold"
+      ),
+      plot.subtitle = element_text(
+        size = 10
+      ),
+      panel.grid.major.x = element_line(
+        color = "#E4E7EC",
+        linewidth = 0.4
+      ),
+      panel.grid.major.y = element_blank(),
+      axis.text.y = element_text(
+        size = 10,
+        face = "bold"
+      ),
+      plot.margin = margin(10, 15, 10, 10)
+    )
+}
+
+# Panel A: AUC
+viz_10_auc <- create_metric_plot(
+  metric_name = "AUC",
+  direction = "Higher is better",
+  axis_max = 1.15,
+  axis_breaks = seq(0, 1, by = 0.25),
+  digits = 3
+)
+
+# Panel B: Brier score
+viz_10_brier <- create_metric_plot(
+  metric_name = "Brier score",
+  direction = "Lower is better",
+  axis_max = max(
+    0.12,
+    1.25 * max(
+      model_comparison$`Brier score`
+    )
+  ),
+  axis_breaks = seq(0, 0.12, by = 0.04),
+  digits = 4
+) +
+  theme(
+    axis.text.y = element_blank()
+  )
+
+# Panel C: Log loss
+viz_10_logloss <- create_metric_plot(
+  metric_name = "Log loss",
+  direction = "Lower is better",
+  axis_max = max(
+    0.40,
+    1.25 * max(model_comparison$`Log loss`)
+  ),
+  axis_breaks = seq(0, 0.4, by = 0.1),
+  digits = 3
+) +
+  theme(
+    axis.text.y = element_blank()
+  )
+
+# Combine performance panels
+viz_10 <- (
+  viz_10_auc |
+    viz_10_brier |
+    viz_10_logloss
+) +
+
+  plot_layout(
+    widths = c(1.3, 1, 1)
+  ) +
+
+  plot_annotation(
+    title = "Logistic regression outperforms random forest across all three metrics",
+
+    subtitle = "Stratified 10-fold cross-validation using synthetic athlete data",
+    ),
+
+    caption = paste0(
+      "Both models use the same eight predictors ",
+      "and cross-validation folds.",
+      "\nMetrics are calculated using pooled ",
+      "out-of-fold predictions.",
+      "\nSource: Synthetic Sport Injury Public Database (SIPD).",
+      "\nPerformance does not establish predictive ",
+      "validity for real-world athletes."
+    ),
+
+    theme = theme_acl()
+  )
+
+# Display visualization
+viz_10
+
+# Display performance metrics for verification
+model_comparison
+```
+
+## Model Calibration
+```{r}
+#| label: viz-11-model-calibration
+#| fig-width: 8
+#| fig-height: 7
+#| fig-alt: "Calibration plot comparing predicted ACL injury probabilities with observed injury proportions across ten groups of synthetic athletes. Points close to the diagonal reference line indicate good calibration."
+
+# Prepare calibration data
+calibration_data <- paired_cv_predictions |>
+  mutate(
+    predicted_probability = logistic_probability,
+
+    clipped_probability = pmin(
+      pmax(predicted_probability, 1e-15),
+      1 - 1e-15
+    ),
+
+    logit_probability = qlogis(
+      clipped_probability
+    )
+  )
+
+# Estimate calibration intercept
+calibration_intercept_model <- glm(
+  acl_injury_label ~ 1 +
+    offset(logit_probability),
+  family = binomial,
+  data = calibration_data
+)
+
+# Estimate calibration slope
+calibration_slope_model <- glm(
+  acl_injury_label ~ logit_probability,
+  family = binomial,
+  data = calibration_data
+)
+
+# Extract calibration metrics
+calibration_intercept <- unname(
+  coef(calibration_intercept_model)[1]
+)
+
+calibration_slope <- unname(
+  coef(calibration_slope_model)[2]
+)
+
+# Group predictions into deciles
+viz_11_data <- calibration_data |>
+  mutate(
+    decile = ntile(predicted_probability, 10)
+  ) |>
+  group_by(decile) |>
+  summarise(
+    n = n(),
+    observed_injuries = sum(acl_injury_label),
+    mean_predicted = mean(predicted_probability),
+    observed_proportion = mean(acl_injury_label),
+    .groups = "drop"
+  ) |>
+  mutate(
+    # Wilson 95% confidence intervals
+    z = qnorm(0.975),
+
+    ci_center = (
+      observed_proportion + z^2 / (2 * n)
+    ) / (1 + z^2 / n),
+
+    ci_half_width = (
+      z * sqrt(
+        observed_proportion *
+          (1 - observed_proportion) / n +
+          z^2 / (4 * n^2)
+      )
+    ) / (1 + z^2 / n),
+
+    ci_lower = pmax(
+      0,
+      ci_center - ci_half_width
+    ),
+
+    ci_upper = pmin(
+      1,
+      ci_center + ci_half_width
+    )
+  )
+
+# Create calibration annotation
+calibration_label <- sprintf(
+  paste0(
+    "Calibration-in-the-large: %.3f\n",
+    "Calibration slope: %.3f"
+  ),
+  calibration_intercept,
+  calibration_slope
+)
+
+# Create calibration plot
+viz_11 <- ggplot(
+  viz_11_data,
+  aes(
+    x = mean_predicted,
+    y = observed_proportion
+  )
+) +
+
+  # Perfect calibration reference line
+  geom_abline(
+    intercept = 0,
+    slope = 1,
+    linetype = "dashed",
+    color = acl_colors["Secondary"],
+    linewidth = 0.8
+  ) +
+
+  # Confidence intervals for observed proportions
+  geom_errorbar(
+    aes(
+      ymin = ci_lower,
+      ymax = ci_upper
+    ),
+    width = 0.025,
+    linewidth = 0.8,
+    color = model_colors["Logistic regression"]
+  ) +
+
+  # Connect calibration groups
+  geom_line(
+    color = model_colors["Logistic regression"],
+    linewidth = 1
+  ) +
+
+  # Observed and predicted probabilities
+  geom_point(
+    color = model_colors["Logistic regression"],
+    size = 3.5
+  ) +
+
+  # Label the perfect calibration reference
+  annotate(
+    "text",
+    x = 0.72,
+    y = 0.63,
+    label = "Perfect calibration",
+    angle = 45,
+    size = 3.5,
+    color = "#757575"
+  ) +
+
+  # Calibration metrics
+  annotate(
+    "text",
+    x = 0.05,
+    y = 0.95,
+    label = calibration_label,
+    hjust = 0,
+    vjust = 1,
+    size = 3.8,
+    fontface = "bold",
+    lineheight = 1.2,
+    color = model_colors["Logistic regression"]
+  ) +
+
+  # Format both axes as percentages
+  scale_x_continuous(
+    breaks = seq(0, 1, by = 0.2),
+    labels = scales::label_percent(accuracy = 1),
+    limits = c(0, 1),
+    expand = expansion(mult = 0.02)
+  ) +
+
+  scale_y_continuous(
+    breaks = seq(0, 1, by = 0.2),
+    labels = scales::label_percent(accuracy = 1),
+    limits = c(0, 1),
+    expand = expansion(mult = 0.02)
+  ) +
+
+  # Maintain equal axis proportions
+  coord_fixed(ratio = 1) +
+
+  # Titles and labels
+  labs(
+    title = "Logistic regression shows good calibration",
+    subtitle = "Out-of-fold predicted probabilities using synthetic athlete data",
+    x = "Mean predicted injury probability",
+    y = "Observed injury proportion",
+    caption = paste0(
+      "Each point represents one decile of predicted probabilities.",
+      "\nVertical lines represent Wilson 95% confidence intervals.",
+      "\nThe dashed diagonal represents perfect calibration.",
+      "\nIdeal calibration: intercept = 0 and slope = 1.",
+      "\nSource: Synthetic Sport Injury Public Database (SIPD).",
+      "\nCalibration in synthetic data does not establish real-world validity."
+    )
+  ) +
+
+  # Apply custom theme
+  theme_acl() +
+
+  theme(
+    plot.title = element_text(size = 16),
+    panel.grid.major = element_line(
+      color = "#E4E7EC",
+      linewidth = 0.4
+    ),
+    panel.grid.minor = element_blank()
+  )
+
+# Display visualization
+viz_11
+
+# Display calibration metrics for verification
+tibble(
+  calibration_intercept = calibration_intercept,
+  calibration_slope = calibration_slope
+)
+```
+
+## Bootstrap Confidence Intervals for Model Performance Differences
+```{r}
+#| label: viz-12-bootstrap-performance-differences
+#| fig-width: 11
+#| fig-height: 4.5
+#| fig-alt: "Three forest plots showing bootstrap confidence intervals for differences in AUC, Brier score, and log loss between logistic regression and random forest. All three confidence intervals exclude zero in the direction favoring logistic regression on synthetic athlete data."
+
+# Set seed for reproducibility
+set.seed(123)
+
+n_bootstrap <- 2000
+
+# Identify positive and negative observations
+positive_indices <- which(
+  paired_cv_predictions$acl_injury_label == 1
+)
+
+negative_indices <- which(
+  paired_cv_predictions$acl_injury_label == 0
+)
+
+# Calculate observed performance differences
+observed_logistic <- evaluate_model(
+  paired_cv_predictions$acl_injury_label,
+  paired_cv_predictions$logistic_probability
+)
+
+observed_rf <- evaluate_model(
+  paired_cv_predictions$acl_injury_label,
+  paired_cv_predictions$rf_probability
+)
+
+observed_differences <- tibble(
+  metric = c("AUC", "Brier score", "Log loss"),
+  estimate = c(
+    observed_logistic$AUC - observed_rf$AUC,
+    observed_logistic$`Brier score` -
+      observed_rf$`Brier score`,
+    observed_logistic$`Log loss` -
+      observed_rf$`Log loss`
+  )
+)
+
+# Perform stratified paired bootstrap
+bootstrap_results <- map_dfr(
+  seq_len(n_bootstrap),
+  function(b) {
+
+    # Resample athletes within outcome groups
+    bootstrap_indices <- c(
+      sample(
+        positive_indices,
+        length(positive_indices),
+        replace = TRUE
+      ),
+      sample(
+        negative_indices,
+        length(negative_indices),
+        replace = TRUE
+      )
+    )
+
+    # Use identical athletes for both models
+    bootstrap_data <- paired_cv_predictions[
+      bootstrap_indices,
+    ]
+
+    # Evaluate logistic regression
+    logistic_metrics <- evaluate_model(
+      bootstrap_data$acl_injury_label,
+      bootstrap_data$logistic_probability
+    )
+
+    # Evaluate random forest
+    rf_metrics <- evaluate_model(
+      bootstrap_data$acl_injury_label,
+      bootstrap_data$rf_probability
+    )
+
+    # Calculate paired performance differences
+    tibble(
+      replicate = b,
+      AUC = logistic_metrics$AUC -
+        rf_metrics$AUC,
+      `Brier score` = logistic_metrics$`Brier score` -
+        rf_metrics$`Brier score`,
+      `Log loss` = logistic_metrics$`Log loss` -
+        rf_metrics$`Log loss`
+    )
+  }
+)
+
+# Calculate percentile bootstrap confidence intervals
+viz_12_data <- bootstrap_results |>
+  pivot_longer(
+    cols = c(AUC, `Brier score`, `Log loss`),
+    names_to = "metric",
+    values_to = "difference"
+  ) |>
+  group_by(metric) |>
+  summarise(
+    ci_lower = quantile(difference, 0.025),
+    ci_upper = quantile(difference, 0.975),
+    .groups = "drop"
+  ) |>
+  left_join(
+    observed_differences,
+    by = "metric"
+  ) |>
+  mutate(
+    metric = factor(
+      metric,
+      levels = c(
+        "AUC",
+        "Brier score",
+        "Log loss"
+      )
+    )
+  ) |>
+  arrange(metric)
+
+# Function to create individual bootstrap panels
+create_bootstrap_plot <- function(
+    metric_name,
+    direction,
+    axis_limits,
+    axis_breaks) {
+
+  plot_data <- viz_12_data |>
+    filter(metric == metric_name)
+
+  ggplot(
+    plot_data,
+    aes(
+      x = estimate,
+      y = 1
+    )
+  ) +
+
+    # Reference line for no performance difference
+    geom_vline(
+      xintercept = 0,
+      linetype = "dashed",
+      color = acl_colors["Secondary"],
+      linewidth = 0.7
+    ) +
+
+    # Bootstrap confidence interval
+    geom_errorbar(
+      aes(
+        xmin = ci_lower,
+        xmax = ci_upper
+      ),
+      orientation = "y",
+      width = 0.12,
+      linewidth = 1,
+      color = model_colors["Logistic regression"]
+    ) +
+
+    # Observed performance difference
+    geom_point(
+      size = 4,
+      color = model_colors["Logistic regression"]
+    ) +
+
+    # Direct estimate label
+    geom_text(
+      aes(
+        label = sprintf("%+.4f", estimate)
+      ),
+      nudge_y = 0.20,
+      size = 4,
+      fontface = "bold",
+      color = model_colors["Logistic regression"]
+    ) +
+
+    # Confidence interval label
+    geom_text(
+      aes(
+        label = sprintf(
+          "95%% CI: [%.4f, %.4f]",
+          ci_lower,
+          ci_upper
+        )
+      ),
+      nudge_y = -0.23,
+      size = 3,
+      color = acl_colors["Overall"]
+    ) +
+
+    # Axis formatting
+    scale_x_continuous(
+      breaks = axis_breaks,
+      labels = scales::label_number(
+        accuracy = 0.01
+      ),
+      expand = expansion(mult = 0.05)
+    ) +
+
+    scale_y_continuous(
+      limits = c(0.5, 1.5),
+      breaks = NULL
+    ) +
+
+    coord_cartesian(
+      xlim = axis_limits,
+      clip = "off"
+    ) +
+
+    labs(
+      title = metric_name,
+      subtitle = direction,
+      x = NULL,
+      y = NULL
+    ) +
+
+    theme_acl() +
+
+    theme(
+      plot.title = element_text(
+        size = 14,
+        face = "bold"
+      ),
+      plot.subtitle = element_text(
+        size = 10
+      ),
+      panel.grid.major.x = element_line(
+        color = "#E4E7EC",
+        linewidth = 0.4
+      ),
+      panel.grid.major.y = element_blank(),
+      panel.grid.minor = element_blank(),
+      axis.text.y = element_blank(),
+      axis.ticks.y = element_blank(),
+      plot.margin = margin(10, 15, 10, 15)
+    )
+}
+
+# Panel A: AUC difference
+viz_12_auc <- create_bootstrap_plot(
+  metric_name = "AUC",
+  direction = "Positive favors logistic regression",
+  axis_limits = c(-0.005, 0.03),
+  axis_breaks = c(0, 0.01, 0.02, 0.03)
+)
+
+# Panel B: Brier score difference
+viz_12_brier <- create_bootstrap_plot(
+  metric_name = "Brier score",
+  direction = "Negative favors logistic regression",
+  axis_limits = c(-0.025, 0.005),
+  axis_breaks = c(-0.02, -0.01, 0)
+)
+
+# Panel C: Log loss difference
+viz_12_logloss <- create_bootstrap_plot(
+  metric_name = "Log loss",
+  direction = "Negative favors logistic regression",
+  axis_limits = c(-0.08, 0.01),
+  axis_breaks = c(-0.08, -0.04, 0)
+)
+
+# Combine all three panels
+viz_12 <- (
+  viz_12_auc |
+    viz_12_brier |
+    viz_12_logloss
+) +
+
+  plot_layout(
+    widths = c(1, 1, 1)
+  ) +
+
+  plot_annotation(
+    title = "Bootstrap estimates favor logistic regression across all metrics",
+
+    subtitle = "Performance differencs on synthetic data: logistic regression minus random forest",
+
+    caption = paste0(
+      "Horizontal lines represent 95% percentile ",
+      "confidence intervals from 2,000 paired bootstrap replications.",
+      "\nDashed lines indicate no performance difference.",
+      "\nIntervals are conditional on existing out-of-fold ",
+      "predictions and do not capture model-training uncertainty.",
+      "\nSource: Synthetic Sport Injury Public Database (SIPD).",
+      "\nResults cannot be generalized to real-world athletes."
+    ),
+
+    theme = theme_acl()
+  )
+
+# Display visualization
+viz_12
+
+# Display bootstrap results for verification
+viz_12_data |>
+  select(
+    metric,
+    estimate,
+    ci_lower,
+    ci_upper
+  ) |>
+  print(width = Inf)
+```

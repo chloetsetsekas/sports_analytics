@@ -1,0 +1,1477 @@
+### Sex Differences Across Sports: Interaction Model
+
+```{r}
+#| label: sex-sport-interaction
+
+sex_sport_data <- joseph |>
+  filter(sport %in% c("Soccer", "Basketball")) |>
+  group_by(sport, sex) |>
+  summarise(
+    acl_injuries = sum(acl_injuries),
+    athlete_exposures = sum(athlete_exposures),
+    .groups = "drop"
+  ) |>
+  mutate(
+    sport = factor(sport),
+    sex = factor(sex)
+  )
+
+# Model without interaction
+model_no_interaction <- glm(
+  acl_injuries ~ sex + sport +
+    offset(log(athlete_exposures)),
+  family = poisson,
+  data = sex_sport_data
+)
+
+# Model with sex × sport interaction
+model_interaction <- glm(
+  acl_injuries ~ sex * sport +
+    offset(log(athlete_exposures)),
+  family = poisson,
+  data = sex_sport_data
+)
+
+# Compare models
+anova(
+  model_no_interaction,
+  model_interaction,
+  test = "Chisq"
+)
+
+summary(model_interaction)
+```
+
+```{r}
+#| label: sex-setting-interaction
+
+sex_setting_data <- joseph |>
+  filter(sport %in% c("Soccer", "Basketball")) |>
+  mutate(
+    sex = factor(sex),
+    sport = factor(sport),
+    setting = factor(setting)
+  )
+
+# Baseline model: sport-specific sex and setting effects
+model_sex_setting_base <- glm(
+  acl_injuries ~ sport * sex + sport * setting +
+    offset(log(athlete_exposures)),
+  family = poisson,
+  data = sex_setting_data
+)
+
+# Add sex × setting interaction
+model_sex_setting_interaction <- glm(
+  acl_injuries ~ sport * sex + sport * setting +
+    sex * setting +
+    offset(log(athlete_exposures)),
+  family = poisson,
+  data = sex_setting_data
+)
+
+# Test whether sex disparity differs by setting
+anova(
+  model_sex_setting_base,
+  model_sex_setting_interaction,
+  test = "Chisq"
+)
+
+summary(model_sex_setting_interaction)
+```
+
+```{r}
+#| label: sport-setting-interaction
+
+# Model without sport × setting interaction
+model_sport_setting_base <- glm(
+  acl_injuries ~ sport * sex + sex * setting +
+    offset(log(athlete_exposures)),
+  family = poisson,
+  data = sex_setting_data
+)
+
+# Model with sport × setting interaction
+model_sport_setting_interaction <- glm(
+  acl_injuries ~ sport * sex + sex * setting +
+    sport * setting +
+    offset(log(athlete_exposures)),
+  family = poisson,
+  data = sex_setting_data
+)
+
+# Likelihood-ratio test
+anova(
+  model_sport_setting_base,
+  model_sport_setting_interaction,
+  test = "Chisq"
+)
+
+summary(model_sport_setting_interaction)
+```
+
+```{r}
+#| label: joint-interaction-test
+
+# Main-effects-only model
+model_main_effects <- glm(
+  acl_injuries ~ sport + sex + setting +
+    offset(log(athlete_exposures)),
+  family = poisson,
+  data = sex_setting_data
+)
+
+# All two-way interactions
+model_all_interactions <- glm(
+  acl_injuries ~ (sport + sex + setting)^2 +
+    offset(log(athlete_exposures)),
+  family = poisson,
+  data = sex_setting_data
+)
+
+# Joint likelihood-ratio test
+anova(
+  model_main_effects,
+  model_all_interactions,
+  test = "Chisq"
+)
+
+# Compare model fit
+tibble(
+  model = c("Main effects", "Two-way interactions"),
+  AIC = c(
+    AIC(model_main_effects),
+    AIC(model_all_interactions)
+  ),
+  residual_deviance = c(
+    deviance(model_main_effects),
+    deviance(model_all_interactions)
+  ),
+  residual_df = c(
+    df.residual(model_main_effects),
+    df.residual(model_all_interactions)
+  )
+)
+```
+
+```{r}
+#| label: joseph-ratio-of-rate-ratios
+
+# Aggregate across competition and practice
+sex_sport_rates <- joseph |>
+  filter(sport %in% c("Soccer", "Basketball")) |>
+  group_by(sport, sex) |>
+  summarise(
+    acl_injuries = sum(acl_injuries),
+    athlete_exposures = sum(athlete_exposures),
+    .groups = "drop"
+  ) |>
+  mutate(
+    rate = acl_injuries / athlete_exposures
+  )
+
+# Calculate female-to-male rate ratios by sport
+sex_rate_ratios <- sex_sport_rates |>
+  select(sport, sex, rate, acl_injuries) |>
+  pivot_wider(
+    names_from = sex,
+    values_from = c(rate, acl_injuries)
+  ) |>
+  mutate(
+    rate_ratio = rate_Female / rate_Male,
+    log_rr = log(rate_ratio),
+    se_log_rr = sqrt(
+      1 / acl_injuries_Female +
+      1 / acl_injuries_Male
+    )
+  )
+
+# Compare basketball disparity with soccer disparity
+basketball <- sex_rate_ratios |>
+  filter(sport == "Basketball")
+
+soccer <- sex_rate_ratios |>
+  filter(sport == "Soccer")
+
+log_ratio_of_ratios <- basketball$log_rr - soccer$log_rr
+
+se_ratio_of_ratios <- sqrt(
+  basketball$se_log_rr^2 +
+  soccer$se_log_rr^2
+)
+
+ratio_of_ratios <- exp(log_ratio_of_ratios)
+
+ci_lower <- exp(
+  log_ratio_of_ratios -
+    qnorm(0.975) * se_ratio_of_ratios
+)
+
+ci_upper <- exp(
+  log_ratio_of_ratios +
+    qnorm(0.975) * se_ratio_of_ratios
+)
+
+z_stat <- log_ratio_of_ratios / se_ratio_of_ratios
+
+p_value <- 2 * pnorm(-abs(z_stat))
+
+tibble(
+  ratio_of_rate_ratios = ratio_of_ratios,
+  ci_lower = ci_lower,
+  ci_upper = ci_upper,
+  p_value = p_value
+) |>
+  print(width = Inf)
+```
+
+```{r}
+#| label: joint-interaction-bootstrap
+
+set.seed(123)
+
+# Observed likelihood-ratio statistic
+observed_lr <- deviance(model_main_effects) -
+  deviance(model_all_interactions)
+
+# Expected injury counts under the null model
+expected_counts <- fitted(model_main_effects)
+
+# Number of bootstrap simulations
+B <- 5000
+
+bootstrap_lr <- replicate(B, {
+
+  # Simulate counts under the main-effects model
+  simulated_counts <- rpois(
+    length(expected_counts),
+    lambda = expected_counts
+  )
+
+  simulated_data <- sex_setting_data |>
+    mutate(acl_injuries = simulated_counts)
+
+  # Refit both models
+  fit_null <- update(
+    model_main_effects,
+    data = simulated_data
+  )
+
+  fit_alt <- update(
+    model_all_interactions,
+    data = simulated_data
+  )
+
+  deviance(fit_null) - deviance(fit_alt)
+})
+
+# Bootstrap p-value
+bootstrap_p <- (
+  1 + sum(bootstrap_lr >= observed_lr)
+) / (B + 1)
+
+tibble(
+  observed_lr = observed_lr,
+  chi_square_p = pchisq(
+    observed_lr,
+    df = 3,
+    lower.tail = FALSE
+  ),
+  bootstrap_p = bootstrap_p
+)
+```
+
+### Advanced Longitudinal Analysis: Segmented Regression
+
+```{r}
+#| label: rio-segmented-regression
+
+rio_segmented_data <- rio_model_data |>
+  mutate(
+    # 2019-20 corresponds to year_index = 11
+    post_2019 = pmax(0, year_index - 11)
+  )
+
+# Original linear trend model
+model_linear <- glm(
+  total_acl_injuries ~ year_index +
+    offset(log(total_exposures)),
+  family = quasipoisson(link = "log"),
+  data = rio_segmented_data
+)
+
+# Segmented trend model
+model_segmented <- glm(
+  total_acl_injuries ~ year_index + post_2019 +
+    offset(log(total_exposures)),
+  family = quasipoisson(link = "log"),
+  data = rio_segmented_data
+)
+
+# Compare the two models using an F-test
+anova(
+  model_linear,
+  model_segmented,
+  test = "F"
+)
+
+summary(model_segmented)
+```
+
+```{r}
+#| label: rio-level-change-regression
+
+rio_level_data <- rio_segmented_data |>
+  mutate(
+    pandemic_period = if_else(
+      year_index >= 11, 1, 0
+    )
+  )
+
+# Model with a common linear trend
+model_linear_level <- glm(
+  total_acl_injuries ~ year_index +
+    offset(log(total_exposures)),
+  family = quasipoisson(link = "log"),
+  data = rio_level_data
+)
+
+# Model allowing a level shift beginning in 2019-20
+model_level_change <- glm(
+  total_acl_injuries ~ year_index + pandemic_period +
+    offset(log(total_exposures)),
+  family = quasipoisson(link = "log"),
+  data = rio_level_data
+)
+
+# Compare models
+anova(
+  model_linear_level,
+  model_level_change,
+  test = "F"
+)
+
+summary(model_level_change)
+
+# Estimate level-change rate ratio
+beta <- coef(model_level_change)["pandemic_period"]
+se <- sqrt(
+  vcov(model_level_change)[
+    "pandemic_period",
+    "pandemic_period"
+  ]
+)
+
+tibble(
+  level_rate_ratio = exp(beta),
+  ci_lower = exp(beta - 1.96 * se),
+  ci_upper = exp(beta + 1.96 * se)
+) |>
+  print(width = Inf)
+```
+
+```{r}
+#| label: rio-level-change-sensitivity
+
+# Exclude the two most disrupted school years
+rio_sensitivity_data <- rio_level_data |>
+  filter(!year %in% c("2019-20", "2020-21"))
+
+# Refit the level-change model
+model_level_sensitivity <- glm(
+  total_acl_injuries ~ year_index + pandemic_period +
+    offset(log(total_exposures)),
+  family = quasipoisson(link = "log"),
+  data = rio_sensitivity_data
+)
+
+summary(model_level_sensitivity)
+
+# Extract the adjusted level-change rate ratio
+beta <- coef(model_level_sensitivity)["pandemic_period"]
+
+se <- sqrt(
+  vcov(model_level_sensitivity)[
+    "pandemic_period",
+    "pandemic_period"
+  ]
+)
+
+tibble(
+  level_rate_ratio = exp(beta),
+  ci_lower = exp(beta - 1.96 * se),
+  ci_upper = exp(beta + 1.96 * se),
+  p_value = summary(model_level_sensitivity)$coefficients[
+    "pandemic_period", "Pr(>|t|)"
+  ]
+) |>
+  print(width = Inf)
+```
+
+```{r}
+#| label: rio-breakpoint-sensitivity
+
+# Candidate breakpoints
+candidate_breaks <- 8:14
+
+breakpoint_results <- map_dfr(candidate_breaks, function(b) {
+
+  temp_data <- rio_level_data |>
+    mutate(
+      post_break = as.integer(year_index >= b)
+    )
+
+  model <- glm(
+    total_acl_injuries ~ year_index + post_break +
+      offset(log(total_exposures)),
+    family = quasipoisson(link = "log"),
+    data = temp_data
+  )
+
+  comparison <- anova(
+    model_linear_level,
+    model,
+    test = "F"
+  )
+
+  beta <- coef(model)["post_break"]
+
+  se <- sqrt(
+    vcov(model)["post_break", "post_break"]
+  )
+
+  tibble(
+    breakpoint_index = b,
+    breakpoint_year = temp_data$year[
+      which(temp_data$year_index >= b)[1]
+    ],
+    rate_ratio = exp(beta),
+    ci_lower = exp(beta - 1.96 * se),
+    ci_upper = exp(beta + 1.96 * se),
+    p_value = comparison$`Pr(>F)`[2],
+    residual_deviance = deviance(model)
+  )
+})
+
+breakpoint_results |>
+  arrange(breakpoint_index) |>
+  print(n = Inf, width = Inf)
+```
+
+```{r}
+#| label: rio-breakpoint-bootstrap
+
+set.seed(123)
+
+candidate_breaks <- 8:14
+B <- 2000
+
+# Function to calculate the largest breakpoint F-statistic
+max_breakpoint_F <- function(data) {
+
+  null_model <- glm(
+    total_acl_injuries ~ year_index +
+      offset(log(total_exposures)),
+    family = quasipoisson(link = "log"),
+    data = data
+  )
+
+  f_statistics <- map_dbl(candidate_breaks, function(b) {
+
+    temp_data <- data |>
+      mutate(post_break = as.integer(year_index >= b))
+
+    alternative_model <- glm(
+      total_acl_injuries ~ year_index + post_break +
+        offset(log(total_exposures)),
+      family = quasipoisson(link = "log"),
+      data = temp_data
+    )
+
+    comparison <- anova(
+      null_model,
+      alternative_model,
+      test = "F"
+    )
+
+    comparison$F[2]
+  })
+
+  max(f_statistics)
+}
+
+# Observed maximum F-statistic
+observed_max_F <- max_breakpoint_F(rio_level_data)
+
+# Simulate overdispersed counts under the null model
+null_model <- model_linear_level
+
+mu <- fitted(null_model)
+
+phi <- summary(null_model)$dispersion
+
+# Negative binomial variance: mu + mu^2 / size
+# Choose size to approximately match the quasi-Poisson
+# variance at the average fitted count
+nb_size <- mean(mu) / (phi - 1)
+
+bootstrap_max_F <- replicate(B, {
+
+  simulated_counts <- rnbinom(
+    length(mu),
+    mu = mu,
+    size = nb_size
+  )
+
+  simulated_data <- rio_level_data |>
+    mutate(total_acl_injuries = simulated_counts)
+
+  max_breakpoint_F(simulated_data)
+})
+
+# Search-adjusted bootstrap p-value
+bootstrap_p <- (
+  1 + sum(bootstrap_max_F >= observed_max_F)
+) / (B + 1)
+
+tibble(
+  observed_max_F = observed_max_F,
+  bootstrap_p = bootstrap_p,
+  simulations = B
+) |>
+  print(width = Inf)
+```
+
+```{r}
+#| label: sipd-nonlinear-logistic
+
+library(splines)
+
+# Linear logistic regression
+model_linear_risk <- glm(
+  acl_injury_label ~
+    age_years +
+    sex +
+    weekly_training_hours +
+    acute_chronic_workload_ratio +
+    previous_injury_history +
+    q_angle_deg +
+    fms_total_score +
+    fatigue_score_1_10,
+  family = binomial,
+  data = sipd
+)
+
+# Nonlinear logistic regression using natural cubic splines
+model_nonlinear_risk <- glm(
+  acl_injury_label ~
+    age_years +
+    sex +
+    weekly_training_hours +
+    ns(acute_chronic_workload_ratio, df = 3) +
+    previous_injury_history +
+    ns(q_angle_deg, df = 3) +
+    fms_total_score +
+    ns(fatigue_score_1_10, df = 3),
+  family = binomial,
+  data = sipd
+)
+
+# Likelihood-ratio test for nonlinear improvement
+anova(
+  model_linear_risk,
+  model_nonlinear_risk,
+  test = "Chisq"
+)
+
+# Compare model fit
+tibble(
+  model = c("Linear logistic", "Nonlinear spline"),
+  AIC = c(
+    AIC(model_linear_risk),
+    AIC(model_nonlinear_risk)
+  ),
+  residual_deviance = c(
+    deviance(model_linear_risk),
+    deviance(model_nonlinear_risk)
+  ),
+  residual_df = c(
+    df.residual(model_linear_risk),
+    df.residual(model_nonlinear_risk)
+  )
+) |>
+  print(width = Inf)
+```
+
+```{r}
+#| label: sipd-risk-interactions
+
+# Logistic regression with selected interactions
+model_risk_interactions <- glm(
+  acl_injury_label ~
+    age_years +
+    sex +
+    weekly_training_hours +
+    acute_chronic_workload_ratio +
+    previous_injury_history +
+    q_angle_deg +
+    fms_total_score +
+    fatigue_score_1_10 +
+    acute_chronic_workload_ratio:previous_injury_history +
+    weekly_training_hours:fatigue_score_1_10,
+  family = binomial,
+  data = sipd
+)
+
+# Compare against the baseline logistic regression
+anova(
+  model_linear_risk,
+  model_risk_interactions,
+  test = "Chisq"
+)
+
+# Examine individual interaction coefficients
+summary(model_risk_interactions)
+
+# Compare overall model fit
+tibble(
+  model = c("Baseline logistic", "Interaction model"),
+  AIC = c(
+    AIC(model_linear_risk),
+    AIC(model_risk_interactions)
+  ),
+  residual_deviance = c(
+    deviance(model_linear_risk),
+    deviance(model_risk_interactions)
+  ),
+  residual_df = c(
+    df.residual(model_linear_risk),
+    df.residual(model_risk_interactions)
+  )
+) |>
+  print(width = Inf)
+```
+
+```{r}
+#| label: sipd-cross-validation
+
+set.seed(123)
+
+# Create stratified folds separately for each outcome
+sipd_cv <- sipd |>
+  group_by(acl_injury_label) |>
+  mutate(fold = sample(rep(1:10, length.out = n()))) |>
+  ungroup()
+
+# Baseline model formula
+risk_formula <- formula(model_linear_risk)
+
+# Store out-of-fold predictions
+cv_predictions <- map_dfr(1:10, function(k) {
+
+  train_data <- sipd_cv |>
+    filter(fold != k)
+
+  test_data <- sipd_cv |>
+    filter(fold == k)
+
+  fit <- glm(
+    risk_formula,
+    family = binomial,
+    data = train_data
+  )
+
+  test_data |>
+    mutate(
+      predicted_probability = predict(
+        fit,
+        newdata = test_data,
+        type = "response"
+      )
+    )
+})
+
+# Function to calculate ROC AUC using ranks
+calculate_auc <- function(actual, predicted) {
+
+  positive <- actual == 1
+  n_positive <- sum(positive)
+  n_negative <- sum(!positive)
+
+  ranks <- rank(predicted, ties.method = "average")
+
+  (
+    sum(ranks[positive]) -
+      n_positive * (n_positive + 1) / 2
+  ) / (n_positive * n_negative)
+}
+
+# Calculate cross-validated performance
+cv_metrics <- cv_predictions |>
+  summarise(
+    n = n(),
+    injury_prevalence = mean(acl_injury_label),
+    roc_auc = calculate_auc(
+      acl_injury_label,
+      predicted_probability
+    ),
+    brier_score = mean(
+      (acl_injury_label - predicted_probability)^2
+    ),
+    log_loss = -mean(
+      acl_injury_label *
+        log(pmax(predicted_probability, 1e-15)) +
+      (1 - acl_injury_label) *
+        log(pmax(1 - predicted_probability, 1e-15))
+    )
+  )
+
+cv_metrics |>
+  print(width = Inf)
+```
+
+```{r}
+#| label: sipd-calibration
+
+# Avoid infinite logits for probabilities near 0 or 1
+calibration_data <- cv_predictions |>
+  mutate(
+    predicted_probability = pmin(
+      pmax(predicted_probability, 1e-10),
+      1 - 1e-10
+    ),
+    predicted_logit = qlogis(predicted_probability)
+  )
+
+# Calibration-in-the-large:
+# Ideal intercept = 0
+calibration_intercept_model <- glm(
+  acl_injury_label ~ 1 +
+    offset(predicted_logit),
+  family = binomial,
+  data = calibration_data
+)
+
+# Calibration slope:
+# Ideal intercept = 0 and slope = 1
+calibration_slope_model <- glm(
+  acl_injury_label ~ predicted_logit,
+  family = binomial,
+  data = calibration_data
+)
+
+# Summarize calibration statistics
+calibration_metrics <- tibble(
+  metric = c(
+    "Calibration-in-the-large",
+    "Calibration intercept",
+    "Calibration slope"
+  ),
+  estimate = c(
+    unname(coef(calibration_intercept_model)[1]),
+    unname(coef(calibration_slope_model)[1]),
+    unname(coef(calibration_slope_model)[2])
+  ),
+  ideal_value = c(0, 0, 1)
+)
+
+calibration_metrics |>
+  print(width = Inf)
+
+# Group predictions into deciles
+calibration_deciles <- calibration_data |>
+  mutate(decile = ntile(predicted_probability, 10)) |>
+  group_by(decile) |>
+  summarise(
+    n = n(),
+    mean_predicted = mean(predicted_probability),
+    observed_rate = mean(acl_injury_label),
+    .groups = "drop"
+  )
+
+# Calibration plot
+ggplot(
+  calibration_deciles,
+  aes(x = mean_predicted, y = observed_rate)
+) +
+  geom_abline(
+    intercept = 0,
+    slope = 1,
+    linetype = "dashed",
+    color = "gray50"
+  ) +
+  geom_point(size = 2.5) +
+  geom_line() +
+  coord_equal(xlim = c(0, 1), ylim = c(0, 1)) +
+  labs(
+    title = "Cross-Validated Calibration of ACL Injury Predictions",
+    x = "Mean Predicted Injury Probability",
+    y = "Observed Injury Proportion"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+#| label: sipd-random-forest-comparison
+
+library(ranger)
+
+set.seed(123)
+
+# Fit random forest separately within each CV fold
+rf_cv_predictions <- map_dfr(1:10, function(k) {
+
+  train_data <- sipd_cv |>
+    filter(fold != k) |>
+    mutate(
+      acl_injury_factor = factor(
+        acl_injury_label,
+        levels = c(0, 1)
+      )
+    )
+
+  test_data <- sipd_cv |>
+    filter(fold == k)
+
+  # Probability random forest
+  rf_fit <- ranger(
+    acl_injury_factor ~
+      age_years +
+      sex +
+      weekly_training_hours +
+      acute_chronic_workload_ratio +
+      previous_injury_history +
+      q_angle_deg +
+      fms_total_score +
+      fatigue_score_1_10,
+    data = train_data,
+    probability = TRUE,
+    num.trees = 500,
+    seed = 123 + k
+  )
+
+  # Predicted probability of ACL injury
+  rf_prob <- predict(
+    rf_fit,
+    data = test_data
+  )$predictions[, "1"]
+
+  test_data |>
+    mutate(predicted_probability = rf_prob)
+})
+
+# Compare both models using out-of-fold predictions
+model_comparison <- bind_rows(
+  cv_predictions |>
+    mutate(model = "Logistic regression"),
+
+  rf_cv_predictions |>
+    mutate(model = "Random forest")
+) |>
+  group_by(model) |>
+  summarise(
+    roc_auc = calculate_auc(
+      acl_injury_label,
+      predicted_probability
+    ),
+    brier_score = mean(
+      (acl_injury_label - predicted_probability)^2
+    ),
+    log_loss = -mean(
+      acl_injury_label *
+        log(pmax(predicted_probability, 1e-15)) +
+      (1 - acl_injury_label) *
+        log(pmax(1 - predicted_probability, 1e-15))
+    ),
+    .groups = "drop"
+  )
+
+model_comparison |>
+  print(width = Inf)
+```
+
+```{r}
+#| label: sipd-model-comparison-bootstrap
+
+set.seed(123)
+
+# Match predictions by original observation order
+paired_predictions <- cv_predictions |>
+  mutate(row_id = row_number()) |>
+  select(row_id, acl_injury_label,
+         logistic_prob = predicted_probability) |>
+  left_join(
+    rf_cv_predictions |>
+      mutate(row_id = row_number()) |>
+      select(row_id, rf_prob = predicted_probability),
+    by = "row_id"
+  )
+
+# Define evaluation metrics
+evaluate_model <- function(actual, predicted) {
+
+  predicted <- pmin(pmax(predicted, 1e-15), 1 - 1e-15)
+
+  c(
+    auc = calculate_auc(actual, predicted),
+    brier = mean((actual - predicted)^2),
+    log_loss = -mean(
+      actual * log(predicted) +
+        (1 - actual) * log(1 - predicted)
+    )
+  )
+}
+
+# Observed differences: logistic minus random forest
+observed_difference <- evaluate_model(
+  paired_predictions$acl_injury_label,
+  paired_predictions$logistic_prob
+) -
+  evaluate_model(
+    paired_predictions$acl_injury_label,
+    paired_predictions$rf_prob
+  )
+
+# Stratified paired bootstrap
+B <- 2000
+
+positive_ids <- which(paired_predictions$acl_injury_label == 1)
+negative_ids <- which(paired_predictions$acl_injury_label == 0)
+
+bootstrap_differences <- replicate(B, {
+
+  sampled_ids <- c(
+    sample(positive_ids, replace = TRUE),
+    sample(negative_ids, replace = TRUE)
+  )
+
+  sample_data <- paired_predictions[sampled_ids, ]
+
+  evaluate_model(
+    sample_data$acl_injury_label,
+    sample_data$logistic_prob
+  ) -
+    evaluate_model(
+      sample_data$acl_injury_label,
+      sample_data$rf_prob
+    )
+})
+
+# Bootstrap confidence intervals
+bootstrap_comparison <- tibble(
+  metric = names(observed_difference),
+  difference = as.numeric(observed_difference),
+  ci_lower = apply(
+    bootstrap_differences, 1, quantile, probs = 0.025
+  ),
+  ci_upper = apply(
+    bootstrap_differences, 1, quantile, probs = 0.975
+  )
+)
+
+bootstrap_comparison |>
+  print(width = Inf)
+```
+
+```{r}
+#| label: sipd-repeated-cross-validation
+
+set.seed(456)
+
+n_repeats <- 10
+n_folds <- 10
+
+repeated_cv_results <- map_dfr(
+  1:n_repeats,
+  function(r) {
+
+    # Generate new stratified folds
+    repeated_data <- sipd |>
+      group_by(acl_injury_label) |>
+      mutate(
+        fold = sample(
+          rep(1:n_folds, length.out = n())
+        )
+      ) |>
+      ungroup()
+
+    # Generate out-of-fold predictions
+    predictions <- map_dfr(
+      1:n_folds,
+      function(k) {
+
+        train_data <- repeated_data |>
+          filter(fold != k)
+
+        test_data <- repeated_data |>
+          filter(fold == k)
+
+        fit <- glm(
+          risk_formula,
+          family = binomial,
+          data = train_data
+        )
+
+        test_data |>
+          mutate(
+            predicted_probability = predict(
+              fit,
+              newdata = test_data,
+              type = "response"
+            )
+          )
+      }
+    )
+
+    # Calculate performance across all out-of-fold predictions
+    predictions |>
+      summarise(
+        repeat_id = r,
+        roc_auc = calculate_auc(
+          acl_injury_label,
+          predicted_probability
+        ),
+        brier_score = mean(
+          (acl_injury_label - predicted_probability)^2
+        ),
+        log_loss = -mean(
+          acl_injury_label *
+            log(pmax(predicted_probability, 1e-15)) +
+          (1 - acl_injury_label) *
+            log(pmax(1 - predicted_probability, 1e-15))
+        )
+      )
+  }
+)
+
+# Summarize performance across repetitions
+repeated_cv_summary <- repeated_cv_results |>
+  summarise(
+    mean_auc = mean(roc_auc),
+    sd_auc = sd(roc_auc),
+    min_auc = min(roc_auc),
+    max_auc = max(roc_auc),
+    mean_brier = mean(brier_score),
+    sd_brier = sd(brier_score),
+    mean_log_loss = mean(log_loss),
+    sd_log_loss = sd(log_loss)
+  )
+
+repeated_cv_summary |>
+  print(width = Inf)
+```
+
+```{r}
+#| label: sipd-multicollinearity
+
+library(car)
+
+# Calculate variance inflation factors
+vif_results <- car::vif(model_linear_risk)
+
+# Organize results
+vif_table <- tibble(
+  predictor = names(vif_results),
+  vif = as.numeric(vif_results),
+  tolerance = 1 / as.numeric(vif_results)
+) |>
+  arrange(desc(vif))
+
+vif_table |>
+  print(n = Inf, width = Inf)
+```
+
+## Final Analysis and Robustness Checks
+
+### Exposure Standardization
+
+```{r}
+#| label: joseph-exposure-distribution
+
+exposure_distribution <- joseph |>
+  filter(sport %in% c("Soccer", "Basketball")) |>
+  group_by(sport, sex, setting) |>
+  summarise(
+    acl_injuries = sum(acl_injuries),
+    athlete_exposures = sum(athlete_exposures),
+    .groups = "drop"
+  ) |>
+  group_by(sport, sex) |>
+  mutate(
+    total_exposures = sum(athlete_exposures),
+    exposure_proportion = athlete_exposures / total_exposures,
+    exposure_pct = 100 * exposure_proportion,
+    injury_rate = 100000 * acl_injuries / athlete_exposures
+  ) |>
+  ungroup()
+
+exposure_distribution |>
+  select(
+    sport,
+    sex,
+    setting,
+    athlete_exposures,
+    exposure_pct,
+    injury_rate
+  ) |>
+  print(n = Inf, width = Inf)
+```
+
+```{r}
+#| label: joseph-standardized-rates
+
+# Calculate pooled exposure weights within each sport
+standard_weights <- exposure_distribution |>
+  group_by(sport, setting) |>
+  summarise(
+    pooled_exposures = sum(athlete_exposures),
+    .groups = "drop"
+  ) |>
+  group_by(sport) |>
+  mutate(
+    standard_weight = pooled_exposures / sum(pooled_exposures)
+  ) |>
+  ungroup()
+
+# Calculate standardized and crude injury rates
+standardized_rates <- exposure_distribution |>
+  left_join(
+    standard_weights,
+    by = c("sport", "setting")
+  ) |>
+  group_by(sport, sex) |>
+  summarise(
+    crude_rate = 100000 * sum(acl_injuries) /
+      sum(athlete_exposures),
+    standardized_rate = sum(
+      standard_weight * injury_rate
+    ),
+    standardized_variance = 100000^2 * sum(
+      standard_weight^2 *
+        acl_injuries / athlete_exposures^2
+    ),
+    .groups = "drop"
+  )
+
+# Compare crude and standardized rate ratios
+standardized_comparison <- standardized_rates |>
+  pivot_wider(
+    names_from = sex,
+    values_from = c(
+      crude_rate,
+      standardized_rate,
+      standardized_variance
+    )
+  ) |>
+  mutate(
+    crude_rr = crude_rate_Female / crude_rate_Male,
+
+    standardized_rr = standardized_rate_Female /
+      standardized_rate_Male,
+
+    se_log_rr = sqrt(
+      standardized_variance_Female /
+        standardized_rate_Female^2 +
+      standardized_variance_Male /
+        standardized_rate_Male^2
+    ),
+
+    ci_lower = exp(
+      log(standardized_rr) - qnorm(0.975) * se_log_rr
+    ),
+
+    ci_upper = exp(
+      log(standardized_rr) + qnorm(0.975) * se_log_rr
+    ),
+
+    pct_change_rr = 100 *
+      (standardized_rr - crude_rr) / crude_rr
+  )
+
+standardized_comparison |>
+  select(
+    sport,
+    standardized_rate_Female,
+    standardized_rate_Male,
+    crude_rr,
+    standardized_rr,
+    ci_lower,
+    ci_upper,
+    pct_change_rr
+  ) |>
+  print(width = Inf)
+```
+
+## Sex specific interactions
+
+```{r}
+#| label: sipd-sex-interactions
+
+# Extend the baseline logistic regression
+model_sex_interactions <- update(
+  model_linear_risk,
+  . ~ . +
+    sex:q_angle_deg +
+    sex:previous_injury_history +
+    sex:acute_chronic_workload_ratio +
+    sex:fatigue_score_1_10 +
+    sex:fms_total_score
+)
+
+# Joint likelihood ratio test
+anova(
+  model_linear_risk,
+  model_sex_interactions,
+  test = "Chisq"
+)
+
+# Compare model fit
+AIC(
+  model_linear_risk,
+  model_sex_interactions
+)
+
+# Examine individual interaction coefficients
+sex_interaction_results <- broom::tidy(
+  model_sex_interactions,
+  conf.int = TRUE,
+  exponentiate = TRUE
+) |>
+  filter(
+    grepl(":", term),
+    grepl("sex", term)
+  ) |>
+  select(
+    term,
+    estimate,
+    conf.low,
+    conf.high,
+    p.value
+  )
+
+sex_interaction_results |>
+  print(n = Inf, width = Inf)
+```
+
+## Historical injury proportions
+
+```{r}
+#| label: rio-female-injury-proportions
+
+rio_sex_proportions <- rio_annual_acl |>
+  arrange(year) |>
+  mutate(
+    year_index = row_number() - 1,
+    female_proportion = female_acl_injuries / total_acl_injuries,
+    female_pct = 100 * female_proportion
+  )
+
+rio_sex_proportions |>
+  select(
+    year,
+    male_acl_injuries,
+    female_acl_injuries,
+    total_acl_injuries,
+    female_pct
+  ) |>
+  print(n = Inf, width = Inf)
+```
+
+## Quasi-binomial regression
+```{r}
+#| label: rio-female-proportion-trend
+
+model_female_proportion <- glm(
+  cbind(female_acl_injuries, male_acl_injuries) ~ year_index,
+  family = quasibinomial(link = "logit"),
+  data = rio_sex_proportions
+)
+
+summary(model_female_proportion)
+
+# Calculate annual odds ratio and 95% confidence interval
+female_trend_results <- broom::tidy(
+  model_female_proportion,
+  conf.int = TRUE,
+  exponentiate = TRUE
+) |>
+  filter(term == "year_index") |>
+  mutate(
+    annual_pct_change_odds = 100 * (estimate - 1)
+  )
+
+female_trend_results |>
+  print(width = Inf)
+
+# Check dispersion
+summary(model_female_proportion)$dispersion
+```
+
+## Absolute vs relative injury disparities
+
+```{r}
+#| label: joseph-absolute-rate-disparities
+
+absolute_disparities <- standardized_comparison |>
+  mutate(
+    crude_rd = crude_rate_Female - crude_rate_Male,
+
+    standardized_rd = standardized_rate_Female -
+      standardized_rate_Male,
+
+    se_rd = sqrt(
+      standardized_variance_Female +
+      standardized_variance_Male
+    ),
+
+    rd_ci_lower = standardized_rd -
+      qnorm(0.975) * se_rd,
+
+    rd_ci_upper = standardized_rd +
+      qnorm(0.975) * se_rd,
+
+    z_statistic = standardized_rd / se_rd,
+
+    p_value = 2 * pnorm(-abs(z_statistic))
+  )
+
+absolute_disparities |>
+  select(
+    sport,
+    standardized_rate_Female,
+    standardized_rate_Male,
+    standardized_rr,
+    crude_rd,
+    standardized_rd,
+    rd_ci_lower,
+    rd_ci_upper,
+    p_value
+  ) |>
+  print(width = Inf)
+```
+
+```{r}
+#| label: rio-final-data-audit
+
+# Identify all ACL injury count discrepancies
+rio_checks |>
+  filter(overall_minus_sex_sum != 0) |>
+  mutate(
+    sex_sum = male_acl + female_acl,
+    pct_difference = 100 * overall_minus_sex_sum / sex_sum
+  ) |>
+  print(n = Inf, width = Inf)
+
+# Summarize exposure quality checks
+rio_exposure_checks |>
+  count(status) |>
+  mutate(
+    percentage = 100 * n / sum(n)
+  )
+
+# Identify specific exposure and injury inconsistencies
+rio_exposure_checks |>
+  filter(status != "PASS") |>
+  mutate(
+    exposure_difference = total_exposures -
+      summed_setting_exposures,
+    injury_difference = total_all_injuries -
+      summed_setting_all_injuries
+  ) |>
+  print(n = Inf, width = Inf)
+```
+
+```{r}
+#| label: rio-numerator-sensitivity
+
+# Add alternative injury counts
+rio_numerator_sensitivity <- rio_model_data |>
+  left_join(
+    rio_checks |>
+      select(year, reported_overall_acl),
+    by = "year"
+  ) |>
+  mutate(
+    pandemic_period = as.integer(year_index >= 11),
+    alternative_rate = 100000 * reported_overall_acl /
+      total_exposures
+  )
+
+# Original annual trend model
+model_original_trend <- glm(
+  total_acl_injuries ~ year_index +
+    offset(log(total_exposures)),
+  family = quasipoisson,
+  data = rio_numerator_sensitivity
+)
+
+# Alternative annual trend model
+model_alternative_trend <- update(
+  model_original_trend,
+  reported_overall_acl ~ .
+)
+
+# Original level-shift model
+model_original_shift <- glm(
+  total_acl_injuries ~ year_index + pandemic_period +
+    offset(log(total_exposures)),
+  family = quasipoisson,
+  data = rio_numerator_sensitivity
+)
+
+# Alternative level-shift model
+model_alternative_shift <- update(
+  model_original_shift,
+  reported_overall_acl ~ .
+)
+
+# Compare results
+numerator_sensitivity_results <- bind_rows(
+  broom::tidy(
+    model_original_trend,
+    conf.int = TRUE,
+    exponentiate = TRUE
+  ) |>
+    filter(term == "year_index") |>
+    mutate(model = "Annual trend", numerator = "Sex-summed"),
+
+  broom::tidy(
+    model_alternative_trend,
+    conf.int = TRUE,
+    exponentiate = TRUE
+  ) |>
+    filter(term == "year_index") |>
+    mutate(model = "Annual trend", numerator = "Reported overall"),
+
+  broom::tidy(
+    model_original_shift,
+    conf.int = TRUE,
+    exponentiate = TRUE
+  ) |>
+    filter(term == "pandemic_period") |>
+    mutate(model = "Level shift", numerator = "Sex-summed"),
+
+  broom::tidy(
+    model_alternative_shift,
+    conf.int = TRUE,
+    exponentiate = TRUE
+  ) |>
+    filter(term == "pandemic_period") |>
+    mutate(model = "Level shift", numerator = "Reported overall")
+) |>
+  mutate(
+    pct_change = 100 * (estimate - 1)
+  ) |>
+  select(
+    model,
+    numerator,
+    estimate,
+    conf.low,
+    conf.high,
+    pct_change,
+    p.value
+  )
+
+numerator_sensitivity_results |>
+  print(width = Inf)
+```

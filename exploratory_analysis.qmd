@@ -409,3 +409,825 @@ sipd_model <- glm(
 
 summary(sipd_model)
 ```
+
+## Week 2: Further Analysis
+
+### Female vs. Male ACL Injury Rates by Sport
+
+looking at soccer and basketball specifically
+
+```{r}
+#| label: acl-sex-comparison
+
+library(tidyverse)
+library(here)
+
+joseph <- read_csv(
+  here("data", "raw", "joseph_2013_acl.csv"),
+  show_col_types = FALSE
+)
+
+acl_sex_rates <- joseph |>
+  filter(sport %in% c("Soccer", "Basketball")) |>
+  group_by(sport, sex) |>
+  summarise(
+    acl_injuries = sum(acl_injuries),
+    athlete_exposures = sum(athlete_exposures),
+    .groups = "drop"
+  ) |>
+  mutate(
+    rate_per_100k = acl_injuries / athlete_exposures * 100000
+  )
+
+print(acl_sex_rates, n = Inf)
+```
+
+```{r}
+#| label: acl-sex-rate-ratios
+
+acl_sex_comparison <- acl_sex_rates |>
+  select(sport, sex, rate_per_100k) |>
+  pivot_wider(
+    names_from = sex,
+    values_from = rate_per_100k
+  ) |>
+  mutate(
+    female_to_male_rr = Female / Male
+  )
+
+print(acl_sex_comparison, n = Inf)
+```
+
+```{r}
+#| label: acl-sex-confidence-intervals
+
+acl_sex_ci <- acl_sex_rates |>
+  select(sport, sex, acl_injuries, athlete_exposures) |>
+  pivot_wider(
+    names_from = sex,
+    values_from = c(acl_injuries, athlete_exposures)
+  ) |>
+  mutate(
+    female_rate = acl_injuries_Female /
+      athlete_exposures_Female * 100000,
+
+    male_rate = acl_injuries_Male /
+      athlete_exposures_Male * 100000,
+
+    rate_ratio = female_rate / male_rate,
+
+    se_log_rr = sqrt(
+      1 / acl_injuries_Female +
+      1 / acl_injuries_Male
+    ),
+
+    ci_lower = exp(log(rate_ratio) - 1.96 * se_log_rr),
+    ci_upper = exp(log(rate_ratio) + 1.96 * se_log_rr)
+  ) |>
+  select(
+    sport,
+    female_rate,
+    male_rate,
+    rate_ratio,
+    ci_lower,
+    ci_upper
+  )
+
+print(acl_sex_ci, n = Inf, width = Inf)
+```
+
+```{r}
+#| label: acl-sex-rate-ratio-plot
+
+acl_sex_ci |>
+  mutate(
+    sport = factor(sport, levels = c("Soccer", "Basketball"))
+  ) |>
+  ggplot(aes(x = rate_ratio, y = sport)) +
+  geom_vline(
+    xintercept = 1,
+    linetype = "dashed",
+    color = "gray50"
+  ) +
+  geom_errorbar(
+    aes(xmin = ci_lower, xmax = ci_upper),
+    width = 0.15,
+    color = "#64748B"
+  ) +
+  geom_point(
+    size = 3.5,
+    color = "#38598B"
+  ) +
+  scale_x_continuous(
+    limits = c(0, 8),
+    breaks = seq(0, 8, 1)
+  ) +
+  labs(
+    title = "Female Athletes Have Higher ACL Injury Rates",
+    subtitle = "Female-to-male rate ratios by sport (95% CI)",
+    x = "Female-to-Male ACL Injury Rate Ratio",
+    y = NULL,
+    caption = "Source: Joseph et al. (2013). Practice and competition combined."
+  ) +
+  theme_minimal(base_size = 12)
+```
+
+```{r}
+#| label: acl-sex-by-setting
+
+acl_sex_setting <- joseph |>
+  filter(sport %in% c("Soccer", "Basketball")) |>
+  group_by(sport, setting, sex) |>
+  summarise(
+    acl_injuries = sum(acl_injuries),
+    athlete_exposures = sum(athlete_exposures),
+    .groups = "drop"
+  ) |>
+  mutate(
+    rate_per_100k = acl_injuries / athlete_exposures * 100000
+  ) |>
+  select(sport, setting, sex, rate_per_100k) |>
+  pivot_wider(
+    names_from = sex,
+    values_from = rate_per_100k
+  ) |>
+  mutate(
+    female_to_male_rr = Female / Male
+  )
+
+print(acl_sex_setting, n = Inf, width = Inf)
+```
+
+### Competition vs. Practice ACL Injury Rates
+
+```{r}
+#| label: acl-setting-rate-ratios
+
+acl_setting_rr <- joseph |>
+  select(
+    sport, sex, setting,
+    acl_injuries, athlete_exposures
+  ) |>
+  pivot_wider(
+    names_from = setting,
+    values_from = c(acl_injuries, athlete_exposures)
+  ) |>
+  mutate(
+    competition_rate =
+      acl_injuries_Competition /
+      athlete_exposures_Competition * 100000,
+
+    practice_rate =
+      acl_injuries_Practice /
+      athlete_exposures_Practice * 100000,
+
+    rate_ratio = competition_rate / practice_rate,
+
+    se_log_rr = sqrt(
+      1 / acl_injuries_Competition +
+      1 / acl_injuries_Practice
+    ),
+
+    ci_lower = exp(log(rate_ratio) - 1.96 * se_log_rr),
+    ci_upper = exp(log(rate_ratio) + 1.96 * se_log_rr)
+  ) |>
+  select(
+    sport, sex,
+    competition_rate, practice_rate,
+    rate_ratio, ci_lower, ci_upper
+  )
+
+print(acl_setting_rr, n = Inf, width = Inf)
+```
+
+```{r}
+#| label: acl-setting-forest-plot
+
+acl_setting_rr |>
+  mutate(
+    sport_sex = paste0(
+      if_else(sex == "Female", "Girls' ", "Boys' "),
+      sport
+    ),
+    sport_sex = forcats::fct_reorder(
+      sport_sex, rate_ratio
+    )
+  ) |>
+  ggplot(aes(x = rate_ratio, y = sport_sex)) +
+  geom_vline(
+    xintercept = 1,
+    linetype = "dashed",
+    color = "gray50"
+  ) +
+  geom_errorbar(
+    aes(xmin = ci_lower, xmax = ci_upper),
+    width = 0.15,
+    color = "#64748B"
+  ) +
+  geom_point(
+    size = 3,
+    color = "#38598B"
+  ) +
+  scale_x_continuous(
+    breaks = seq(0, 30, 5),
+    limits = c(0, 30)
+  ) +
+  labs(
+    title = "ACL Injury Rates Are Higher During Competition",
+    subtitle = "Competition-to-practice rate ratios with 95% confidence intervals",
+    x = "Competition-to-Practice ACL Injury Rate Ratio",
+    y = NULL,
+    caption = "Source: Joseph et al. (2013), 2007-08 through 2011-12."
+  ) +
+  theme_minimal(base_size = 12)
+```
+
+### Longitudinal ACL Injury Patterns (2008-09 to 2025-26)
+
+```{r}
+#| label: rio-annual-acl-summary
+
+rio_acl <- read_csv(
+  here::here("data", "raw", "rio_acl_annual.csv"),
+  show_col_types = FALSE
+)
+
+rio_annual_acl <- rio_acl |>
+  group_by(year) |>
+  summarise(
+    total_acl_injuries = sum(acl_injuries),
+    male_acl_injuries = sum(acl_injuries[sex == "Male"]),
+    female_acl_injuries = sum(acl_injuries[sex == "Female"]),
+    .groups = "drop"
+  )
+
+print(rio_annual_acl, n = Inf)
+```
+
+```{r}
+#| label: rio-annual-exposure-summary
+
+rio_exposures <- read_csv(
+  here::here("data", "raw", "rio_exposures_annual.csv"),
+  show_col_types = FALSE
+)
+
+rio_annual_exposures <- rio_exposures |>
+  filter(
+    str_to_lower(sport) == "overall",
+    str_to_lower(setting) == "total"
+  ) |>
+  select(
+    year,
+    total_exposures = athlete_exposures
+  ) |>
+  arrange(year)
+
+print(rio_annual_exposures, n = Inf)
+```
+
+```{r}
+#| label: rio-longitudinal-summary
+
+rio_longitudinal <- rio_annual_acl |>
+  left_join(rio_annual_exposures, by = "year") |>
+  arrange(year)
+
+print(rio_longitudinal, n = Inf, width = Inf)
+```
+
+```{r}
+#| label: rio-longitudinal-plots
+
+library(patchwork)
+
+rio_longitudinal <- rio_longitudinal |>
+  mutate(
+    year = factor(year, levels = unique(year))
+  )
+
+p_injuries <- rio_longitudinal |>
+  ggplot(aes(x = year, y = total_acl_injuries, group = 1)) +
+  geom_line(color = "#38598B", linewidth = 1) +
+  geom_point(color = "#38598B", size = 2) +
+  labs(
+    title = "Reported ACL Injuries Have Declined",
+    x = NULL,
+    y = "Reported ACL Injuries"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank()
+  )
+
+p_exposures <- rio_longitudinal |>
+  ggplot(aes(x = year, y = total_exposures / 1000000, group = 1)) +
+  geom_line(color = "#D98E73", linewidth = 1) +
+  geom_point(color = "#D98E73", size = 2) +
+  labs(
+    title = "Recorded Athlete Exposures Also Declined",
+    x = "School Year",
+    y = "Athlete-Exposures (Millions)",
+    caption = "Source: High School RIO Convenience Sample Reports, 2008-09 to 2025-26."
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  )
+
+p_injuries / p_exposures
+```
+
+```{r}
+#| label: rio-overall-acl-rates
+
+rio_overall_rates <- rio_longitudinal |>
+  mutate(
+    year = as.character(year),
+    acl_rate_per_100k =
+      total_acl_injuries / total_exposures * 100000
+  ) |>
+  select(
+    year,
+    total_acl_injuries,
+    total_exposures,
+    acl_rate_per_100k
+  )
+
+print(rio_overall_rates, n = Inf, width = Inf)
+```
+
+```{r}
+#| label: rio-acl-rate-trend
+
+rio_overall_rates |>
+  mutate(
+    year = factor(year, levels = unique(year))
+  ) |>
+  ggplot(aes(
+    x = year,
+    y = acl_rate_per_100k,
+    group = 1
+  )) +
+  geom_line(
+    color = "#38598B",
+    linewidth = 1
+  ) +
+  geom_point(
+    color = "#38598B",
+    size = 2.5
+  ) +
+  geom_vline(
+    xintercept = 11.5,
+    linetype = "dashed",
+    color = "gray60"
+  ) +
+  labs(
+    title = "Overall ACL Injury Rates Fluctuate Over Time",
+    subtitle = "Reported ACL injuries per 100,000 athlete-exposures",
+    x = "School Year",
+    y = "ACL Injuries per 100,000 AEs",
+    caption = "Source: High School RIO Convenience Sample Reports, 2008-09 to 2025-26."
+  ) +
+  scale_y_continuous(
+    limits = c(0, 8),
+    breaks = seq(0, 8, 2)
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    axis.text.x = element_text(
+      angle = 45,
+      hjust = 1
+    ),
+    plot.margin = margin(10, 15, 10, 15)
+  )
+```
+
+### Longitudinal Data Comparability
+
+```{r}
+#| label: rio-sport-coverage
+
+rio_sport_coverage <- rio_exposures |>
+  mutate(
+    sport_clean = str_to_lower(str_squish(sport)),
+    setting_clean = str_to_lower(str_squish(setting))
+  ) |>
+  filter(
+    setting_clean == "total",
+    sport_clean != "overall"
+  ) |>
+  distinct(year, sport_clean)
+
+# Number of sports reported each year
+rio_sport_counts <- rio_sport_coverage |>
+  count(year, name = "sports_reported") |>
+  arrange(year)
+
+print(rio_sport_counts, n = Inf)
+
+# Identify sports missing in any year
+rio_sport_changes <- rio_sport_coverage |>
+  count(sport_clean, name = "years_reported") |>
+  arrange(years_reported, sport_clean)
+
+print(rio_sport_changes, n = Inf)
+```
+
+```{r}
+#| label: rio-sport-coverage-changes
+
+rio_sport_changes_by_year <- rio_sport_coverage |>
+  mutate(
+    year_start = as.integer(str_sub(year, 1, 4))
+  ) |>
+  arrange(year_start) |>
+  group_by(sport_clean) |>
+  complete(
+    year_start = 2008:2025,
+    fill = list(year = NA_character_)
+  ) |>
+  mutate(
+    present = !is.na(year),
+    previous_present = lag(present, default = FALSE)
+  ) |>
+  ungroup() |>
+  filter(
+    year_start > 2008,
+    present != previous_present
+  ) |>
+  mutate(
+    change = if_else(present, "Added", "Removed"),
+    year = paste0(
+      year_start, "-",
+      str_sub(as.character(year_start + 1), 3, 4)
+    )
+  ) |>
+  select(year, sport_clean, change) |>
+  arrange(year, sport_clean)
+
+print(rio_sport_changes_by_year, n = Inf)
+```
+
+```{r}
+#| label: rio-standardize-sports
+
+rio_sport_coverage_clean <- rio_exposures |>
+  mutate(
+    sport_clean = str_to_lower(str_squish(sport)),
+    setting_clean = str_to_lower(str_squish(setting)),
+    sport_clean = case_when(
+      sport_clean == "boys' track" ~ "boys' track and field",
+      sport_clean == "girls' track" ~ "girls' track and field",
+      sport_clean %in% c(
+        "boys' swimming",
+        "boys' swimming and diving"
+      ) ~ "boys' swimming and diving",
+      sport_clean %in% c(
+        "girls' swimming",
+        "girls' swimming and diving"
+      ) ~ "girls' swimming and diving",
+      TRUE ~ sport_clean
+    )
+  ) |>
+  filter(
+    setting_clean == "total",
+    sport_clean != "overall"
+  ) |>
+  distinct(year, sport_clean)
+
+rio_sport_coverage_clean |>
+  count(year, name = "sports_reported") |>
+  arrange(year) |>
+  print(n = Inf)
+```
+
+```{r}
+#| label: rio-consistent-sports
+
+consistent_sports <- rio_sport_coverage_clean |>
+  count(sport_clean, name = "years_reported") |>
+  filter(years_reported == 18) |>
+  arrange(sport_clean)
+
+print(consistent_sports, n = Inf)
+
+cat(
+  "\nNumber of consistently reported sports:",
+  nrow(consistent_sports),
+  "\n"
+)
+```
+
+### Longitudinal ACL Injury Rate Regression
+
+```{r}
+#| label: rio-poisson-regression
+
+rio_model_data <- rio_overall_rates |>
+  mutate(
+    year_start = as.integer(str_sub(year, 1, 4)),
+    year_index = year_start - min(year_start)
+  )
+
+rio_poisson <- glm(
+  total_acl_injuries ~ year_index +
+    offset(log(total_exposures)),
+  family = poisson(link = "log"),
+  data = rio_model_data
+)
+
+summary(rio_poisson)
+
+# Annual rate ratio and 95% confidence interval
+beta <- coef(rio_poisson)["year_index"]
+se <- sqrt(vcov(rio_poisson)["year_index", "year_index"])
+
+tibble(
+  annual_rate_ratio = exp(beta),
+  ci_lower = exp(beta - 1.96 * se),
+  ci_upper = exp(beta + 1.96 * se),
+  annual_pct_change = (exp(beta) - 1) * 100
+)
+```
+
+```{r}
+#| label: rio-poisson-diagnostics
+
+dispersion_ratio <- sum(
+  residuals(rio_poisson, type = "pearson")^2
+) / df.residual(rio_poisson)
+
+cat("Dispersion ratio:", round(dispersion_ratio, 3), "\n")
+```
+
+```{r}
+#| label: rio-quasipoisson-regression
+
+rio_quasipoisson <- glm(
+  total_acl_injuries ~ year_index +
+    offset(log(total_exposures)),
+  family = quasipoisson(link = "log"),
+  data = rio_model_data
+)
+
+summary(rio_quasipoisson)
+
+# Annual rate ratio and 95% confidence interval
+beta <- coef(rio_quasipoisson)["year_index"]
+se <- sqrt(
+  vcov(rio_quasipoisson)["year_index", "year_index"]
+)
+
+tibble(
+  annual_rate_ratio = exp(beta),
+  ci_lower = exp(beta - 1.96 * se),
+  ci_upper = exp(beta + 1.96 * se),
+  annual_pct_change = (exp(beta) - 1) * 100
+) |>
+  print(width = Inf)
+```
+
+```{r}
+#| label: rio-longitudinal-model-plot
+
+rio_model_plot <- rio_model_data |>
+  mutate(
+    observed_rate = total_acl_injuries /
+      total_exposures * 100000,
+    fitted_rate = predict(
+      rio_quasipoisson,
+      type = "response"
+    ) / total_exposures * 100000
+  )
+
+ggplot(rio_model_plot, aes(x = year_index)) +
+  geom_line(
+    aes(y = observed_rate, color = "Observed"),
+    linewidth = 1
+  ) +
+  geom_point(
+    aes(y = observed_rate, color = "Observed"),
+    size = 2.5
+  ) +
+  geom_line(
+    aes(y = fitted_rate, color = "Fitted trend"),
+    linewidth = 1.2,
+    linetype = "dashed"
+  ) +
+  scale_color_manual(
+    values = c(
+      "Observed" = "#6A51A3",
+      "Fitted trend" = "#E69F00"
+    )
+  ) +
+  scale_x_continuous(
+    breaks = rio_model_plot$year_index,
+    labels = rio_model_plot$year,
+    expand = expansion(mult = 0.02)
+  ) +
+  labs(
+    title = "ACL Injury Rates Show No Significant Linear Trend",
+    subtitle = "Observed rates and quasi-Poisson fitted trend, 2008–2026",
+    x = "School Year",
+    y = "ACL Injuries per 100,000 Exposures",
+    color = NULL,
+    caption = "Quasi-Poisson regression: annual change = +1.02%, p = 0.058"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(
+      angle = 45,
+      hjust = 1,
+      size = 9
+    ),
+    legend.position = "bottom",
+    plot.title = element_text(face = "bold")
+  )
+```
+
+## Checks
+
+```{r}
+#| label: review-risk-factor-models
+
+# Identify existing logistic regression model objects
+model_names <- ls()[
+  sapply(mget(ls()), function(x) inherits(x, "glm"))
+]
+
+print(model_names)
+```
+
+```{r}
+#| label: load-risk-factor-data
+
+# List available raw datasets
+list.files(here::here("data", "raw"))
+
+# Check whether the synthetic athlete dataset is already loaded
+ls()[sapply(mget(ls()), is.data.frame)]
+```
+
+### ACL Injury Risk Factor Analysis
+
+```{r}
+#| label: load-sipd-data
+
+sipd <- read_csv(
+  here::here("data", "raw",
+             "Sport_Injury_Public_Database_SIPD.csv")
+)
+
+# Check dataset dimensions and variable names
+dim(sipd)
+names(sipd)
+
+# Check ACL injury outcome distribution
+sipd |>
+  count(acl_injury_label)
+```
+
+```{r}
+#| label: sipd-logistic-regression
+
+sipd <- sipd |>
+  mutate(
+    sex = as.factor(sex),
+    previous_injury_history = as.factor(previous_injury_history)
+  )
+
+sipd_logistic <- glm(
+  acl_injury_label ~
+    age_years +
+    sex +
+    weekly_training_hours +
+    acute_chronic_workload_ratio +
+    previous_injury_history +
+    q_angle_deg +
+    fms_total_score +
+    fatigue_score_1_10,
+  data = sipd,
+  family = binomial(link = "logit")
+)
+
+summary(sipd_logistic)
+```
+
+```{r}
+#| label: sipd-odds-ratios
+
+sipd_odds_ratios <- tibble(
+  predictor = names(coef(sipd_logistic)),
+  estimate = coef(sipd_logistic),
+  std_error = sqrt(diag(vcov(sipd_logistic)))
+) |>
+  mutate(
+    odds_ratio = exp(estimate),
+    ci_lower = exp(estimate - 1.96 * std_error),
+    ci_upper = exp(estimate + 1.96 * std_error),
+    p_value = summary(sipd_logistic)$coefficients[, 4]
+  ) |>
+  filter(predictor != "(Intercept)") |>
+  select(
+    predictor,
+    odds_ratio,
+    ci_lower,
+    ci_upper,
+    p_value
+  )
+
+print(sipd_odds_ratios, n = Inf, width = Inf)
+```
+
+
+```{r}
+#| label: sipd-risk-factor-forest-plot
+
+sipd_plot_data <- sipd_odds_ratios |>
+  mutate(
+    predictor = recode(
+      predictor,
+      "age_years" = "Age",
+      "sexMale" = "Male (vs. Female)",
+      "weekly_training_hours" = "Weekly Training Hours",
+      "acute_chronic_workload_ratio" = "Acute-to-Chronic Workload Ratio",
+      "previous_injury_history1" = "Previous Injury History",
+      "q_angle_deg" = "Q-Angle",
+      "fms_total_score" = "FMS Score",
+      "fatigue_score_1_10" = "Fatigue Score"
+    ),
+    significant = if_else(
+      p_value < 0.05,
+      "Significant",
+      "Not Significant"
+    ),
+    predictor = forcats::fct_reorder(
+      predictor,
+      odds_ratio
+    )
+  )
+
+ggplot(
+  sipd_plot_data,
+  aes(
+    x = odds_ratio,
+    y = predictor,
+    color = significant
+  )
+) +
+  geom_vline(
+    xintercept = 1,
+    linetype = "dashed",
+    color = "gray50"
+  ) +
+  geom_errorbarh(
+    aes(xmin = ci_lower, xmax = ci_upper),
+    height = 0.2,
+    linewidth = 0.7
+  ) +
+  geom_point(size = 3) +
+  scale_x_log10() +
+  scale_color_manual(
+    values = c(
+      "Significant" = "#6A51A3",
+      "Not Significant" = "gray60"
+    )
+  ) +
+  labs(
+    title = "Multiple Factors Are Associated with ACL Injury",
+    subtitle = "Adjusted odds ratios with 95% confidence intervals",
+    x = "Adjusted Odds Ratio (Log Scale)",
+    y = NULL,
+    color = NULL,
+    caption = "Synthetic athlete data (n = 1,247)"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "bottom",
+    plot.title = element_text(face = "bold"),
+    axis.text.y = element_text(size = 10)
+  )
+```
+
+```{r}
+#| label: sipd-workload-interpretation
+
+beta <- coef(sipd_logistic)["acute_chronic_workload_ratio"]
+
+se <- sqrt(
+  vcov(sipd_logistic)[
+    "acute_chronic_workload_ratio",
+    "acute_chronic_workload_ratio"
+  ]
+)
+
+tibble(
+  increase = "0.1-unit increase",
+  odds_ratio = exp(beta * 0.1),
+  ci_lower = exp((beta - 1.96 * se) * 0.1),
+  ci_upper = exp((beta + 1.96 * se) * 0.1)
+) |>
+  print(width = Inf)
+```
