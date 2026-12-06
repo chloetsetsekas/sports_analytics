@@ -1147,7 +1147,7 @@ print(sipd_odds_ratios, n = Inf, width = Inf)
 
 sipd_plot_data <- sipd_odds_ratios |>
   mutate(
-    predictor = recode(
+    predictor = dplyr::recode(
       predictor,
       "age_years" = "Age",
       "sexMale" = "Male (vs. Female)",

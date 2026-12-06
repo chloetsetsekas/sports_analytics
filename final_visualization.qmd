@@ -266,6 +266,15 @@ viz_1 <- standardized_comparison |>
 
 # Display visualization
 viz_1
+
+ggsave(
+  here::here("figures", "viz1_standardized_rate_ratios.png"),
+  plot = viz_1,
+  width = 8,
+  height = 4.5,
+  dpi = 300,
+  bg = "white"
+)
 ```
 
 ## Standardized ACL Injury Rates
@@ -379,6 +388,15 @@ viz_2 <- ggplot(
 
 # Display visualization
 viz_2
+
+ggsave(
+  here::here("figures", "viz2_standardized_injury_rates.png"),
+  plot = viz_2,
+  width = 8,
+  height = 5,
+  dpi = 300,
+  bg = "white"
+)
 ```
 
 ## Absolute vs. Relative Injury Disparities
@@ -570,6 +588,14 @@ viz_3 <- (
 
 # Display visualization
 viz_3
+
+ggsave(
+  here::here("figures", "viz3_gender_disparities.png"),
+  width = 10,
+  height = 4.5,
+  dpi = 300,
+  bg = "white"
+)
 ```
 
 # Research Question 2: Competition vs. Practice
@@ -731,6 +757,14 @@ viz_4 <- ggplot() +
 
 # Display visualization
 viz_4
+
+ggsave(
+  here::here("figures", "viz4_competition_practice.png"),
+  width = 9,
+  height = 5.5,
+  dpi = 300,
+  bg = "white"
+)
 ```
 
 ## Competition-to-Practice Injury Rate Ratios
@@ -896,6 +930,15 @@ viz_5 <- ggplot(
 
 # Display visualization
 viz_5
+
+ggsave(
+  here::here("figures", "viz5_competition_practice_ratios.png"),
+  plot = viz_5,
+  width = 9,
+  height = 5.5,
+  dpi = 300,
+  bg = "white"
+)
 ```
 
 # Research Question 3: Historical Trends
@@ -1085,6 +1128,15 @@ viz_6 <- ggplot(
 
 # Display visualization
 viz_6
+
+ggsave(
+  here::here("figures", "viz6_annual_injury_rates.png"),
+  plot = viz_6,
+  width = 9,
+  height = 4.5,
+  dpi = 300,
+  bg = "white"
+)
 ```
 
 ## Changes in ACL Injury Rates Beginning in 2019–20
@@ -1282,6 +1334,14 @@ viz_7 <- ggplot(
 
 # Display visualization
 viz_7
+
+ggsave(
+  here::here("figures", "viz7_level_shift.png"),
+  width = 9,
+  height = 4.5,
+  dpi = 300,
+  bg = "white"
+)
 ```
 
 ## Female Share of Reported ACL Injuries
@@ -1476,6 +1536,15 @@ viz_8 <- ggplot(
 
 # Display visualization
 viz_8
+
+ggsave(
+  here::here("figures", "viz8_female_injury_proportion.png"),
+  plot = viz_8,
+  width = 9,
+  height = 4.5,
+  dpi = 300,
+  bg = "white"
+)
 ```
 
 # Research Question 4: ACL Injury Risk Factors
@@ -1694,6 +1763,14 @@ viz_9 <- ggplot(
 
 # Display visualization
 viz_9
+
+ggsave(
+  here::here("figures", "viz9_adjusted_odds_ratios.png"),
+  width = 9,
+  height = 5.5,
+  dpi = 300,
+  bg = "white"
+)
 ```
 
 ## Predictive Model Performance
@@ -2014,7 +2091,6 @@ viz_10 <- (
     title = "Logistic regression outperforms random forest across all three metrics",
 
     subtitle = "Stratified 10-fold cross-validation using synthetic athlete data",
-    ),
 
     caption = paste0(
       "Both models use the same eight predictors ",
@@ -2034,6 +2110,16 @@ viz_10
 
 # Display performance metrics for verification
 model_comparison
+
+# Save visualization
+ggsave(
+  here::here("figures", "viz10_model_performance.png"),
+  plot = viz_10,
+  width = 11,
+  height = 5.5,
+  dpi = 300,
+  bg = "white"
+)
 ```
 
 ## Model Calibration
@@ -2252,6 +2338,15 @@ tibble(
   calibration_intercept = calibration_intercept,
   calibration_slope = calibration_slope
 )
+
+ggsave(
+  here::here("figures", "viz11_calibration.png"),
+  plot = viz_11,
+  width = 7,
+  height = 6,
+  dpi = 300,
+  bg = "white"
+)
 ```
 
 ## Bootstrap Confidence Intervals for Model Performance Differences
@@ -2260,6 +2355,46 @@ tibble(
 #| fig-width: 11
 #| fig-height: 4.5
 #| fig-alt: "Three forest plots showing bootstrap confidence intervals for differences in AUC, Brier score, and log loss between logistic regression and random forest. All three confidence intervals exclude zero in the direction favoring logistic regression on synthetic athlete data."
+
+# Function to calculate AUC
+calculate_auc <- function(actual, predicted) {
+
+  n_positive <- sum(actual == 1)
+  n_negative <- sum(actual == 0)
+
+  prediction_ranks <- rank(
+    predicted,
+    ties.method = "average"
+  )
+
+  (
+    sum(prediction_ranks[actual == 1]) -
+      n_positive * (n_positive + 1) / 2
+  ) / (n_positive * n_negative)
+}
+
+# Function to calculate model performance
+evaluate_model <- function(actual, predicted) {
+
+  # Prevent log(0)
+  clipped <- pmin(
+    pmax(predicted, 1e-15),
+    1 - 1e-15
+  )
+
+  tibble(
+    AUC = calculate_auc(actual, predicted),
+
+    `Brier score` = mean(
+      (actual - predicted)^2
+    ),
+
+    `Log loss` = -mean(
+      actual * log(clipped) +
+        (1 - actual) * log(1 - clipped)
+    )
+  )
+}
 
 # Set seed for reproducibility
 set.seed(123)
@@ -2557,4 +2692,13 @@ viz_12_data |>
     ci_upper
   ) |>
   print(width = Inf)
+
+ggsave(
+  here::here("figures", "viz12_bootstrap_comparison.png"),
+  plot = viz_12,
+  width = 11,
+  height = 4.5,
+  dpi = 300,
+  bg = "white"
+)
 ```
